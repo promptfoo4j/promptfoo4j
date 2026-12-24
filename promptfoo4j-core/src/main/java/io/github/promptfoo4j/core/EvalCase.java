@@ -1,18 +1,15 @@
 package io.github.promptfoo4j.core;
 
-import java.util.List;
 import java.util.Map;
 
-/** One combination of prompt, provider, variables and repetition. */
+/** One combination of prompt, provider, variables and repetition. Immutable. */
 public final class EvalCase {
 
     private final String displayName;
     private final Prompt prompt;
     private final ProviderSpec provider;
     private final Map<String, Object> vars;
-    private final List<AssertionSpec> assertions;
-    private final Double threshold;
-    private final String providerOutput;
+    private final TestSpec test;
     private final EvalContext context;
 
     EvalCase(
@@ -20,20 +17,17 @@ public final class EvalCase {
             Prompt prompt,
             ProviderSpec provider,
             Map<String, Object> vars,
-            List<AssertionSpec> assertions,
-            Double threshold,
-            String providerOutput,
+            TestSpec test,
             EvalContext context) {
         this.displayName = displayName;
         this.prompt = prompt;
         this.provider = provider;
-        this.vars = vars;
-        this.assertions = assertions;
-        this.threshold = threshold;
-        this.providerOutput = providerOutput;
+        this.vars = Immutable.copyOf(vars);
+        this.test = test;
         this.context = context;
     }
 
+    /** Name that identifies the combination in results. */
     public String displayName() {
         return displayName;
     }
@@ -46,21 +40,13 @@ public final class EvalCase {
         return provider;
     }
 
-    /** Variables as declared, before files are loaded and templates are rendered. */
+    /** Variables before files are loaded and templates are rendered, as an unmodifiable map. */
     public Map<String, Object> vars() {
         return vars;
     }
 
-    List<AssertionSpec> assertions() {
-        return assertions;
-    }
-
-    Double threshold() {
-        return threshold;
-    }
-
-    String providerOutput() {
-        return providerOutput;
+    TestSpec test() {
+        return test;
     }
 
     EvalContext context() {

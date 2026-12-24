@@ -2,8 +2,9 @@ package io.github.promptfoo4j.core;
 
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Objects;
 
-/** All combinations declared by a promptfoo configuration file. */
+/** All combinations declared by a promptfoo configuration file. Immutable. */
 public final class EvalSuite {
 
     private final List<EvalCase> cases;
@@ -18,7 +19,7 @@ public final class EvalSuite {
      * @throws ConfigException if the file is invalid or uses an unsupported feature
      */
     public static EvalSuite load(Path file) {
-        return new SuiteLoader(file).load();
+        return new SuiteLoader(Objects.requireNonNull(file, "file")).load();
     }
 
     /** Combinations of test case, repetition, provider and prompt, in promptfoo's order. */

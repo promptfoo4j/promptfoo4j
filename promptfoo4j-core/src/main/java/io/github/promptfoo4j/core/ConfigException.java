@@ -1,7 +1,7 @@
 package io.github.promptfoo4j.core;
 
 /** The configuration is invalid or uses a feature that the Java engine does not support. */
-public class ConfigException extends RuntimeException {
+public final class ConfigException extends RuntimeException {
 
     public ConfigException(String message) {
         super(message);

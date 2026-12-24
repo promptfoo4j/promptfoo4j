@@ -14,7 +14,7 @@ final class AssertionParser {
 
     static List<AssertionSpec> parseAll(JsonNode list, String path) {
         List<AssertionSpec> assertions = new ArrayList<>();
-        if (isAbsent(list)) {
+        if (Nodes.isAbsent(list)) {
             return assertions;
         }
         if (!list.isArray()) {
@@ -50,8 +50,8 @@ final class AssertionParser {
                 type,
                 inverse,
                 node.get("value"),
-                number(node, "threshold", path),
-                node.hasNonNull("weight") ? number(node, "weight", path) : 1,
+                Nodes.number(node, "threshold", path),
+                node.hasNonNull("weight") ? Nodes.number(node, "weight", path) : 1,
                 node.hasNonNull("metric") ? node.get("metric").asText() : null,
                 List.copyOf(children));
         checkRequirements(spec, path);
@@ -59,7 +59,7 @@ final class AssertionParser {
     }
 
     private static void checkRequirements(AssertionSpec spec, String path) {
-        if (spec.type().needsValue() && isAbsent(spec.value())) {
+        if (spec.type().needsValue() && Nodes.isAbsent(spec.value())) {
             throw ConfigException.at(path, "\"" + spec.typeName() + "\" requires a \"value\"");
         }
         boolean needsThreshold = spec.type() == AssertionType.LATENCY
@@ -79,20 +79,5 @@ final class AssertionParser {
                 && !VALUE_FILES.contains(FileLoader.extension(value.textValue()))) {
             throw ConfigException.unsupported(path, value.textValue());
         }
-    }
-
-    static Double number(JsonNode node, String key, String path) {
-        JsonNode value = node.get(key);
-        if (isAbsent(value)) {
-            return null;
-        }
-        if (!value.isNumber()) {
-            throw ConfigException.at(path + "." + key, "expected a number");
-        }
-        return value.doubleValue();
-    }
-
-    static boolean isAbsent(JsonNode node) {
-        return node == null || node.isNull() || node.isMissingNode();
     }
 }

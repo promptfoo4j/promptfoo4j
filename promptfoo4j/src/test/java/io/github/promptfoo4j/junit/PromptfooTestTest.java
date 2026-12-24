@@ -10,14 +10,16 @@ import io.github.promptfoo4j.core.ProviderResponse;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.platform.engine.TestExecutionResult;
 import org.junit.platform.testkit.engine.EngineExecutionResults;
 import org.junit.platform.testkit.engine.EngineTestKit;
-import org.junit.platform.testkit.engine.Event;
 
 class PromptfooTestTest {
 
@@ -82,6 +84,27 @@ class PromptfooTestTest {
     @Test
     void findsProvidersInEnclosingClass() {
         assertThat(execute(OuterCase.class).testEvents().succeeded().count()).isEqualTo(2);
+    }
+
+    @Test
+    void assumptionsInProvidersSkipTheTest() {
+        EngineExecutionResults results = execute(AssumptionCase.class);
+
+        assertThat(results.testEvents().aborted().count()).isEqualTo(2);
+        assertThat(results.testEvents().failed().count()).isZero();
+    }
+
+    @Test
+    void supportsParallelExecution() {
+        EngineExecutionResults results = EngineTestKit.engine("junit-jupiter")
+                .configurationParameter("junit.jupiter.execution.parallel.enabled", "true")
+                .configurationParameter("junit.jupiter.execution.parallel.mode.default", "concurrent")
+                .configurationParameter("junit.jupiter.execution.parallel.config.strategy", "fixed")
+                .configurationParameter("junit.jupiter.execution.parallel.config.fixed.parallelism", "2")
+                .selectors(selectClass(ParallelCase.class))
+                .execute();
+
+        assertThat(results.testEvents().succeeded().count()).isEqualTo(2);
     }
 
     private static EngineExecutionResults execute(Class<?> testClass) {
@@ -157,6 +180,41 @@ class PromptfooTestTest {
 
         @PromptfooTest(value = "failing.yaml", autoAssert = false)
         void evaluates(EvalResult result) {}
+    }
+
+    static class AssumptionCase {
+
+        @PromptfooProvider("counted")
+        String unavailable() {
+            Assumptions.assumeTrue(false, "service not configured");
+            return "";
+        }
+
+        @PromptfooTest("failing.yaml")
+        void evaluates(EvalResult result) {}
+    }
+
+    static class ParallelCase {
+
+        private static final CyclicBarrier BOTH_RUNNING = new CyclicBarrier(2);
+
+        private String own;
+
+        @BeforeEach
+        void setUp() {
+            own = "hello bye " + System.identityHashCode(this);
+        }
+
+        @PromptfooProvider("counted")
+        String answer() throws Exception {
+            BOTH_RUNNING.await(10, TimeUnit.SECONDS);
+            return own;
+        }
+
+        @PromptfooTest("failing.yaml")
+        void evaluates(EvalResult result) {
+            assertThat(result.output()).isEqualTo(own);
+        }
     }
 
     static class MissingProviderCase {

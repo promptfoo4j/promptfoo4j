@@ -3,9 +3,10 @@ package io.github.promptfoo4j.core;
 import java.time.Duration;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.OptionalDouble;
 
-/** Outcome of running one {@link EvalCase}. */
+/** Outcome of running one {@link EvalCase}. Immutable. */
 public final class EvalResult {
 
     private final EvalCase evalCase;
@@ -61,6 +62,11 @@ public final class EvalResult {
         return error != null;
     }
 
+    /** Why the evaluation could not be completed; empty if it was. */
+    public Optional<EvalExecutionException> error() {
+        return Optional.ofNullable(error);
+    }
+
     /**
      * Rendered prompt.
      *
@@ -108,7 +114,7 @@ public final class EvalResult {
      */
     public OptionalDouble cost() {
         requireCompleted();
-        return response.cost() == null ? OptionalDouble.empty() : OptionalDouble.of(response.cost());
+        return response.cost();
     }
 
     /**
@@ -149,9 +155,7 @@ public final class EvalResult {
     private static void appendAssertions(StringBuilder text, List<AssertionResult> results, String indent) {
         for (AssertionResult result : results) {
             text.append('\n').append(indent).append(result.passed() ? "✓ " : "✗ ").append(result.type());
-            if (result.expected() != null) {
-                text.append(' ').append(result.expected());
-            }
+            result.expected().ifPresent(expected -> text.append(' ').append(expected));
             text.append(String.format(Locale.ROOT, "  %.2f", result.score()));
             if (!result.passed()) {
                 text.append("  ").append(result.reason());

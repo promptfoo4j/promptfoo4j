@@ -2,17 +2,22 @@ package io.github.promptfoo4j.core;
 
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.ServiceLoader;
 
-/** Runs the cases of an {@link EvalSuite}. */
+/**
+ * Runs the cases of an {@link EvalSuite}.
+ *
+ * <p>Safe for concurrent use, as long as the providers are.
+ */
 public final class EvalRunner {
 
-    private final Map<ProviderSpec, Provider> providers;
+    private final Map<EvalCase, Provider> providers;
 
-    private EvalRunner(Map<ProviderSpec, Provider> providers) {
+    private EvalRunner(Map<EvalCase, Provider> providers) {
         this.providers = providers;
     }
 
@@ -23,27 +28,40 @@ public final class EvalRunner {
      * @throws ConfigException if no factory supports one of the declared providers
      */
     public static EvalRunner create(EvalSuite suite, List<ProviderFactory> factories) {
+        Objects.requireNonNull(suite, "suite");
         List<ProviderFactory> available = new ArrayList<>(factories);
         available.add(new EchoProviderFactory());
         ServiceLoader.load(ProviderFactory.class).forEach(available::add);
 
-        Map<ProviderSpec, Provider> providers = new HashMap<>();
+        Map<ProviderSpec, Provider> created = new IdentityHashMap<>();
+        Map<EvalCase, Provider> providers = new IdentityHashMap<>();
         for (EvalCase evalCase : suite.cases()) {
-            providers.computeIfAbsent(evalCase.provider(), spec -> createProvider(spec, available));
+            Provider provider =
+                    created.computeIfAbsent(evalCase.provider(), spec -> createProvider(spec, available));
+            providers.put(evalCase, provider);
         }
         return new EvalRunner(providers);
     }
 
     private static Provider createProvider(ProviderSpec spec, List<ProviderFactory> factories) {
-        return factories.stream()
+        Provider provider = factories.stream()
                 .filter(factory -> factory.supports(spec))
                 .findFirst()
                 .orElseThrow(() -> new ConfigException("No provider found for \"" + spec.id() + "\""))
                 .create(spec);
+        return Objects.requireNonNull(provider, () -> "The factory returned null for " + spec.id());
     }
 
-    /** Calls the provider and checks the assertions. Failures are reported in the result. */
+    /**
+     * Calls the provider and checks the assertions. Failures are reported in the result.
+     *
+     * @throws IllegalArgumentException if the case does not belong to the suite of this runner
+     */
     public EvalResult run(EvalCase evalCase) {
+        Objects.requireNonNull(evalCase, "evalCase");
+        if (!providers.containsKey(evalCase)) {
+            throw new IllegalArgumentException("\"" + evalCase + "\" does not belong to the suite of this runner");
+        }
         try {
             return execute(evalCase);
         } catch (InterruptedException e) {
@@ -66,9 +84,9 @@ public final class EvalRunner {
         String prompt = context.templates().renderPrompt(evalCase.prompt().raw(), vars);
 
         long start = System.nanoTime();
-        ProviderResponse response = evalCase.providerOutput() != null
-                ? ProviderResponse.of(evalCase.providerOutput())
-                : providers.get(evalCase.provider()).call(new ProviderRequest(prompt, vars));
+        ProviderResponse response = evalCase.test().providerOutput() != null
+                ? ProviderResponse.of(evalCase.test().providerOutput())
+                : providers.get(evalCase).call(ProviderRequest.of(prompt, vars));
         Duration latency = Duration.ofNanos(System.nanoTime() - start);
         if (response == null) {
             throw new IllegalStateException("provider \"" + evalCase.provider().id() + "\" returned null");
@@ -76,10 +94,10 @@ public final class EvalRunner {
 
         AssertionEvaluator evaluator = new AssertionEvaluator(
                 context, vars, response.output(), latency.toNanos() / 1e6, response.cost());
-        List<AssertionResult> assertions = evaluator.evaluateAll(evalCase.assertions());
+        List<AssertionResult> assertions = evaluator.evaluateAll(evalCase.test().assertions());
         Score score = assertions.isEmpty()
                 ? new Score(true, 1, "No assertions")
-                : Score.of(assertions, evalCase.threshold());
+                : Score.of(assertions, evalCase.test().threshold());
         return EvalResult.completed(evalCase, prompt, response, latency, assertions, score);
     }
 }

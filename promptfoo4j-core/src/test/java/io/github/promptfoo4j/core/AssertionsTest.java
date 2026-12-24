@@ -117,7 +117,7 @@ class AssertionsTest {
 
     @Test
     void checksReportedCost() {
-        ProviderFactory paid = factory(request -> ProviderResponse.of("ok").withCost(0.02));
+        ProviderFactory paid = factory(request -> ProviderResponse.builder("ok").cost(0.02).build());
         String yaml = """
                 prompts: [p]
                 providers: [custom]

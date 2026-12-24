@@ -12,61 +12,46 @@ record TestSpec(
         Map<String, Object> vars,
         List<AssertionSpec> assertions,
         Double threshold,
-        List<String> providers,
-        List<String> prompts,
+        CaseFilter filter,
         String providerOutput,
-        Integer repeat,
-        Boolean disableVarExpansion,
-        Boolean disableDefaultAsserts) {
+        TestOptions options) {
 
-    static final TestSpec EMPTY = new TestSpec(null, Map.of(), List.of(), null, null, null, null, null, null, null);
+    static TestSpec empty() {
+        return parse(Json.MAPPER.createObjectNode(), "", SupportedKeys.TEST);
+    }
 
     static TestSpec parse(JsonNode node, String path, Set<String> supportedKeys) {
         SupportedKeys.check(node, path, supportedKeys);
-        JsonNode options = node.path("options");
-        if (!AssertionParser.isAbsent(options)) {
-            SupportedKeys.check(options, path + ".options", SupportedKeys.TEST_OPTIONS);
-        }
         return new TestSpec(
                 node.path("description").asText(null),
                 parseVars(node.get("vars"), path + ".vars"),
                 AssertionParser.parseAll(node.get("assert"), path + ".assert"),
-                AssertionParser.number(node, "threshold", path),
-                strings(node.get("providers"), path + ".providers"),
-                strings(node.get("prompts"), path + ".prompts"),
-                providerOutput(node.get("providerOutput")),
-                repeat(options.get("repeat"), path + ".options.repeat"),
-                flag(options.get("disableVarExpansion"), path + ".options.disableVarExpansion"),
-                flag(options.get("disableDefaultAsserts"), path + ".options.disableDefaultAsserts"));
+                Nodes.number(node, "threshold", path),
+                new CaseFilter(Nodes.strings(node, "prompts", path), Nodes.strings(node, "providers", path)),
+                parseOutput(node.get("providerOutput")),
+                TestOptions.parse(node.path("options"), path + ".options"));
     }
 
     TestSpec withDefaults(TestSpec defaults) {
         Map<String, Object> allVars = new LinkedHashMap<>(defaults.vars);
         allVars.putAll(vars);
         List<AssertionSpec> allAssertions = new ArrayList<>();
-        if (!Boolean.TRUE.equals(disableDefaultAsserts)) {
+        if (options.inheritsAssertions()) {
             allAssertions.addAll(defaults.assertions);
         }
         allAssertions.addAll(assertions);
         return new TestSpec(
                 description,
                 allVars,
-                allAssertions,
+                List.copyOf(allAssertions),
                 threshold != null ? threshold : defaults.threshold,
-                providers != null ? providers : defaults.providers,
-                prompts != null ? prompts : defaults.prompts,
+                filter.withDefaults(defaults.filter),
                 providerOutput,
-                repeat != null ? repeat : defaults.repeat,
-                disableVarExpansion != null ? disableVarExpansion : defaults.disableVarExpansion,
-                disableDefaultAsserts);
-    }
-
-    int repetitions() {
-        return repeat == null ? 1 : repeat;
+                options.withDefaults(defaults.options));
     }
 
     private static Map<String, Object> parseVars(JsonNode node, String path) {
-        if (AssertionParser.isAbsent(node)) {
+        if (Nodes.isAbsent(node)) {
             return Map.of();
         }
         if (!node.isObject()) {
@@ -75,39 +60,10 @@ record TestSpec(
         return Json.toMap(node);
     }
 
-    private static String providerOutput(JsonNode node) {
-        return AssertionParser.isAbsent(node) ? null : node.isTextual() ? node.textValue() : Json.write(node);
-    }
-
-    private static List<String> strings(JsonNode node, String path) {
-        if (AssertionParser.isAbsent(node)) {
+    private static String parseOutput(JsonNode node) {
+        if (Nodes.isAbsent(node)) {
             return null;
         }
-        if (!node.isArray()) {
-            throw ConfigException.at(path, "expected a list");
-        }
-        List<String> values = new ArrayList<>();
-        node.forEach(item -> values.add(item.asText()));
-        return values;
-    }
-
-    private static Integer repeat(JsonNode node, String path) {
-        if (AssertionParser.isAbsent(node)) {
-            return null;
-        }
-        if (!node.isIntegralNumber() || !node.canConvertToInt() || node.intValue() < 1) {
-            throw ConfigException.at(path, "expected a positive integer");
-        }
-        return node.intValue();
-    }
-
-    private static Boolean flag(JsonNode node, String path) {
-        if (AssertionParser.isAbsent(node)) {
-            return null;
-        }
-        if (!node.isBoolean()) {
-            throw ConfigException.at(path, "expected true or false");
-        }
-        return node.booleanValue();
+        return node.isTextual() ? node.textValue() : Json.write(node);
     }
 }

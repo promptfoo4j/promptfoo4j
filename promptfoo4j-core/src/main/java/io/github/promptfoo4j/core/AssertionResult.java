@@ -1,25 +1,79 @@
 package io.github.promptfoo4j.core;
 
 import java.util.List;
+import java.util.Optional;
 
-/**
- * Outcome of one assertion.
- *
- * @param type     type as declared, including the {@code not-} prefix
- * @param expected expected value after rendering, or {@code null}
- * @param passed   whether the assertion passed
- * @param score    score between 0 and 1 for most types
- * @param weight   weight in the aggregate score
- * @param reason   explanation of the outcome
- * @param metric   declared metric name, or {@code null}
- * @param children results of the assertions in an {@code assert-set}
- */
-public record AssertionResult(
-        String type,
-        String expected,
-        boolean passed,
-        double score,
-        double weight,
-        String reason,
-        String metric,
-        List<AssertionResult> children) {}
+/** Outcome of one assertion. Immutable. */
+public final class AssertionResult {
+
+    private final AssertionSpec spec;
+    private final String expected;
+    private final String metric;
+    private final boolean passed;
+    private final double score;
+    private final String reason;
+    private final List<AssertionResult> children;
+
+    private AssertionResult(
+            AssertionSpec spec, String expected, String metric, Score score, List<AssertionResult> children) {
+        this.spec = spec;
+        this.expected = expected;
+        this.metric = metric;
+        this.passed = score.passed();
+        this.score = score.value();
+        this.reason = score.reason();
+        this.children = List.copyOf(children);
+    }
+
+    static AssertionResult single(AssertionSpec spec, String expected, String metric, Score score) {
+        return new AssertionResult(spec, expected, metric, score, List.of());
+    }
+
+    static AssertionResult set(AssertionSpec spec, String metric, List<AssertionResult> children) {
+        return new AssertionResult(spec, null, metric, Score.of(children, spec.threshold()), children);
+    }
+
+    /** Type as declared, including the {@code not-} prefix. */
+    public String type() {
+        return spec.typeName();
+    }
+
+    /** Expected value after rendering, or the threshold; empty if the assertion has neither. */
+    public Optional<String> expected() {
+        return Optional.ofNullable(expected);
+    }
+
+    /** Declared metric name; empty if there is none. */
+    public Optional<String> metric() {
+        return Optional.ofNullable(metric);
+    }
+
+    public boolean passed() {
+        return passed;
+    }
+
+    /** Score, between 0 and 1 except for assertions that only measure a value. */
+    public double score() {
+        return score;
+    }
+
+    /** Weight of this assertion in the aggregate score. */
+    public double weight() {
+        return spec.weight();
+    }
+
+    /** Explanation of the outcome. */
+    public String reason() {
+        return reason;
+    }
+
+    /** Results of the assertions in an {@code assert-set}; empty for other types. */
+    public List<AssertionResult> children() {
+        return children;
+    }
+
+    @Override
+    public String toString() {
+        return (passed ? "passed " : "failed ") + type() + ": " + reason;
+    }
+}

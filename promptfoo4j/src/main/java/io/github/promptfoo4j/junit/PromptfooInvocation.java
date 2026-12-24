@@ -1,18 +1,21 @@
 package io.github.promptfoo4j.junit;
 
 import io.github.promptfoo4j.core.EvalCase;
+import io.github.promptfoo4j.core.EvalExecutionException;
 import io.github.promptfoo4j.core.EvalResult;
 import io.github.promptfoo4j.core.EvalRunner;
 import java.util.List;
 import org.junit.jupiter.api.extension.AfterTestExecutionCallback;
+import org.junit.jupiter.api.extension.BeforeTestExecutionCallback;
 import org.junit.jupiter.api.extension.Extension;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.ParameterContext;
 import org.junit.jupiter.api.extension.ParameterResolver;
 import org.junit.jupiter.api.extension.TestTemplateInvocationContext;
+import org.opentest4j.TestAbortedException;
 
 final class PromptfooInvocation
-        implements TestTemplateInvocationContext, ParameterResolver, AfterTestExecutionCallback {
+        implements TestTemplateInvocationContext, ParameterResolver, BeforeTestExecutionCallback, AfterTestExecutionCallback {
 
     private final EvalCase evalCase;
     private final EvalRunner runner;
@@ -45,24 +48,27 @@ final class PromptfooInvocation
 
     @Override
     public Object resolveParameter(ParameterContext parameter, ExtensionContext context) {
-        return evaluate(context);
+        return result;
+    }
+
+    // Runs after @BeforeEach. JUnit would report an aborted parameter resolution as a failure.
+    @Override
+    public void beforeTestExecution(ExtensionContext context) {
+        result = instances.callWith(context.getRequiredTestInstances(), () -> runner.run(evalCase));
+        result.error().ifPresent(PromptfooInvocation::rethrow);
     }
 
     @Override
     public void afterTestExecution(ExtensionContext context) {
-        if (context.getExecutionException().isPresent()) {
-            return;
-        }
-        EvalResult evaluated = evaluate(context);
-        if (autoAssert || evaluated.hasError()) {
-            evaluated.assertPassed();
+        if (autoAssert && context.getExecutionException().isEmpty()) {
+            result.assertPassed();
         }
     }
 
-    private EvalResult evaluate(ExtensionContext context) {
-        if (result == null) {
-            result = instances.callWith(context.getRequiredTestInstances(), () -> runner.run(evalCase));
+    private static void rethrow(EvalExecutionException error) {
+        if (error.getCause() instanceof TestAbortedException aborted) {
+            throw aborted;
         }
-        return result;
+        throw error;
     }
 }
