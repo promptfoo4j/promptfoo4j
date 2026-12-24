@@ -109,7 +109,30 @@ function setUpMargin() {
   update();
 }
 
+async function countStars() {
+  const key = 'github-stars';
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (saved && Date.now() - saved.time < 60 * 60 * 1000) return saved.count;
+  const response = await fetch('https://api.github.com/repos/promptfoo4j/promptfoo4j');
+  if (!response.ok) return saved?.count;
+  const count = (await response.json()).stargazers_count;
+  localStorage.setItem(key, JSON.stringify({ count, time: Date.now() }));
+  return count;
+}
+
+async function setUpStars() {
+  // Without the count, the link to the repository still works.
+  const count = await countStars().catch(() => undefined);
+  if (!Number.isInteger(count)) return;
+  const link = document.querySelector('.repository');
+  const stars = link.querySelector('.stars');
+  stars.lastElementChild.textContent = new Intl.NumberFormat('en', { notation: 'compact' }).format(count);
+  stars.hidden = false;
+  link.setAttribute('aria-label', `promptfoo4j on GitHub, ${count} ${count === 1 ? 'star' : 'stars'}`);
+}
+
 setUpContents();
+setUpStars();
 document.querySelectorAll('.file').forEach((file) => {
   file.replaceChildren(...file.textContent.split(/(?<=\/)/).flatMap((part) => [part, document.createElement('wbr')]));
 });

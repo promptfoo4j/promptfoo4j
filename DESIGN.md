@@ -249,6 +249,7 @@ Small and plain; the text says what they do.
 Text links are Cover Blue with a 1px underline that becomes 2px on hover. Links in navigation and lists have no underline at rest; the page turn, margin and section lists gain one on hover, and the contents use a fill.
 
 ### Inputs / Fields
+- **Repository link:** the GitHub mark in white on the band, with a star and the count when it is known. Deep Cover Blue on hover. It sits before the search, so the count can appear without moving the other controls.
 - **Search trigger:** a white field on the band, 17.5rem wide and 2.75rem tall, with a search icon and the keyboard shortcut in a Leaf Blue key. The border shows on hover. It takes the full width on narrow screens, without the shortcut.
 - **Search overlay:** a white field and result list, at most 44rem wide, set 12vh from the top. Results use Leaf Blue on hover and underline the matched words in Cover Blue.
 
