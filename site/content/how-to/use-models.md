@@ -151,6 +151,8 @@ The key, the temperature and the other settings come from the application. `conf
 
 The repository has complete applications for [Spring Boot 4](https://github.com/promptfoo4j/promptfoo4j/tree/main/promptfoo4j-examples/spring-boot) and [Quarkus 4](https://github.com/promptfoo4j/promptfoo4j/tree/main/promptfoo4j-examples/quarkus).
 
+To test an agent instead of a model, see [Test agents]({=site.url('how-to/test-agents')}).
+
 ## Use a compatible server
 
 Many servers accept OpenAI's format. Set the address, and `apiKeyRequired: false` if there is no key:

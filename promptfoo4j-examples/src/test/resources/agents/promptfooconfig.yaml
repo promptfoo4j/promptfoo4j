@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+prompts:
+  - "{{ ticket }}"
+providers:
+  - id: java:team
+    # Example prices, in US dollars per token. The cost includes the calls of all the agents.
+    config:
+      inputCost: 0.000001
+      outputCost: 0.000005
+defaultTest:
+  assert:
+    - type: cost
+      threshold: 0.001
+tests:
+  - vars:
+      ticket: I was charged twice this month.
+    assert:
+      - type: contains
+        value: billing team
+  - vars:
+      ticket: My order is ten days late.
+    assert:
+      - type: contains
+        value: delivery team

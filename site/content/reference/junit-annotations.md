@@ -36,6 +36,7 @@ Makes a method or a field available in the config file as `java:<name>`.
 |---|---|
 | `Provider` | None |
 | LangChain4j's `ChatModel`, or a class that implements it, with `promptfoo4j-langchain4j` | `inputCost` and `outputCost` |
+| An [agent of LangChain4j]({=site.url('how-to/test-agents')}), with `promptfoo4j-langchain4j-agentic` | `inputCost` and `outputCost` |
 | Any type that a [`ProviderAdapter`]({=site.url('reference/java-api')}#provideradapter) supports | The ones that the adapter accepts |
 
 A field can have any visibility and can be static. It is read each time the provider is called, so it can be injected or set in a `@BeforeEach` method. If it is `null` at that moment, the test fails.

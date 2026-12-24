@@ -40,6 +40,7 @@
     <module>promptfoo4j-core</module>
     <module>promptfoo4j</module>
     <module>promptfoo4j-langchain4j</module>
+    <module>promptfoo4j-langchain4j-agentic</module>
     <module>promptfoo4j-examples</module>
   </modules>
 
@@ -92,6 +93,11 @@
       <dependency>
         <groupId>io.github.promptfoo4j</groupId>
         <artifactId>promptfoo4j-langchain4j</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.github.promptfoo4j</groupId>
+        <artifactId>promptfoo4j-langchain4j-agentic</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

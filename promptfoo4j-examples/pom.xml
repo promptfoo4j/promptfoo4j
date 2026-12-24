@@ -19,8 +19,17 @@
 
   <dependencies>
     <dependency>
+      <groupId>dev.langchain4j</groupId>
+      <artifactId>langchain4j-agentic</artifactId>
+    </dependency>
+    <dependency>
       <groupId>io.github.promptfoo4j</groupId>
       <artifactId>promptfoo4j</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.github.promptfoo4j</groupId>
+      <artifactId>promptfoo4j-langchain4j-agentic</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>

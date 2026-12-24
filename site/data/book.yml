@@ -28,6 +28,9 @@ chapters:
       - title: Use models
         path: how-to/use-models
         summary: "Call OpenAI, Anthropic and Ollama models from the config file."
+      - title: Test agents
+        path: how-to/test-agents
+        summary: "Use agents built with LangChain4j Agentic as providers."
       - title: Grade answers with a rubric
         path: how-to/grade-with-a-rubric
         summary: "Let a model, or your own code, judge an answer with llm-rubric."
