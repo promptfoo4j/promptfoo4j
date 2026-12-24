@@ -20,3 +20,7 @@ Each combination of prompt, model and test case runs as its own JUnit test.
 ## Disclaimer
 
 promptfoo4j is an independent project and is not affiliated with promptfoo.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
