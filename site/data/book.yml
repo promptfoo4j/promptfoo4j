@@ -25,15 +25,6 @@ chapters:
       - title: Check prompts without a model
         path: how-to/check-prompts-without-a-model
         summary: "Assert on the rendered prompt with the echo provider."
-      - title: Load content from files
-        path: how-to/load-content-from-files
-        summary: "Keep prompts, variables and test cases in their own files."
-      - title: Share defaults and filter combinations
-        path: how-to/share-defaults-and-filter
-        summary: "Avoid repetition and run only the combinations you need."
-      - title: Weight assertions
-        path: how-to/weight-assertions
-        summary: "Let a test pass with a good enough score."
       - title: Limit cost and latency
         path: how-to/limit-cost-and-latency
         summary: "Report the cost of a call and fail when it is too high."
@@ -55,13 +46,13 @@ chapters:
     pages:
       - title: Configuration file
         path: reference/configuration-file
-        summary: "Every supported key and how it is read."
+        summary: "The supported keys, with links to promptfoo's reference."
       - title: Assertions
         path: reference/assertions
-        summary: "The 14 assertion types, their values and thresholds."
+        summary: "The 14 supported types and what is particular to them."
       - title: Templates and files
         path: reference/templates-and-files
-        summary: "Variable expansion, template syntax and file:// paths."
+        summary: "What is supported in variables, templates and file:// paths."
       - title: JUnit annotations
         path: reference/junit-annotations
         summary: "@PromptfooTest, @PromptfooProvider and their lifecycle."
@@ -80,7 +71,7 @@ chapters:
         summary: "How combinations are built and when providers are called."
       - title: How scoring works
         path: explanation/how-scoring-works
-        summary: "Scores, weights and what a threshold changes."
+        summary: "What a threshold changes, and why errors have no score."
       - title: Why unsupported features are errors
         path: explanation/unsupported-features
         summary: "A test that skips a check without telling you is worse than no test."

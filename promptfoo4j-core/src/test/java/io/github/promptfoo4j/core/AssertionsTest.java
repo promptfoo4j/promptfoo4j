@@ -98,6 +98,35 @@ class AssertionsTest {
     }
 
     @Test
+    void assertionWithoutWeightNeverFailsTheTest() {
+        EvalResult result = single("""
+                prompts: [abc]
+                providers: [echo]
+                tests: [{assert: [{type: contains, value: a}, {type: contains, value: z, weight: 0}]}]
+                """);
+
+        assertThat(result.passed()).isTrue();
+        assertThat(result.score()).isEqualTo(1);
+        assertThat(result.assertions().get(1).passed()).isTrue();
+        assertThat(result.assertions().get(1).score()).isZero();
+    }
+
+    @Test
+    void assertSetWithoutWeightCanStillFailTheTest() {
+        EvalResult result = single("""
+                prompts: [abc]
+                providers: [echo]
+                tests:
+                  - assert:
+                      - {type: contains, value: a}
+                      - {type: assert-set, weight: 0, assert: [{type: contains, value: z}]}
+                """);
+
+        assertThat(result.passed()).isFalse();
+        assertThat(result.score()).isEqualTo(1);
+    }
+
+    @Test
     void assertSetCountsAsOneAssertion() {
         EvalResult result = single("""
                 prompts: [abc]

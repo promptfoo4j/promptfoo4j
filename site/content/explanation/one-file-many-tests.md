@@ -17,7 +17,7 @@ Take a file with two prompts, two providers and three test cases. It produces 2 
 
 Two things multiply it further. A variable with a list of texts creates a copy of the test case for each item, and `repeat` runs each combination again.
 
-With a real model, each of these tests is a call that takes time and costs money. Before you add a provider or a list, multiply. [Filters]({=site.url('how-to/share-defaults-and-filter')}) leave out the combinations that you do not need.
+With a real model, each of these tests is a call that takes time and costs money. Before you add a provider or a list, multiply. [Filters](https://www.promptfoo.dev/docs/configuration/test-cases/#filtering-tests-by-prompt) leave out the combinations that you do not need.
 
 ## Why each combination is a test
 

@@ -26,7 +26,9 @@ public final class AssertionResult {
     }
 
     static AssertionResult single(AssertionSpec spec, String expected, String metric, Score score) {
-        return new AssertionResult(spec, expected, metric, score, List.of());
+        // As in promptfoo, an assertion without weight only records its score. This does not apply to sets.
+        Score recorded = spec.weight() == 0 ? new Score(true, score.value(), score.reason()) : score;
+        return new AssertionResult(spec, expected, metric, recorded, List.of());
     }
 
     static AssertionResult set(AssertionSpec spec, String metric, List<AssertionResult> children) {

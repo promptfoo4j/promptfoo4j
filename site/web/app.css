@@ -57,9 +57,7 @@ main:focus { outline: none; }
 
 /* Cover band */
 .cover { display: flex; align-items: center; gap: 1rem; min-height: 5.5rem; padding: 1.25rem 4rem 1.25rem 2.5rem; background: var(--cover); color: var(--cover-ink); }
-.opening .cover { min-height: 9.375rem; }
 .cover-name { margin-right: auto; color: inherit; font: 600 1.75rem/1 var(--sans); text-decoration: none; }
-.opening .cover-name { font-size: 2.75rem; }
 .cover-name:hover { text-decoration: underline; }
 .cover :focus-visible { outline-color: var(--cover-ink); }
 .contents-toggle { display: none; padding: 0.625rem 0.875rem; border: 1px solid var(--cover-ink-soft); border-radius: 3px; background: transparent; color: inherit; font: 600 1rem/1.2 var(--sans); cursor: pointer; }
@@ -74,7 +72,6 @@ main:focus { outline: none; }
 .contents { position: sticky; top: 0; align-self: start; height: calc(100vh - var(--visible-cover, 5.5rem)); overflow-y: auto; scrollbar-color: var(--rule) transparent; padding: 1.5rem 1rem 1.5rem 2rem; font: 0.9375rem/1.3 var(--sans);
   /* The shade at the lower edge disappears at the end of the list. */
   background: linear-gradient(var(--leaf), var(--leaf)) bottom / 100% 2.5rem no-repeat local, linear-gradient(to top, #c3cfeb, transparent) bottom / 100% 1.25rem no-repeat scroll, var(--leaf); }
-.opening .contents { height: calc(100vh - var(--visible-cover, 9.375rem)); }
 .contents h2 { margin: 0 0 0.125rem; font-size: 1.0625rem; font-weight: 600; }
 .contents section + section { margin-top: 1rem; }
 .contents ul { margin: 0; padding: 0; list-style: none; }
@@ -165,7 +162,7 @@ td code { white-space: nowrap; }
 .turn .next { margin-left: auto; text-align: right; }
 
 /* Chapter opener */
-.opener { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2.5rem; align-items: last baseline; margin: -3.5rem -4.5rem 3rem; padding: 0 4.5rem 2.5rem; background: var(--cover); color: var(--cover-ink); }
+.opener { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2.5rem; align-items: last baseline; margin: -3.5rem -4.5rem 3rem; padding: 1.5rem 4.5rem 2.5rem; background: var(--cover); color: var(--cover-ink); }
 .opener .numeral { font: 700 13rem/0.8 var(--serif); font-variant-numeric: lining-nums; }
 .opener h1 { margin-bottom: 0.5rem; }
 .opener p { max-width: 46ch; margin: 0; color: var(--cover-ink-soft); font-size: 1.25rem; line-height: 1.45; }
@@ -204,13 +201,13 @@ td code { white-space: nowrap; }
 .search-overlay .search-close { min-width: 2rem; justify-content: center; right: 0.625rem; }
 
 @media (max-width: 62rem) {
-  .cover, .opening .cover { min-height: 0; padding: 1rem 1.25rem; flex-wrap: wrap; }
-  .cover-name, .opening .cover-name { font-size: 1.5rem; }
+  .cover { min-height: 0; padding: 1rem 1.25rem; flex-wrap: wrap; }
+  .cover-name { font-size: 1.5rem; }
   .cover .search-trigger-input { order: 3; width: 100%; }
   .cover .search-trigger-shortcut { display: none; }
   .js .contents-toggle { display: block; }
   .book { display: block; background: none; }
-  .contents, .opening .contents { position: static; height: auto; background: var(--leaf); font-size: 1rem; padding: 1.5rem 1.25rem 2rem; }
+  .contents { position: static; height: auto; background: var(--leaf); font-size: 1rem; padding: 1.5rem 1.25rem 2rem; }
   .js .contents:not(.open) { display: none; }
   .contents a { padding-block: 0.6rem; }
   main { padding: 2rem 1.25rem 3.5rem; }

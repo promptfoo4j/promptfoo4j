@@ -1,21 +1,25 @@
 ---
 title: Configuration file
-description: Every key that promptfoo4j reads from a promptfoo config file.
+description: The keys that promptfoo4j reads from a promptfoo config file, and where each one is documented.
 ---
+
+The format belongs to promptfoo, and its [configuration reference](https://www.promptfoo.dev/docs/configuration/reference/) describes each key. This page lists the keys that promptfoo4j supports, and what is particular to them here.
 
 The file is YAML. It is checked against promptfoo's official JSON schema, and then against the keys on this page. A key that is not listed here is an error, except for the three under [Ignored keys](#ignored-keys).
 
 ## Root keys
 
-| Key | Type | Description |
-|---|---|---|
-| `prompts` | text or list | Required. See [Prompts](#prompts). |
-| `providers` | text or list | Required. See [Providers](#providers). |
-| `tests` | path or list | Test cases, or `file://` paths to them. Without it, each prompt and provider runs once, with `defaultTest`. |
-| `defaultTest` | object or path | Values for every test case. |
-| `env` | object | Values for `env` in templates. They replace environment variables with the same name. |
-| `description` | text | Not used in results. |
-| `tags`, `metadata` | object | Accepted, without effect. |
+promptfoo's reference: [Config](https://www.promptfoo.dev/docs/configuration/reference/#config).
+
+| Key | In promptfoo4j |
+|---|---|
+| `prompts` | Required. A text or a list. See [Prompts](#prompts). |
+| `providers` | Required. `targets` is not supported. See [Providers](#providers). |
+| `tests` | A list of test cases, or `file://` paths to them. Without it, each combination runs with `defaultTest`. |
+| `defaultTest` | An object or a path. See [Default values](#default-values). |
+| `env` | Values for `env` in templates. |
+| `description` | Accepted. Not used in results. |
+| `tags`, `metadata` | Accepted, without effect. |
 
 ## Ignored keys
 
@@ -23,75 +27,49 @@ The file is YAML. It is checked against promptfoo's official JSON schema, and th
 
 ## Prompts
 
-An item of `prompts` is a text, a `file://` path or an object:
+promptfoo's guide: [Prompts](https://www.promptfoo.dev/docs/configuration/prompts/).
 
-| Key | Description |
-|---|---|
-| `id` | Prompt text or `file://` path, if there is no `raw`. It can be used in filters. |
-| `raw` | Prompt text or `file://` path. |
-| `label` | Name in results and filters. By default, the text or the file path. |
+An item of `prompts` is a text, a `file://` path or an object with `id`, `raw` and `label`. One of `id` and `raw` is required. The object form of the whole `prompts` key is not supported.
 
-One of `id` and `raw` is required. The object form of the whole `prompts` key is not supported.
-
-| Prompt file | How it is read |
-|---|---|
-| `.txt` | One prompt, or several separated by lines with `---`. |
-| `.json` | One prompt. Variables are replaced inside each string. |
-| `.yaml`, `.yml` | One prompt, converted to JSON. |
+[Templates and files]({=site.url('reference/templates-and-files')}) lists the file formats.
 
 ## Providers
 
-An item of `providers` is an identifier or an object:
-
-| Key | Description |
-|---|---|
-| `id` | Required. Identifier of the provider. |
-| `label` | Name in results and filters. By default, the last part of the identifier. |
-| `config` | Options for the provider. |
+An item of `providers` is an identifier, or an object with `id`, `label` and `config`. Only these identifiers exist:
 
 | Identifier | Description |
 |---|---|
-| `echo` | Returns the prompt. |
+| [`echo`](https://www.promptfoo.dev/docs/providers/echo/) | Returns the prompt. |
 | `java:<name>` | Calls the `@PromptfooProvider("<name>")` method. Does not accept `config`. |
 | Others | Any identifier supported by a [`ProviderFactory`]({=site.url('how-to/add-a-provider-type')}). |
 
+Without a `label`, results show the last part of the identifier.
+
 ## Test cases
 
-| Key | Type | Description |
-|---|---|---|
-| `description` | text | Name in results. |
-| `vars` | object | Variables. A list of texts creates one test for each item. See [Templates and files]({=site.url('reference/templates-and-files')}). |
-| `assert` | list | See [Assertions]({=site.url('reference/assertions')}). Without assertions, the test passes if the provider answers. |
-| `threshold` | number | Lowest score to pass. Replaces the rule that every assertion must pass. |
-| `prompts` | list | Prompts to use. See [Filters](#filters). |
-| `providers` | list | Providers to use. See [Filters](#filters). |
-| `providerOutput` | any | Output to check, instead of calling the provider. |
-| `options` | object | See [Options](#options). |
-| `metadata` | object | Accepted, without effect. |
+promptfoo's reference: [Test Case](https://www.promptfoo.dev/docs/configuration/reference/#test-case).
 
-`defaultTest` accepts the same keys, except `description` and `providerOutput`.
-
-| Key in `defaultTest` | How it combines with a test case |
+| Key | In promptfoo4j |
 |---|---|
-| `vars` | Merged. The test case wins. |
-| `assert` | Added before the assertions of the test case. |
-| `threshold`, `prompts`, `providers` | Used if the test case does not set them. |
-| `options` | Each option is used if the test case does not set it, except `disableDefaultAsserts`. |
+| `description` | Part of the [name of the test]({=site.url('reference/junit-annotations')}#test-names). |
+| `vars` | An object. A [list of texts](https://www.promptfoo.dev/docs/configuration/guide/#multiple-variables-in-a-single-test-case) creates one JUnit test for each item. |
+| `assert` | See [Assertions]({=site.url('reference/assertions')}). Without assertions, the test passes if the provider answers. |
+| `threshold` | See [How scoring works]({=site.url('explanation/how-scoring-works')}). |
+| `prompts`, `providers` | See [Filters](#filters). |
+| `providerOutput` | Output to check, instead of calling the provider. |
+| `options` | Only `repeat`, `disableVarExpansion` and `disableDefaultAsserts`. |
+| `metadata` | Accepted, without effect. |
 
-## Options
+With `repeat`, each repetition is a separate JUnit test, and all of them must pass.
 
-| Key | Default | Description |
-|---|---|---|
-| `repeat` | `1` | Number of times to run each combination. |
-| `disableVarExpansion` | `false` | Treats a list of texts, or a path to several files, as one value. |
-| `disableDefaultAsserts` | `false` | Leaves out the assertions of `defaultTest`. Only has effect in a test case. |
+## Default values
+
+promptfoo's guide: [Default test cases](https://www.promptfoo.dev/docs/configuration/guide/#default-test-cases).
+
+`defaultTest` accepts the keys of a test case, except `description` and `providerOutput`. `disableDefaultAsserts` only has effect in a test case.
 
 ## Filters
 
-An item of `prompts` or `providers` in a test case matches an identifier or label when it is:
+promptfoo's guide: filters by [prompt](https://www.promptfoo.dev/docs/configuration/test-cases/#filtering-tests-by-prompt) and by [provider](https://www.promptfoo.dev/docs/configuration/test-cases/#filtering-tests-by-provider).
 
-| Form | Example | Matches |
-|---|---|---|
-| The same text | `java:router` | `java:router` |
-| A prefix before `:` | `java` | `java:router`, `java:summarizer` |
-| The start, followed by `*` | `first*` | `first sentence`, `first words` |
+Labels, identifiers, prefixes such as `java` for `java:router`, and patterns that end with `*` are supported. An item that matches nothing is an error, also in `defaultTest`. An empty list leaves the test case out. If no test case is left, JUnit reports an error.

@@ -148,4 +148,4 @@ Set it back to `0.7` before you go on.
 
 You compared two implementations with the same cases, described quality as assertions, and used weights and a threshold to choose what matters.
 
-To understand the numbers, read [How scoring works]({=site.url('explanation/how-scoring-works')}). To see every check that you can use, see [Assertions]({=site.url('reference/assertions')}).
+To understand the numbers, read about [weights](https://www.promptfoo.dev/docs/configuration/expected-outputs/#weighted-assertions) in promptfoo's documentation, and [How scoring works]({=site.url('explanation/how-scoring-works')}) in a JUnit test. To see every check that you can use, see [Assertions]({=site.url('reference/assertions')}).

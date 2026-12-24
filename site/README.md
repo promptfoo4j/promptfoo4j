@@ -27,4 +27,6 @@ The content follows [Diátaxis](https://diataxis.fr). Before you add a page, dec
 
 Add each page to `data/book.yml` too. It defines the contents, the numbers and the order of the previous and next links.
 
+Do not repeat promptfoo's [documentation](https://www.promptfoo.dev/docs/intro/). Link to the section that explains the format, and write only what is particular to promptfoo4j: what is supported, what differs and how it works with JUnit. Check in the code that both behave the same before you link. Tutorials are the exception, because the reader must be able to finish them without leaving the page.
+
 Write Qute expressions as `{=...}`. Text such as `{{ ticket }}` is not evaluated. To show the name of a file, put `<p class="file">path</p>` before its code block.

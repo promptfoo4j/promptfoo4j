@@ -14,7 +14,7 @@ Use this guide if you already have a promptfoo config file. The file can stay wh
 void evaluates() {}
 ```
 
-Paths that start with `file://` are relative to the config file, as in promptfoo.
+Paths that start with `file://` are relative to the config file. [Templates and files]({=site.url('reference/templates-and-files')}) lists the formats that promptfoo4j can load.
 
 ## Connect the providers
 

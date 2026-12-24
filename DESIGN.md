@@ -83,10 +83,6 @@ components:
     rounded: "{rounded.none}"
     padding: "1.25rem 4rem 1.25rem 2.5rem"
     height: "5.5rem"
-  cover-band-opening:
-    backgroundColor: "{colors.cover}"
-    textColor: "{colors.cover-ink}"
-    height: "9.375rem"
   search-trigger:
     backgroundColor: "{colors.page}"
     textColor: "{colors.ink-faint}"
@@ -215,7 +211,7 @@ One strong blue on white, with pale tints of the same blue for apparatus and a r
 
 The wide layout is a book: a 20.625rem contents leaf at the left and the page at the right. The contents stick to the top of the viewport and scroll on their own, and the current entry is brought into view. The page has 4.5rem side gutters, 3.5rem above and 5rem below.
 
-The cover band is 9.375rem tall on the home page, chapter openers and the 404 page, and 5.5rem on section pages. Text and section lists stay within 43rem. The home page may reach 60rem to place two listings side by side, in a 2 to 3 ratio.
+The cover band is 5.5rem tall on every page. Text and section lists stay within 43rem. The home page may reach 60rem to place two listings side by side, in a 2 to 3 ratio.
 
 From 80rem, section pages gain a quiet margin of 11rem to 13rem with the headings of the page. It has no background or border, so the page still reads as one sheet.
 

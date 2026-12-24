@@ -5,19 +5,11 @@ description: Report the cost of a call from a provider, and fail tests that are 
 
 ## Limit the latency
 
-The time of each provider call is always measured. Set the limit in milliseconds:
-
-```yaml
-assert:
-  - type: latency
-    threshold: 2000
-```
-
-Only the call is measured, without `@BeforeEach` or the template.
+Use promptfoo's [`latency`](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#latency) assertion. The time of each provider call is always measured, so your provider does not need to report it. Only the call is measured, without `@BeforeEach` or the template.
 
 ## Limit the cost
 
-promptfoo4j does not know the price of a call. Return a `ProviderResponse` with the cost in US dollars, calculated by your code:
+promptfoo's [`cost`](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#cost) assertion needs a provider that reports the cost, and promptfoo4j does not know the price of a call. Return a `ProviderResponse` with the cost in US dollars, calculated by your code:
 
 <p class="file">src/test/java/com/example/CostTest.java</p>
 
@@ -66,13 +58,4 @@ If the provider does not report a cost, a `cost` assertion is an error, not a su
 
 ## Record the cost without a limit
 
-Give the assertion a `metric` and a weight of zero. It never fails and does not change the score:
-
-```yaml
-assert:
-  - type: cost
-    metric: price
-    weight: 0
-```
-
-You can then read it in Java, from the [result of the evaluation]({=site.url('how-to/add-checks-in-java')}).
+Leave out the threshold, and give the assertion a `metric` and `weight: 0`, as in [promptfoo's example](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#cost). You can then read the cost in Java, from the [result of the evaluation]({=site.url('how-to/add-checks-in-java')}).

@@ -62,6 +62,34 @@ class ConfigValidationTest {
                 .hasMessageContaining("tests[0].threshold");
     }
 
+    @ParameterizedTest
+    @CsvSource(delimiter = '|', textBlock = """
+            tests: [{prompts: [hi, typo]}]                      | tests[0].prompts[1]: "typo" matches no prompt; available: hi
+            tests: [{providers: ['open*']}]                     | tests[0].providers[0]: "open*" matches no provider; available: echo
+            defaultTest: {prompts: [typo]}                      | defaultTest.prompts[0]: "typo"
+            defaultTest: {providers: [typo]}                    | defaultTest.providers[0]: "typo"
+            """)
+    void rejectsFiltersThatMatchNothing(String yaml, String message) {
+        assertThatThrownBy(() -> Suites.load(dir, BASE + yaml))
+                .isInstanceOf(ConfigException.class)
+                .hasMessageContaining(message);
+    }
+
+    @Test
+    void rejectsADefaultFilterThatEveryTestReplaces() {
+        assertThatThrownBy(() -> Suites.load(dir, BASE + """
+                defaultTest: {prompts: [typo]}
+                tests: [{prompts: [hi]}]
+                """))
+                .isInstanceOf(ConfigException.class)
+                .hasMessageContaining("defaultTest.prompts[0]");
+    }
+
+    @Test
+    void acceptsAnEmptyFilter() {
+        assertThat(Suites.load(dir, BASE + "tests: [{prompts: []}, {}]").cases()).hasSize(1);
+    }
+
     @Test
     void acceptsKeysWithoutEffect() {
         assertThat(Suites.load(dir, BASE + "sharing: false\noutputPath: out.json").cases()).hasSize(1);

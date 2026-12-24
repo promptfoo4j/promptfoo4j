@@ -1,9 +1,9 @@
 ---
 title: Check prompts without a model
-description: Use the echo provider to assert on the rendered prompt before you spend money on a model.
+description: Use the echo provider to assert on the rendered prompt in a JUnit test.
 ---
 
-The `echo` provider returns the prompt that it receives. With it, you can check what your templates produce, without an API key and without cost.
+promptfoo's [`echo` provider](https://www.promptfoo.dev/docs/providers/echo/) returns the prompt that it receives. With it, a JUnit test can check what your templates produce, without an API key and without cost.
 
 <p class="file">src/test/resources/prompts.yaml</p>
 
@@ -20,10 +20,6 @@ tests:
     assert:
       - type: contains
         value: "in {{ language }}:"
-      - type: contains
-        value: My order never arrived.
-      - type: word-count
-        value: { max: 60 }
 ```
 
 <p class="file">src/test/java/com/example/PromptTest.java</p>
@@ -42,18 +38,6 @@ class PromptTest {
 
 `language` is a list, so this file runs two tests.
 
-## Find missing variables
+A variable that does not exist is replaced by nothing, and the test still runs. To notice it, assert on the text around the variable, as this example does.
 
-A variable that does not exist is replaced by nothing, and the test still runs. To notice it, assert on the text around the variable, as `"in {{ language }}:"` does above.
-
-## Check the assertions instead
-
-If you want to check your assertions against a known answer, set `providerOutput` in the test case. The provider is not called:
-
-```yaml
-tests:
-  - providerOutput: The package arrives on Monday.
-    assert:
-      - type: icontains
-        value: monday
-```
+To check your assertions against a known answer instead, set [`providerOutput`](https://www.promptfoo.dev/docs/configuration/reference/#test-case) in the test case. The provider is not called.

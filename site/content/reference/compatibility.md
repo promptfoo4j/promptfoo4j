@@ -55,4 +55,6 @@ There is no cache, HTML report or command line.
 | JUnit | 5.10 or later, and 6. Tested with 5.10.5 and 6.1.3. |
 | promptfoo schema | Commit `48d7fa5`. |
 
+The links to promptfoo's documentation open its current version, which can describe features that are newer than this commit.
+
 promptfoo4j is an independent project and is not affiliated with promptfoo.

@@ -1,32 +1,22 @@
 ---
 title: Templates and files
-description: How variables are expanded, how templates are rendered and which files can be loaded.
+description: What promptfoo4j supports in variables, templates and file paths.
 ---
 
 ## Variables
 
-| Value in `vars` | Result |
-|---|---|
-| Text, number, boolean or object | One value. |
-| List whose first item is a text | One test for each item. |
-| Any other list | One value, the whole list. |
-| `file://` path | The content of the file. |
-| `file://` path with a pattern | One test for each file, in alphabetical order. |
+promptfoo's guide explains [lists of values](https://www.promptfoo.dev/docs/configuration/guide/#multiple-variables-in-a-single-test-case), [variables from files](https://www.promptfoo.dev/docs/configuration/guide/#import-vars-from-separate-files) and [variables that use others](https://www.promptfoo.dev/docs/configuration/guide/#variable-composition). In promptfoo4j:
 
-If more than one variable has several values, every combination is tested. Set `disableVarExpansion` to keep a list as one value.
-
-A variable can refer to another one as `{{ name }}`.
+- each value of a list, and each file that matches a pattern, is a separate JUnit test;
+- a list is expanded only if its first item is a text. Any other list is one value;
+- `disableVarExpansion` keeps a list, or a path to several files, as one value;
+- `vars` must be an object. A path to a file with all the variables is not supported.
 
 ## Templates
 
-Templates use the syntax of Jinja, processed by [Jinjava](https://github.com/HubSpot/jinjava). They are accepted in prompts, and in `value` and `metric` of assertions.
+promptfoo uses [Nunjucks](https://www.promptfoo.dev/docs/configuration/guide/#using-nunjucks-templates). promptfoo4j uses [Jinjava](https://github.com/HubSpot/jinjava), which has a similar syntax, but some filters differ. Templates are accepted in prompts, and in `value` and `metric` of assertions.
 
-```text
-{% if language != "English" %}Answer in {{ language }}.{% endif %}
-Question: {{ question | trim }}
-```
-
-- `env` gives access to environment variables: `{{ env.REGION }}`.
+- [`env`](https://www.promptfoo.dev/docs/configuration/guide/#accessing-environment-variables) gives access to environment variables.
 - A variable that does not exist becomes an empty text.
 - A template with a tag that is not closed is used as it is, without replacing anything.
 - Template syntax inside the output of a provider is never executed.
@@ -38,11 +28,11 @@ A path starts with `file://` and is relative to the directory of the config file
 
 Patterns accept `*`, `**`, `?`, `[abc]` and `{a,b}`. A pattern that matches no file is an error.
 
-| Where | Extensions |
-|---|---|
-| `prompts` | `txt`, `json`, `yaml`, `yml` |
-| `tests`, `defaultTest` | `yaml`, `yml`, `json` |
-| `vars` | `txt`, `md`, `json`, `csv`, `html`, `xml`, `yaml`, `yml` |
-| `value` of an assertion | `txt`, `json`, `yaml`, `yml` |
+| Where | Extensions | promptfoo's guide |
+|---|---|---|
+| `prompts` | `txt`, `json`, `yaml`, `yml` | [File-based prompts](https://www.promptfoo.dev/docs/configuration/prompts/#file-based-prompts) |
+| `tests`, `defaultTest` | `yaml`, `yml`, `json` | [External test files](https://www.promptfoo.dev/docs/configuration/test-cases/#external-test-files) |
+| `vars` | `txt`, `md`, `json`, `csv`, `html`, `xml`, `yaml`, `yml` | [Import vars](https://www.promptfoo.dev/docs/configuration/guide/#import-vars-from-separate-files) |
+| `value` of an assertion | `txt`, `json`, `yaml`, `yml` | [Raw files](https://www.promptfoo.dev/docs/configuration/expected-outputs/#raw-files) |
 
 `defaultTest` does not accept patterns. A CSV file in `vars` is loaded as text, not as test cases.

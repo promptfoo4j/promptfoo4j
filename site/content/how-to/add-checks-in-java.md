@@ -3,7 +3,28 @@ title: Add checks in Java
 description: Receive the evaluation result in the test method and use it in your own assertions.
 ---
 
-Some checks are easier to write in Java, such as parsing the output or using a class of your application. Add an `EvalResult` parameter to the test method:
+Some checks are easier to write in Java, such as parsing the output or using a class of your application. Add an `EvalResult` parameter to the test method.
+
+This config file has a [weight and a threshold](https://www.promptfoo.dev/docs/configuration/expected-outputs/#setting-a-score-requirement), so there is a score to check:
+
+<p class="file">src/test/resources/weights.yaml</p>
+
+```yaml
+prompts:
+  - "{{ answer }}"
+providers:
+  - echo
+tests:
+  - vars:
+      answer: Your refund is on its way
+    threshold: 0.7
+    assert:
+      - type: icontains
+        value: refund
+        weight: 3
+      - type: regex
+        value: '\.$'
+```
 
 <p class="file">src/test/java/com/example/JavaChecksTest.java</p>
 
@@ -25,7 +46,7 @@ class JavaChecksTest {
 }
 ```
 
-This example uses the file from [Weight assertions]({=site.url('how-to/weight-assertions')}). The method runs once for each combination. After it returns, the assertions of the file are checked too, so the test needs both to pass.
+The method runs once for each combination. After it returns, the assertions of the file are checked too, so the test needs both to pass.
 
 ## Check the file first
 

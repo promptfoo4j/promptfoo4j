@@ -1,89 +1,33 @@
 ---
 title: Assertions
-description: The 14 assertion types, their values, thresholds and failure rules.
+description: The 14 assertion types that promptfoo4j supports, and what is particular to each one here.
 ---
 
-## Keys
+promptfoo documents [how assertions work](https://www.promptfoo.dev/docs/configuration/expected-outputs/) and [what each type checks](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/). This page lists the types that promptfoo4j supports, and what you need to know to use them here.
 
-| Key | Default | Description |
-|---|---|---|
-| `type` | | Required. One of the types on this page. |
-| `value` | | Expected value. Required by every type except `latency`, `cost` and `assert-set`. |
-| `threshold` | | Limit used by `levenshtein`, `latency`, `cost` and `assert-set`. |
-| `weight` | `1` | Weight in the score of the test. |
-| `metric` | | Name for the result, available in Java. |
+## Supported types
 
-Every type except `assert-set` accepts the prefix `not-`, which inverts the result: `not-contains`, `not-regex`.
+| Type | In promptfoo4j |
+|---|---|
+| [`equals`](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#equality) | An object or a list is compared with the output by content, as JSON. |
+| [`contains`, `icontains`](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#contains) | |
+| [`contains-any`, `icontains-any`](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#contains-any) | Also accepts one text with commas: `refund, money back`. |
+| [`contains-all`, `icontains-all`](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#contains-all) | Also accepts one text with commas. |
+| [`starts-with`](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#starts-with) | |
+| [`regex`](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#regex) | Uses the syntax of Java. |
+| [`word-count`](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#word-count) | |
+| [`levenshtein`](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#levenshtein-distance) | The threshold is `5` by default. |
+| [`latency`](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#latency) | `threshold` is required. Measures only the call to the provider. |
+| [`cost`](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#cost) | Needs a provider that [reports the cost]({=site.url('how-to/limit-cost-and-latency')}). `threshold` is required, unless there is a `metric` and `weight: 0`. |
+| [`assert-set`](https://www.promptfoo.dev/docs/configuration/expected-outputs/#grouping-assertions-via-assertion-sets) | Cannot contain another set. Does not accept `not-`. |
 
-Texts in `value` are templates, so they can use the variables of the test case. A value can also be a `file://` path to a `.txt`, `.json`, `.yaml` or `.yml` file.
+Every type except `assert-set` accepts the prefix `not-`, such as `not-contains`. Any other type is an [error]({=site.url('explanation/unsupported-features')}).
 
-## Text
+## Supported keys
 
-| Type | Value | Passes when the output |
-|---|---|---|
-| `equals` | any | Is exactly the value. If the value is an object or a list, the output is read as JSON and compared by content. |
-| `contains` | text or number | Contains the value. |
-| `contains-any` | list | Contains at least one item. |
-| `contains-all` | list | Contains every item. |
-| `icontains` | text or number | Contains the value, ignoring case. |
-| `icontains-any` | list | Contains at least one item, ignoring case. |
-| `icontains-all` | list | Contains every item, ignoring case. |
-| `starts-with` | text or number | Starts with the value. |
-| `regex` | text | Has a part that matches the Java regular expression. |
+`type`, `value`, `threshold`, `weight` and `metric`, as in promptfoo's [assertion properties](https://www.promptfoo.dev/docs/configuration/expected-outputs/#assertion-properties), and `assert` in a set. The name in `metric` is available [in Java]({=site.url('reference/java-api')}#assertionresult); there is no report that groups results by metric.
 
-For the types that take a list, you can write one text with commas instead: `refund, money back`. Put an item in double quotes if it contains a comma.
-
-```yaml
-assert:
-  - type: icontains-any
-    value: [refund, money back]
-  - type: not-contains
-    value: As an AI
-```
-
-## Size and similarity
-
-| Type | Value | Threshold | Passes when |
-|---|---|---|---|
-| `word-count` | number | | The output has exactly this number of words. |
-| `word-count` | `min` and `max`, or one of them | | The number of words is in the range, limits included. |
-| `levenshtein` | text | `5` by default | The number of characters to change is not greater than the threshold. |
-
-```yaml
-assert:
-  - type: word-count
-    value: { min: 5, max: 40 }
-  - type: levenshtein
-    value: Your order arrives on Monday.
-    threshold: 3
-```
-
-## Cost and time
-
-| Type | Threshold | Passes when |
-|---|---|---|
-| `latency` | Required, in milliseconds | The provider call did not take longer. |
-| `cost` | Required, in US dollars | The reported cost is not greater. |
-
-`cost` needs a provider that reports the cost. Otherwise the evaluation is an error. The threshold is optional if the assertion has a `metric` and `weight: 0`. The assertion then always passes, and its score is the cost.
-
-## Groups
-
-`assert-set` contains other assertions in `assert`, and counts as one:
-
-```yaml
-assert:
-  - type: assert-set
-    threshold: 0.5
-    weight: 2
-    assert:
-      - type: icontains
-        value: refund
-      - type: icontains
-        value: money back
-```
-
-Without a threshold, every assertion in the set must pass. A set cannot contain another set.
+A `value` can use the variables of the test case, or be a `file://` path to a `.txt`, `.json`, `.yaml` or `.yml` file. The content of a file is not a template.
 
 ## Invalid values
 
