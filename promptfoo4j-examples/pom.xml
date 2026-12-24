@@ -11,6 +11,7 @@
 
   <artifactId>promptfoo4j-examples</artifactId>
   <name>promptfoo4j examples</name>
+  <description>Examples of promptfoo4j that run offline, without an API key; not published</description>
 
   <properties>
     <maven.deploy.skip>true</maven.deploy.skip>

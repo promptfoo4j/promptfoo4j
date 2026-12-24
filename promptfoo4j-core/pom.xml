@@ -11,6 +11,7 @@
 
   <artifactId>promptfoo4j-core</artifactId>
   <name>promptfoo4j core</name>
+  <description>Java engine that reads promptfoo configuration files, runs the evaluations and checks the assertions, independently of any test framework</description>
 
   <dependencies>
     <dependency>

@@ -11,6 +11,7 @@
 
   <artifactId>promptfoo4j</artifactId>
   <name>promptfoo4j</name>
+  <description>JUnit integration that runs each combination of prompt, provider and test case in a promptfoo configuration file as a test</description>
 
   <dependencies>
     <dependency>

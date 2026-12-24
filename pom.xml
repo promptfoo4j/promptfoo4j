@@ -11,7 +11,7 @@
   <packaging>pom</packaging>
 
   <name>promptfoo4j parent</name>
-  <description>Run promptfoo evaluations as JUnit tests, in pure Java</description>
+  <description>Parent of the promptfoo4j modules, which run promptfoo evaluations as JUnit tests in pure Java</description>
   <url>https://github.com/promptfoo4j/promptfoo4j</url>
   <licenses>
     <license>
