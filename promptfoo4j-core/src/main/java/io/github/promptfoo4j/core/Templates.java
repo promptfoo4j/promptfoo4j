@@ -3,18 +3,13 @@ package io.github.promptfoo4j.core;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.hubspot.jinjava.Jinjava;
-import com.hubspot.jinjava.JinjavaConfig;
-import com.hubspot.jinjava.el.ext.ExtendedParser;
-import com.hubspot.jinjava.interpret.Context;
-import com.hubspot.jinjava.interpret.RenderResult;
-import com.hubspot.jinjava.interpret.TemplateError;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.ServiceLoader;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -29,18 +24,24 @@ final class Templates {
             Pattern.compile("\\{%\\s*raw\\s*%}.*\\{%\\s*endraw\\s*%}", Pattern.DOTALL);
     private static final Pattern ENV_TEMPLATE =
             Pattern.compile("\\{\\{\\s*env(?:\\.(\\w+)|\\[['\"]([^'\"]+)['\"]])(?:(?!}}).)*}}", Pattern.DOTALL);
-    private static final String FILTER_PREFIX = ExtendedParser.FILTER_PREFIX;
     private static final int MAX_REFERENCE_PASSES = 5;
 
-    // Nested interpretation would execute template syntax found in LLM or user-provided values.
-    private final Jinjava engine =
-            new Jinjava(JinjavaConfig.newBuilder().withNestedInterpretationEnabled(false).build());
+    private final TemplateEngine engine = findEngine();
     private final Map<String, String> env;
 
     Templates(Map<String, String> envOverrides) {
         env = new HashMap<>(System.getenv());
         env.putAll(envOverrides);
-        engine.getGlobalContext().registerFilter(new DumpFilter());
+    }
+
+    private static TemplateEngine findEngine() {
+        List<TemplateEngine> engines = new ArrayList<>();
+        ServiceLoader.load(TemplateEngine.class).forEach(engines::add);
+        if (engines.size() > 1) {
+            throw new ConfigException("more than one template engine in the class path: "
+                    + engines.stream().map(engine -> engine.getClass().getName()).collect(Collectors.joining(", ")));
+        }
+        return engines.isEmpty() ? new JinjavaEngine() : engines.get(0);
     }
 
     String render(String template, Map<String, Object> vars) {
@@ -49,13 +50,11 @@ final class Templates {
         }
         Map<String, Object> scope = new HashMap<>(vars);
         scope.put("env", env);
-        RenderResult result = engine.renderForResult(template, scope);
-        checkFilters(result.getContext());
-        if (!result.getErrors().isEmpty()) {
-            TemplateError error = result.getErrors().get(0);
-            throw new IllegalArgumentException("Cannot render template: " + error.getMessage(), error.getException());
+        try {
+            return engine.render(template, scope);
+        } catch (RuntimeException e) {
+            throw new IllegalArgumentException("Cannot render template: " + e.getMessage(), e);
         }
-        return result.getOutput();
     }
 
     Map<String, String> env() {
@@ -90,18 +89,6 @@ final class Templates {
             return rendered;
         }
         return value;
-    }
-
-    // Jinjava renders the result of an unknown filter as an empty text, without an error.
-    private static void checkFilters(Context context) {
-        for (String value : context.getResolvedValues()) {
-            if (value.startsWith(FILTER_PREFIX)) {
-                String name = value.substring(FILTER_PREFIX.length());
-                if (context.getFilter(name) == null) {
-                    throw new IllegalArgumentException("Cannot render template: unknown filter \"" + name + "\"");
-                }
-            }
-        }
     }
 
     JsonNode render(JsonNode node, Map<String, Object> vars) {

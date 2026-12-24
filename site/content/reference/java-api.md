@@ -88,6 +88,16 @@ Creates providers from the fields annotated with `@PromptfooProvider`. It is fou
 
 `create` runs while JUnit lists the tests, before the field has a value. Call `target.get()` in each call of the provider and in the same thread, because each test can have its own object.
 
+## TemplateEngine
+
+Renders the templates of the file. It is found with `ServiceLoader`, in the file `META-INF/services/io.github.promptfoo4j.core.TemplateEngine`, and replaces [Jinjava]({=site.url('reference/templates-and-files')}#templates). More than one is an error. It is experimental, and can change in any version.
+
+| Method | Description |
+|---|---|
+| `render(String template, Map<String, Object> vars)` | Returns the text. The environment variables are in `env`. Throws an exception if the template is invalid or uses a filter that does not exist. |
+
+It must be safe to call from several threads, must not escape the text for HTML, and must not execute template syntax that is in the value of a variable.
+
 ## Run without JUnit
 
 `EvalSuite` and `EvalRunner` run a file from any Java code:

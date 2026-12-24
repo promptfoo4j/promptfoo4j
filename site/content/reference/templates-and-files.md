@@ -25,6 +25,8 @@ promptfoo uses [Nunjucks](https://www.promptfoo.dev/docs/configuration/guide/#us
 - Template syntax inside the output of a provider is never executed.
 - In a prompt that is valid JSON, each string is rendered separately, and the result is formatted with two spaces.
 
+To replace Jinjava, implement [`TemplateEngine`]({=site.url('reference/java-api')}#templateengine).
+
 ## File paths
 
 A path starts with `file://` and is relative to the directory of the config file. This is also true for paths inside a file of test cases.

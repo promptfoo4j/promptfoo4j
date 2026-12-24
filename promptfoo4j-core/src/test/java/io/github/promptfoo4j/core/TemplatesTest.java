@@ -3,16 +3,26 @@ package io.github.promptfoo4j.core;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeSet;
+import java.util.concurrent.Callable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 class TemplatesTest {
+
+    @TempDir
+    Path dir;
 
     private final Templates templates = new Templates(Map.of("REGION", "br"));
 
@@ -113,6 +123,64 @@ class TemplatesTest {
     @Test
     void rendersListsDifferentlyFromNunjucks() {
         assertThat(templates.render("{{ v }}", Map.of("v", List.of("a", "b")))).isEqualTo("[a, b]");
+    }
+
+    @Test
+    void usesTheEngineInTheClassPath() throws Exception {
+        assertThat(withServices(List.of(UpperCaseEngine.class), () -> new Templates(Map.of("REGION", "br"))
+                        .renderPrompt("a {{ x }}", Map.of("x", "{{ y }}", "y", 1))))
+                .isEqualTo("A {{ X }} [REGION=br, vars=[env, x, y]]");
+    }
+
+    @Test
+    void rejectsMoreThanOneEngine() {
+        assertThatThrownBy(() -> withServices(
+                        List.of(UpperCaseEngine.class, FailingEngine.class), () -> new Templates(Map.of())))
+                .isInstanceOf(ConfigException.class)
+                .hasMessageContaining("more than one template engine")
+                .hasMessageContaining(UpperCaseEngine.class.getName())
+                .hasMessageContaining(FailingEngine.class.getName());
+    }
+
+    @Test
+    void reportsTheErrorsOfTheEngine() {
+        assertThatThrownBy(() -> withServices(
+                        List.of(FailingEngine.class), () -> new Templates(Map.of()).render("a", Map.of())))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Cannot render template: broken")
+                .hasCauseInstanceOf(IllegalStateException.class);
+    }
+
+    public static final class UpperCaseEngine implements TemplateEngine {
+
+        @Override
+        public String render(String template, Map<String, Object> vars) {
+            return template.toUpperCase() + " [REGION=" + ((Map<?, ?>) vars.get("env")).get("REGION") + ", vars="
+                    + new TreeSet<>(vars.keySet()) + "]";
+        }
+    }
+
+    public static final class FailingEngine implements TemplateEngine {
+
+        @Override
+        public String render(String template, Map<String, Object> vars) {
+            throw new IllegalStateException("broken");
+        }
+    }
+
+    private <T> T withServices(List<Class<?>> engines, Callable<T> action) throws Exception {
+        Path services = Files.createDirectories(dir.resolve("META-INF/services"));
+        Files.write(
+                services.resolve(TemplateEngine.class.getName()),
+                engines.stream().map(Class::getName).toList());
+        Thread thread = Thread.currentThread();
+        ClassLoader original = thread.getContextClassLoader();
+        try (URLClassLoader loader = new URLClassLoader(new URL[] {dir.toUri().toURL()}, original)) {
+            thread.setContextClassLoader(loader);
+            return action.call();
+        } finally {
+            thread.setContextClassLoader(original);
+        }
     }
 
     @Test
