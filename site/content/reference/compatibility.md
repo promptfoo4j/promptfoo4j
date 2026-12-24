@@ -36,7 +36,7 @@ Using any of these is an error:
 | Test cases in CSV | YAML or JSON |
 | `scenarios` | One test case for each combination |
 
-There is no cache or command line. Instead of promptfoo's web viewer, each `@PromptfooTest` writes an HTML report and a JSON file in `target/promptfoo4j`, or `build/promptfoo4j` with Gradle.
+There is no cache or command line. Instead of promptfoo's web viewer, each `@PromptfooTest` writes an [HTML report]({=site.url('how-to/compare-in-a-report')}).
 
 ## Different on purpose
 

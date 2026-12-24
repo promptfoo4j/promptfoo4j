@@ -88,6 +88,16 @@ Creates providers from the fields annotated with `@PromptfooProvider`. It is fou
 
 `create` runs while JUnit lists the tests, before the field has a value. Call `target.get()` in each call of the provider and in the same thread, because each test can have its own object.
 
+## EvalReport
+
+Compares the results of a suite in an HTML page and in JSON. With `@PromptfooTest`, the [report]({=site.url('how-to/compare-in-a-report')}) is written for you.
+
+| Method | Returns | Description |
+|---|---|---|
+| `EvalReport.of(String name, EvalSuite suite, Collection<EvalResult> results)` | `EvalReport` | Creates a report. The cases without a result appear as not run. |
+| `writeTo(Path directory)` | `Path` | Writes `<name>.html` and `<name>.json`, and returns the HTML file. |
+| `toHtml()`, `toJson()` | `String` | The content of each file. |
+
 ## TemplateEngine
 
 Renders the templates of the file. It is found with `ServiceLoader`, in the file `META-INF/services/io.github.promptfoo4j.core.TemplateEngine`, and replaces [Jinjava]({=site.url('reference/templates-and-files')}#templates). More than one is an error. It is experimental, and can change in any version.

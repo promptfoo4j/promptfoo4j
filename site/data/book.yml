@@ -34,6 +34,9 @@ chapters:
       - title: Grade answers with a rubric
         path: how-to/grade-with-a-rubric
         summary: "Let a model, or your own code, judge an answer with llm-rubric."
+      - title: Compare results in a report
+        path: how-to/compare-in-a-report
+        summary: "Open the HTML report to choose between prompts and models."
       - title: Limit cost and latency
         path: how-to/limit-cost-and-latency
         summary: "Report the cost of a call and fail when it is too high."

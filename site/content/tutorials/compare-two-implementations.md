@@ -115,6 +115,8 @@ Output: I want a refund because the lamp arrived
 
 The summary names the topic and is short, but it stops in the middle of a sentence.
 
+To see both summarizers side by side, open `target/promptfoo4j/com.example.SummarizerTest-summarizes.html` in a browser. Select a cell that failed to see the same details.
+
 ## Decide what matters
 
 Is that good enough? It depends on what you need. Suppose that naming the topic matters much more than the final period. Give the topic a larger weight, and set the lowest score that you accept:

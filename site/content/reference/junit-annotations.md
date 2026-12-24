@@ -18,6 +18,8 @@ The method can have an `EvalResult` parameter, and any other parameter that a JU
 
 A file inside a JAR cannot be used.
 
+After the last combination, the method writes a [report]({=site.url('how-to/compare-in-a-report')}) in `target/promptfoo4j`, or `build/promptfoo4j` with Gradle. The name of the files has the full name of the class and the name of the method. If they cannot be written, there is a warning in the log and the tests do not fail.
+
 ## @PromptfooProvider
 
 Makes a method or a field available in the config file as `java:<name>`.

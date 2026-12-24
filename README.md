@@ -15,7 +15,9 @@ void evaluates(EvalResult result) {
 }
 ```
 
-Each combination of prompt, model and test case runs as its own JUnit test.
+Each combination of prompt, model and test case runs as its own JUnit test. An [HTML report](https://promptfoo4j.github.io/promptfoo4j/how-to/compare-in-a-report) compares them side by side.
+
+![Report with two summarizers in columns, two test cases in rows, and the details of a failure](site/public/images/report.webp)
 
 Read the [documentation](https://promptfoo4j.github.io/promptfoo4j/), or see the [examples](promptfoo4j-examples), which run without an API key.
 

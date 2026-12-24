@@ -56,6 +56,12 @@ tests:
 </div>
 </div>
 
+<div class="prose">
+<h2>Compare prompts and models</h2>
+<p>Each test writes an HTML report with the prompts and providers side by side. Open a cell to see the answer and why it passed or failed. <a href="{=site.url('how-to/compare-in-a-report')}">Learn how to read the report</a>.</p>
+</div>
+<img src="{=site.image('report.webp')}" width="1200" height="660" loading="lazy" alt="Report of a test with two summarizers in columns and two tickets in rows. A failed cell is selected, and a panel shows its assertions, output and prompt.">
+
 <h2>Find what you need</h2>
 <ol class="sections">
   {#for chapter in cdi:book.chapters}
@@ -65,8 +71,8 @@ tests:
 
 <div class="prose">
 <h2>The project behind the idea</h2>
-<p>The config format, the assertions and the way of scoring come from promptfoo, created by its authors and contributors under the MIT license. promptfoo4j is a separate engine, written in Java, that implements part of it. For red teaming, the web viewer or the complete set of features, use the original: see its <a href="https://www.promptfoo.dev/docs/intro/">documentation</a> and its <a href="https://github.com/promptfoo/promptfoo">source code</a>. <a href="{=site.url('explanation/a-java-engine')}">A Java engine for a shared format</a> explains how the two relate.</p>
+<p>The config format, the assertions and the way of scoring come from promptfoo, created by its authors and contributors under the MIT license. promptfoo4j is a separate engine, written in Java, that implements part of it. For red teaming, the interactive web viewer or the complete set of features, use the original: see its <a href="https://www.promptfoo.dev/docs/intro/">documentation</a> and its <a href="https://github.com/promptfoo/promptfoo">source code</a>. <a href="{=site.url('explanation/a-java-engine')}">A Java engine for a shared format</a> explains how the two relate.</p>
 
 <h2>Before you start</h2>
-<p>promptfoo4j is in early development. There is no release yet, so you <a href="{=site.url('how-to/install')}">build it from source</a>. It does not connect to model providers by itself: your code calls the model, and promptfoo4j tests the answer. See <a href="{=site.url('reference/compatibility')}">what is supported</a>.</p>
+<p>promptfoo4j is in early development. There is no release yet, so you <a href="{=site.url('how-to/install')}">build it from source</a>. It can test your own code, <a href="{=site.url('how-to/test-agents')}">agents</a>, and <a href="{=site.url('how-to/use-models')}">models</a> of OpenAI, Anthropic and Ollama, which it calls through LangChain4j. See <a href="{=site.url('reference/compatibility')}">what is supported</a>.</p>
 </div>
