@@ -1,0 +1,59 @@
+@import "tailwindcss" source(none);
+@source "../resources/io/github/promptfoo4j/core/report/report.html";
+@source "../resources/io/github/promptfoo4j/core/report/report.js";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --color-*: initial;
+  --color-surface: #ffffff;
+  --color-panel: #f5f7f8;
+  --color-hover: #ebeff1;
+  --color-line: #d8dee1;
+  --color-ink: #182024;
+  --color-soft: #55636a;
+  --color-mark: #0b62c4;
+  --color-success: #17713f;
+  --color-fail: #b4232a;
+  --color-fail-tint: #fdeeee;
+  --color-error: #8a4b00;
+  --color-error-tint: #fdf2dc;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    accent-color: var(--color-mark);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-surface: #14191c;
+      --color-panel: #1b2226;
+      --color-hover: #263035;
+      --color-line: #354147;
+      --color-ink: #e6ecee;
+      --color-soft: #a1afb6;
+      --color-mark: #74b0ff;
+      --color-success: #6fd098;
+      --color-fail: #ff9a97;
+      --color-fail-tint: #3a2023;
+      --color-error: #f3bd62;
+      --color-error-tint: #372a14;
+    }
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-mark) 28%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mark);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}

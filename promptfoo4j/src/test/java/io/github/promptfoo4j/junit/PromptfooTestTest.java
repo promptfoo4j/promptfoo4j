@@ -3,11 +3,17 @@ package io.github.promptfoo4j.junit;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.promptfoo4j.core.ConfigException;
 import io.github.promptfoo4j.core.EvalExecutionException;
 import io.github.promptfoo4j.core.EvalResult;
 import io.github.promptfoo4j.core.Provider;
 import io.github.promptfoo4j.core.ProviderResponse;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -80,6 +86,33 @@ class PromptfooTestTest {
         assertThat(failure(execute(MissingFileCase.class)))
                 .isInstanceOf(ConfigException.class)
                 .hasMessageContaining("nowhere.yaml");
+    }
+
+    @Test
+    void writesAReportWithTheResultsOfTheRun() throws Exception {
+        execute(EmptyBodyCase.class);
+
+        JsonNode report = report(EmptyBodyCase.class);
+        assertThat(report.at("/columns/0/passed").asInt()).isEqualTo(1);
+        assertThat(report.at("/columns/0/total").asInt()).isEqualTo(2);
+        assertThat(report.toString()).contains("PASSED", "FAILED");
+    }
+
+    @Test
+    void theReportShowsErrors() throws Exception {
+        execute(BrokenProviderCase.class);
+
+        assertThat(report(BrokenProviderCase.class).at("/rows/0/cells/0/runs/0/error").asText())
+                .isEqualTo("IllegalStateException: service down");
+    }
+
+    @Test
+    void writesNoReportWhenEveryTestIsSkipped() throws Exception {
+        Files.deleteIfExists(reportFile(AssumptionCase.class));
+
+        execute(AssumptionCase.class);
+
+        assertThat(reportFile(AssumptionCase.class)).doesNotExist();
     }
 
     @Test
@@ -190,6 +223,19 @@ class PromptfooTestTest {
                 .configurationParameter("junit.jupiter.execution.parallel.config.fixed.parallelism", "2")
                 .selectors(selectClass(testClass))
                 .execute();
+    }
+
+    private static JsonNode report(Class<?> testClass) throws IOException {
+        return new ObjectMapper().readTree(reportFile(testClass).toFile());
+    }
+
+    private static Path reportFile(Class<?> testClass) {
+        String method = Arrays.stream(testClass.getDeclaredMethods())
+                .filter(candidate -> candidate.isAnnotationPresent(PromptfooTest.class))
+                .findFirst()
+                .orElseThrow()
+                .getName();
+        return Path.of("target/promptfoo4j", testClass.getName().replace('$', '.') + "-" + method + ".json");
     }
 
     private static EngineExecutionResults execute(Class<?> testClass) {

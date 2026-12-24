@@ -21,13 +21,20 @@ final class PromptfooInvocation
     private final EvalRunner runner;
     private final TestInstanceHolder instances;
     private final boolean autoAssert;
+    private final ReportWriter report;
     private EvalResult result;
 
-    PromptfooInvocation(EvalCase evalCase, EvalRunner runner, TestInstanceHolder instances, boolean autoAssert) {
+    PromptfooInvocation(
+            EvalCase evalCase,
+            EvalRunner runner,
+            TestInstanceHolder instances,
+            boolean autoAssert,
+            ReportWriter report) {
         this.evalCase = evalCase;
         this.runner = runner;
         this.instances = instances;
         this.autoAssert = autoAssert;
+        this.report = report;
     }
 
     @Override
@@ -55,6 +62,9 @@ final class PromptfooInvocation
     @Override
     public void beforeTestExecution(ExtensionContext context) {
         result = instances.callWith(context.getRequiredTestInstances(), () -> runner.run(evalCase));
+        if (!isAborted(result)) {
+            report.add(result);
+        }
         result.error().ifPresent(PromptfooInvocation::rethrow);
     }
 
@@ -63,6 +73,12 @@ final class PromptfooInvocation
         if (autoAssert && context.getExecutionException().isEmpty()) {
             result.assertPassed();
         }
+    }
+
+    private static boolean isAborted(EvalResult result) {
+        return result.error()
+                .filter(error -> error.getCause() instanceof TestAbortedException)
+                .isPresent();
     }
 
     private static void rethrow(EvalExecutionException error) {

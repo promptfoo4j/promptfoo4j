@@ -140,6 +140,11 @@ public final class EvalResult {
         }
     }
 
+    String reason() {
+        requireCompleted();
+        return score.reason();
+    }
+
     private void requireCompleted() {
         if (error != null) {
             throw error;

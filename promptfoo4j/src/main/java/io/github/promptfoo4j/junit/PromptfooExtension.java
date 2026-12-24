@@ -40,13 +40,18 @@ final class PromptfooExtension implements TestTemplateInvocationContextProvider 
         TestInstanceHolder instances = new TestInstanceHolder();
         EvalRunner runner = EvalRunner.create(
                 suite, List.of(new JavaProviderFactory(context.getRequiredTestClass(), instances)));
+        ReportWriter report = ReportWriter.register(suite, context);
         return suite.cases().stream()
-                .map(evalCase -> invocation(evalCase, runner, instances, annotation.autoAssert()));
+                .map(evalCase -> invocation(evalCase, runner, instances, annotation.autoAssert(), report));
     }
 
     private static TestTemplateInvocationContext invocation(
-            EvalCase evalCase, EvalRunner runner, TestInstanceHolder instances, boolean autoAssert) {
-        return new PromptfooInvocation(evalCase, runner, instances, autoAssert);
+            EvalCase evalCase,
+            EvalRunner runner,
+            TestInstanceHolder instances,
+            boolean autoAssert,
+            ReportWriter report) {
+        return new PromptfooInvocation(evalCase, runner, instances, autoAssert, report);
     }
 
     private static PromptfooTest findAnnotation(ExtensionContext context) {
