@@ -42,8 +42,8 @@ class ChatModelProviderTest {
 
     @ParameterizedTest
     @ValueSource(strings = {
-        "Say \"hi\"", "{\"role\": \"user\", \"content\": \"x\"}", "[1, 2]", "[INST] hi [/INST]", "[]", "\"text\"",
-        "[{\"name\": \"x\"}]", "- item"
+            "Say \"hi\"", "{\"role\": \"user\", \"content\": \"x\"}", "[1, 2]", "[INST] hi [/INST]", "[]", "\"text\"",
+            "[{\"name\": \"x\"}]", "- item"
     })
     void otherPromptsBecomeOneUserMessage(String prompt) throws Exception {
         assertThat(send(prompt)).containsExactly(UserMessage.from(prompt));

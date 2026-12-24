@@ -23,7 +23,7 @@ final class SupportedKeys {
             "providerOutput",
             "options",
             "metadata");
-    static final Set<String> TEST_OPTIONS = 
+    static final Set<String> TEST_OPTIONS =
             Set.of("repeat", "disableVarExpansion", "disableDefaultAsserts", "provider", "rubricPrompt");
     static final Set<String> ASSERTION = Set.of("type", "value", "threshold", "weight", "metric");
     static final Set<String> GRADED_ASSERTION =
@@ -36,7 +36,7 @@ final class SupportedKeys {
         if (!object.isObject()) {
             throw ConfigException.at(path, "expected an object");
         }
-        for (Iterator<String> names = object.fieldNames(); names.hasNext(); ) {
+        for (Iterator<String> names = object.fieldNames(); names.hasNext();) {
             String name = names.next();
             if (!supported.contains(name)) {
                 throw ConfigException.unsupported(path.isEmpty() ? name : path + "." + name, name);

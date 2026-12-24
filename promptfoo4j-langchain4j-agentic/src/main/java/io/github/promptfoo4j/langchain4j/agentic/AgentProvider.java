@@ -65,7 +65,8 @@ final class AgentProvider implements Provider {
         }
         if (value == null) {
             throw new IllegalStateException(
-                    (call instanceof AgentMethod ? call : type.getSimpleName()) + " returned nothing; check its outputKey");
+                    (call instanceof AgentMethod ? call : type.getSimpleName())
+                            + " returned nothing; check its outputKey");
         }
         return value instanceof String text ? text : MAPPER.writeValueAsString(value);
     }

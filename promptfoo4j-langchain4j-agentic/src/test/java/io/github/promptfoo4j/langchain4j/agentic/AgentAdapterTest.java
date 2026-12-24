@@ -148,8 +148,8 @@ public class AgentAdapterTest {
     @Test
     void aSupervisorReceivesThePromptAndItsOwnCallsAreCounted() throws Exception {
         Iterator<String> decisions = List.of(
-                        "{\"agentName\": \"classify\", \"arguments\": {\"ticket\": \"a\"}}",
-                        "{\"agentName\": \"done\", \"arguments\": {\"response\": \"finished\"}}")
+                "{\"agentName\": \"classify\", \"arguments\": {\"ticket\": \"a\"}}",
+                "{\"agentName\": \"done\", \"arguments\": {\"response\": \"finished\"}}")
                 .iterator();
         FakeModel planner = new FakeModel("fake", new TokenUsage(100, 1), prompt -> decisions.next());
         SupervisorAgent agent = AgenticServices.supervisorBuilder()
@@ -186,7 +186,8 @@ public class AgentAdapterTest {
         Provider provider = create(Orders.class, orders, Map.of());
 
         ProviderResponse response =
-                call(provider, Map.of("items", List.of(Map.of("name", "cup", "quantity", 2, "color", "red")), "extra", 1));
+                call(provider,
+                        Map.of("items", List.of(Map.of("name", "cup", "quantity", 2, "color", "red")), "extra", 1));
 
         assertThat(response.output()).isEqualTo("{\"quantity\":3,\"names\":[\"cup\"]}");
         assertThat(response.inputTokens()).isEmpty();
@@ -414,11 +415,11 @@ public class AgentAdapterTest {
 
     private void assertInvalid(Class<?> type, Map<String, Object> config, String message) {
         assertThatThrownBy(() -> adapter.create(
-                        type,
-                        () -> {
-                            throw new AssertionError("the agent was read");
-                        },
-                        ProviderSpec.of("java:agent", config)))
+                type,
+                () -> {
+                    throw new AssertionError("the agent was read");
+                },
+                ProviderSpec.of("java:agent", config)))
                 .isInstanceOf(ConfigException.class)
                 .hasMessageContaining(message);
     }

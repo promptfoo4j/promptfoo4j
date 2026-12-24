@@ -24,10 +24,10 @@ class MissingDependencyTest {
 
     @ParameterizedTest
     @CsvSource({
-        "openai:chat:m, langchain4j-open-ai",
-        "openai:responses:m, langchain4j-open-ai",
-        "anthropic:messages:m, langchain4j-anthropic",
-        "ollama:chat:m, langchain4j-ollama"
+            "openai:chat:m, langchain4j-open-ai",
+            "openai:responses:m, langchain4j-open-ai",
+            "anthropic:messages:m, langchain4j-anthropic",
+            "ollama:chat:m, langchain4j-ollama"
     })
     void namesTheDependencyToAdd(String provider, String artifact) throws Exception {
         assertThat(create(provider, artifact))

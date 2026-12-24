@@ -50,20 +50,20 @@ class RecordBinderTest {
     @Test
     void acceptsNumbersThatFitTheType() {
         assertThat(bind(
-                        Numbers.class,
-                        Map.of("count", 1, "total", 2, "rate", 3, "boxed", 4, "exact", 0.5, "urgent", true)))
+                Numbers.class,
+                Map.of("count", 1, "total", 2, "rate", 3, "boxed", 4, "exact", 0.5, "urgent", true)))
                 .isEqualTo(new Numbers(1, 2, 3, 4, new BigDecimal("0.5"), true));
     }
 
     @Test
     void fillsNestedValues() {
         assertThat(bind(
-                        Order.class,
-                        Map.of(
-                                "ticket", Map.of("customer", "Ana", "problem", "late"),
-                                "items", List.of(Map.of("name", "lamp", "quantity", 2), Map.of("name", "cup")),
-                                "stock", Map.of("lamp", 3),
-                                "anything", List.of(1, "a"))))
+                Order.class,
+                Map.of(
+                        "ticket", Map.of("customer", "Ana", "problem", "late"),
+                        "items", List.of(Map.of("name", "lamp", "quantity", 2), Map.of("name", "cup")),
+                        "stock", Map.of("lamp", 3),
+                        "anything", List.of(1, "a"))))
                 .isEqualTo(new Order(
                         new Ticket("Ana", "late"),
                         List.of(new Item("lamp", Optional.of(2)), new Item("cup", Optional.empty())),
@@ -73,7 +73,8 @@ class RecordBinderTest {
 
     @Test
     void acceptsRecordsThatContainThemselves() {
-        assertThat(bind(Tree.class, Map.of("name", "a", "children", List.of(Map.of("name", "b", "children", List.of())))))
+        assertThat(
+                bind(Tree.class, Map.of("name", "a", "children", List.of(Map.of("name", "b", "children", List.of())))))
                 .isEqualTo(new Tree("a", List.of(new Tree("b", List.of()))));
     }
 
@@ -100,8 +101,8 @@ class RecordBinderTest {
         assertThatThrownBy(() -> bind(Item.class, Map.of("name", "cup", "quantity", 1.5)))
                 .hasMessage("Item.quantity: the variable \"quantity\" must be an integer, but it is a number");
         assertThatThrownBy(() -> bind(Order.class, Map.of(
-                        "ticket", Map.of("customer", "Ana", "problem", "late"),
-                        "items", Arrays.asList(Map.of("name", "lamp"), Map.of()))))
+                "ticket", Map.of("customer", "Ana", "problem", "late"),
+                "items", Arrays.asList(Map.of("name", "lamp"), Map.of()))))
                 .hasMessage("Order.items: the variable \"items[1].name\" is not set");
         assertThatThrownBy(() -> bind(Order.class, Map.of("ticket", "Ana")))
                 .hasMessage("Order.ticket: the variable \"ticket\" must be an object, but it is a string");
@@ -121,7 +122,8 @@ class RecordBinderTest {
                 .isInstanceOf(ConfigException.class)
                 .hasMessageContaining("WithDate.date")
                 .hasMessageContaining("java.time.LocalDate");
-        assertThatThrownBy(() -> RecordBinder.check(WithIntegerKeys.class)).hasMessageContaining("WithIntegerKeys.names");
+        assertThatThrownBy(() -> RecordBinder.check(WithIntegerKeys.class))
+                .hasMessageContaining("WithIntegerKeys.names");
         assertThatThrownBy(() -> RecordBinder.check(Generic.class)).hasMessageContaining("Generic.value");
     }
 

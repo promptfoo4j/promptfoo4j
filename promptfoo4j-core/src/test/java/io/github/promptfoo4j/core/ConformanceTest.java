@@ -46,7 +46,8 @@ class ConformanceTest {
             JsonNode recorded = expected.get(i);
             tests.add(DynamicTest.dynamicTest(
                     evalCase.displayName(),
-                    () -> compare(recorded, simplify(runner.run(evalCase)), isDivergence(divergences.get(nameOf(recorded))))));
+                    () -> compare(recorded, simplify(runner.run(evalCase)),
+                            isDivergence(divergences.get(nameOf(recorded))))));
         }
         return DynamicContainer.dynamicContainer(name, tests);
     }
@@ -121,8 +122,8 @@ class ConformanceTest {
         ArrayNode assertions = node.putArray("assertions");
         result.assertions().stream()
                 .flatMap(ConformanceTest::withChildren)
-                .forEach(assertion ->
-                        assertions.addObject().put("pass", assertion.passed()).put("score", assertion.score()));
+                .forEach(assertion -> assertions.addObject().put("pass", assertion.passed()).put("score",
+                        assertion.score()));
         return node;
     }
 

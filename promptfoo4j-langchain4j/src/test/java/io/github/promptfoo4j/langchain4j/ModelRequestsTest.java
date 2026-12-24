@@ -18,11 +18,11 @@ class ModelRequestsTest {
 
     @ParameterizedTest
     @CsvSource({
-        "openai:chat:gpt-4o-mini, gpt-4o-mini",
-        "openai:gpt-4o-mini, gpt-4o-mini",
-        "'{id: openai:chat, config: {model: gpt-4o-mini}}', gpt-4o-mini",
-        "openai:ft:gpt-4o-mini:acme::abc, ft:gpt-4o-mini:acme::abc",
-        "openai:chat:ft:gpt-4o-mini:acme::abc, ft:gpt-4o-mini:acme::abc"
+            "openai:chat:gpt-4o-mini, gpt-4o-mini",
+            "openai:gpt-4o-mini, gpt-4o-mini",
+            "'{id: openai:chat, config: {model: gpt-4o-mini}}', gpt-4o-mini",
+            "openai:ft:gpt-4o-mini:acme::abc, ft:gpt-4o-mini:acme::abc",
+            "openai:chat:ft:gpt-4o-mini:acme::abc, ft:gpt-4o-mini:acme::abc"
     })
     void callsOpenAi(String provider, String model) throws Exception {
         try (ModelServer server = new ModelServer(ModelServer.OPENAI)) {
@@ -135,7 +135,7 @@ class ModelRequestsTest {
 
     @ParameterizedTest
     @CsvSource({
-        "claude-opus-4-8, 1024", "claude-sonnet-5, 2048", "claude-opus-5-5, 2048", "claude-fable-5-2, 2048"
+            "claude-opus-4-8, 1024", "claude-sonnet-5, 2048", "claude-opus-5-5, 2048", "claude-fable-5-2, 2048"
     })
     void recentClaudeModelsGetNoDefaultSampling(String model, int maxTokens) throws Exception {
         try (ModelServer server = new ModelServer(ModelServer.ANTHROPIC)) {
@@ -157,7 +157,8 @@ class ModelRequestsTest {
                 assertThat(request.path()).isEqualTo("/api/chat");
                 assertThat(request.body().path("model").asText()).isEqualTo("llama3.2:1b");
                 assertThat(request.body().path("stream").asBoolean()).isFalse();
-                assertThat(request.body().path("messages")).isEqualTo(json("[{\"role\":\"user\",\"content\":\"Say hi\"}]"));
+                assertThat(request.body().path("messages"))
+                        .isEqualTo(json("[{\"role\":\"user\",\"content\":\"Say hi\"}]"));
                 // LangChain4j always sends "stop".
                 assertThat(request.body().path("options")).isEqualTo(json("{\"stop\": []}"));
             });
@@ -178,7 +179,8 @@ class ModelRequestsTest {
                     """);
 
             assertThat(server.requests.get(0).header("Authorization")).isEqualTo("Bearer sk-ollama-secret");
-            assertThat(server.body().path("options")).isEqualTo(json("""
+            assertThat(server.body().path("options")).isEqualTo(
+                    json("""
                     {"temperature": 0.3, "num_predict": 9, "num_ctx": 2048, "top_k": 3, "top_p": 0.5, "min_p": 0.1,
                      "typical_p": 0.7, "seed": 4, "repeat_last_n": 5, "repeat_penalty": 1.1, "stop": ["END"],
                      "num_keep": 1, "num_batch": 2, "num_gpu": 1, "main_gpu": 0, "num_thread": 8, "use_mmap": true}"""));

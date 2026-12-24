@@ -102,8 +102,7 @@ final class Templates {
         }
         if (node.isObject()) {
             ObjectNode object = Json.MAPPER.createObjectNode();
-            node.fields().forEachRemaining(field ->
-                    object.set(field.getKey(), render(field.getValue(), vars)));
+            node.fields().forEachRemaining(field -> object.set(field.getKey(), render(field.getValue(), vars)));
             return object;
         }
         return node;
@@ -144,8 +143,9 @@ final class Templates {
 
     private Map<String, Object> renderVars(Map<String, Object> vars) {
         Map<String, Object> rendered = new LinkedHashMap<>(vars);
-        rendered.replaceAll((name, value) ->
-                value instanceof String text && !referencesMissingVariable(text, vars) ? render(text, vars) : value);
+        rendered.replaceAll((name, value) -> value instanceof String text && !referencesMissingVariable(text, vars)
+                ? render(text, vars)
+                : value);
         return rendered;
     }
 

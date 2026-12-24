@@ -30,7 +30,8 @@ class EvalReportTest {
                     providers: [second]
                 """);
 
-        assertThat(data.get("columns").findValuesAsText("provider")).containsExactly("echo", "echo", "second", "second");
+        assertThat(data.get("columns").findValuesAsText("provider")).containsExactly("echo", "echo", "second",
+                "second");
         assertThat(data.get("columns").findValuesAsText("prompt"))
                 .containsExactly("a {{ x }}", "b {{ x }}", "a {{ x }}", "b {{ x }}");
         assertThat(data.at("/columns/0/passed").asInt()).isEqualTo(2);
@@ -55,7 +56,7 @@ class EvalReportTest {
     @Test
     void keepsIdenticalTestCasesApart() throws Exception {
         assertThat(json("prompts: [a]\nproviders: [echo]\ntests: [{vars: {x: 1}}, {vars: {x: 1}}]")
-                        .get("rows"))
+                .get("rows"))
                 .hasSize(2);
     }
 
@@ -113,8 +114,10 @@ class EvalReportTest {
     void theStyleHasEveryClassOfThePage() throws IOException {
         Path resources = Path.of("src/main/resources/io/github/promptfoo4j/core/report");
         String css = Files.readString(resources.resolve("report.css")).replace("\\", "");
-        String page = Files.readString(resources.resolve("report.html")) + Files.readString(resources.resolve("report.js"));
-        Matcher classes = Pattern.compile("(?<![\\w:-])(?:print|pointer-coarse|text|bg|border|divide|ring|font|min-w|max-w|w|px|py|pt|pb|mt|mb|gap|gap-x|gap-y"
+        String page =
+                Files.readString(resources.resolve("report.html")) + Files.readString(resources.resolve("report.js"));
+        Matcher classes = Pattern.compile(
+                "(?<![\\w:-])(?:print|pointer-coarse|text|bg|border|divide|ring|font|min-w|max-w|w|px|py|pt|pb|mt|mb|gap|gap-x|gap-y"
                         + "|line-clamp|hover|aria-pressed|has-checked|sm|lg)[-:][a-z][\\w:./\\[\\]()%,-]*(?=[ '\"])")
                 .matcher(page.replaceAll("(?s)<style>.*?</style>|content=\"[^\"]*\"", ""));
 

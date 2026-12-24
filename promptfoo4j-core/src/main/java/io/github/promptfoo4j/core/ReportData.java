@@ -21,8 +21,8 @@ record ReportData(String name, String generatedAt, List<Column> columns, List<Ro
                     new ColumnKey(evalCase.prompt(), evalCase.provider()), key -> columnIndexes.size());
             Integer test = testIds.computeIfAbsent(evalCase.test(), key -> testIds.size());
             rows.computeIfAbsent(
-                            new RowKey(test, evalCase.test().description(), evalCase.vars()),
-                            key -> new LinkedHashMap<>())
+                    new RowKey(test, evalCase.test().description(), evalCase.vars()),
+                    key -> new LinkedHashMap<>())
                     .computeIfAbsent(column, key -> new ArrayList<>())
                     .add(Run.of(results.get(evalCase)));
         }

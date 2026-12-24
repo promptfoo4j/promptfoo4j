@@ -206,7 +206,8 @@ final class ProviderOptions {
             return text == null ? null : new BigDecimal(text.strip());
         } catch (NumberFormatException e) {
             throw value == ABSENT
-                    ? new ConfigException("Environment variable " + String.join(" or ", variables) + ": expected " + expected)
+                    ? new ConfigException(
+                            "Environment variable " + String.join(" or ", variables) + ": expected " + expected)
                     : invalid(key, expected);
         }
     }

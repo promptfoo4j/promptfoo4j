@@ -15,7 +15,8 @@ import org.junit.jupiter.api.extension.TestTemplateInvocationContext;
 import org.opentest4j.TestAbortedException;
 
 final class PromptfooInvocation
-        implements TestTemplateInvocationContext, ParameterResolver, BeforeTestExecutionCallback, AfterTestExecutionCallback {
+        implements TestTemplateInvocationContext, ParameterResolver, BeforeTestExecutionCallback,
+        AfterTestExecutionCallback {
 
     private final EvalCase evalCase;
     private final EvalRunner runner;

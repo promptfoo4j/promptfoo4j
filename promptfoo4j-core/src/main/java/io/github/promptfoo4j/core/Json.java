@@ -124,7 +124,7 @@ final class Json {
         if (a.size() != b.size()) {
             return false;
         }
-        for (Iterator<Map.Entry<String, JsonNode>> fields = a.fields(); fields.hasNext(); ) {
+        for (Iterator<Map.Entry<String, JsonNode>> fields = a.fields(); fields.hasNext();) {
             Map.Entry<String, JsonNode> field = fields.next();
             JsonNode other = b.get(field.getKey());
             if (other == null || !deepEquals(field.getValue(), other)) {

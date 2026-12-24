@@ -185,7 +185,8 @@ final class AssertionEvaluator {
     private static Score atMost(AssertionSpec spec, double actual, double threshold, String subject) {
         boolean passed = actual <= threshold != spec.inverse();
         String relation = spec.inverse() ? " is within threshold " : " exceeds threshold ";
-        return new Score(passed, passed ? 1 : 0, passed ? "Assertion passed" : subject + relation + Json.number(threshold));
+        return new Score(passed, passed ? 1 : 0,
+                passed ? "Assertion passed" : subject + relation + Json.number(threshold));
     }
 
     private JsonNode renderValue(JsonNode value) {

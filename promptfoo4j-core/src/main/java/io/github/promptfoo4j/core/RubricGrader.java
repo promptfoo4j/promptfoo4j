@@ -29,7 +29,8 @@ final class RubricGrader {
         String answer = call(judge, ProviderRequest.of(prompt, promptVars));
         Verdict verdict = Verdict.parse(answer, spec.threshold())
                 .orElseThrow(() -> new JudgeException(
-                        judge, "expected a JSON object with \"pass\" or \"score\", but the answer was: " + answer, null));
+                        judge, "expected a JSON object with \"pass\" or \"score\", but the answer was: " + answer,
+                        null));
         return spec.inverse() ? verdict.inverted() : verdict.toScore();
     }
 

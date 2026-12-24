@@ -86,7 +86,8 @@ final class AgentMethod implements AgentCall {
         if (parameter.isAnnotationPresent(MemoryId.class)) {
             if (!type.isAssignableFrom(String.class)) {
                 throw ConfigException.at(
-                        spec.path(), "the @MemoryId parameter of " + describe(method) + " must be a String or an Object");
+                        spec.path(),
+                        "the @MemoryId parameter of " + describe(method) + " must be a String or an Object");
             }
         } else if (type == AgenticScope.class
                 || type == InvocationParameters.class
@@ -95,7 +96,8 @@ final class AgentMethod implements AgentCall {
                     spec.path(), describe(method) + " with a parameter of the type " + type.getSimpleName());
         } else if (!ParameterNameResolver.hasName(parameter) && !parameter.isNamePresent()) {
             throw ConfigException.at(
-                    spec.path(), "a parameter of " + describe(method) + " has no name; add @V, or compile with -parameters");
+                    spec.path(),
+                    "a parameter of " + describe(method) + " has no name; add @V, or compile with -parameters");
         }
     }
 

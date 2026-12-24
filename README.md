@@ -92,6 +92,8 @@ Requires Java 17 or later and Maven.
 mvn verify
 ```
 
+The build also formats the code and sorts the imports. CI only checks them, and fails if something is not formatted.
+
 The documentation site is a [separate project](site).
 
 ## Disclaimer

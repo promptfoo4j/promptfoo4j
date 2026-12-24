@@ -13,6 +13,21 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  format:
+    name: Format
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - run: mvn -B -ntp process-sources -Dformatter.goal=validate -Dimpsort.goal=check
+
   build:
     name: Java ${{ matrix.java }}, JUnit ${{ matrix.junit }}
     runs-on: ubuntu-latest
@@ -31,4 +46,4 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java }}
           cache: maven
-      - run: mvn -B -ntp verify -Djunit.version=${{ matrix.junit }}
+      - run: mvn -B -ntp verify -Djunit.version=${{ matrix.junit }} -Dformatter.skip -Dimpsort.skip

@@ -31,8 +31,9 @@ class LlmRubricTest {
         assertThat(assertion.expected()).contains("\"is polite to Ana\"");
         assertThat(judge.requests).singleElement().satisfies(request -> {
             assertThat(request.prompt())
-                    .startsWith("[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified"
-                            + " rubric.")
+                    .startsWith(
+                            "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified"
+                                    + " rubric.")
                     .endsWith("{\"role\":\"user\",\"content\":\"<Output>\\nHello, Ana\\n</Output>\\n<Rubric>\\n"
                             + "is polite to Ana\\n</Rubric>\"}]");
         });
@@ -85,7 +86,8 @@ class LlmRubricTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"The answer is fine", "", "I thought {hard}. {\"pass\": true}", "[true]", "{\"reason\": \"no verdict\"}", "{\"score\": \"high\"}"})
+    @ValueSource(strings = {"The answer is fine", "", "I thought {hard}. {\"pass\": true}", "[true]",
+            "{\"reason\": \"no verdict\"}", "{\"score\": \"high\"}"})
     void anUnreadableAnswerIsAnExecutionError(String answer) {
         for (String type : List.of("llm-rubric", "not-llm-rubric")) {
             judge.answer = answer;
@@ -218,8 +220,8 @@ class LlmRubricTest {
                     assert: [{type: llm-rubric, value: x}]
                 """.formatted(prompt));
 
-        assertThat(judge.requests).singleElement().satisfies(request ->
-                assertThat(request.prompt()).isEqualTo(expected));
+        assertThat(judge.requests).singleElement()
+                .satisfies(request -> assertThat(request.prompt()).isEqualTo(expected));
     }
 
     @Test

@@ -24,7 +24,8 @@ final class ChatPrompt {
 
     private static final ObjectMapper MAPPER =
             new ObjectMapper().enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
-    private static final Pattern LOOKS_LIKE_CONVERSATION = Pattern.compile("^\\s*\\[\\s*\\{\\s*\"(role|content)\"\\s*:");
+    private static final Pattern LOOKS_LIKE_CONVERSATION =
+            Pattern.compile("^\\s*\\[\\s*\\{\\s*\"(role|content)\"\\s*:");
 
     private ChatPrompt() {}
 
@@ -100,7 +101,7 @@ final class ChatPrompt {
     }
 
     private static void checkKeys(JsonNode object, String path, Set<String> supported) {
-        for (Iterator<String> names = object.fieldNames(); names.hasNext(); ) {
+        for (Iterator<String> names = object.fieldNames(); names.hasNext();) {
             String name = names.next();
             if (!supported.contains(name)) {
                 throw unsupported(path + "." + name, name);

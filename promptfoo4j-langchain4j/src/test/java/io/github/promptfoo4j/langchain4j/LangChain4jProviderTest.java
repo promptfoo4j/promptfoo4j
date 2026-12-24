@@ -67,7 +67,8 @@ class LangChain4jProviderTest {
             '{id: ollama:chat:m, config: {keep_alive: 5m}}'                        | providers[0].config.keep_alive: expected an integer
             """)
     void rejectsInvalidDeclarationsBeforeAnyCall(String provider, String message) {
-        EvalSuite suite = ModelServer.load(dir, server.env("") + "prompts: [hi]\nproviders: [" + quoted(provider) + "]");
+        EvalSuite suite =
+                ModelServer.load(dir, server.env("") + "prompts: [hi]\nproviders: [" + quoted(provider) + "]");
 
         assertThatThrownBy(() -> EvalRunner.create(suite, List.of()))
                 .isInstanceOf(ConfigException.class)
@@ -77,7 +78,7 @@ class LangChain4jProviderTest {
 
     @ParameterizedTest
     @CsvSource({"openai:chat:m, OPENAI_API_KEY", "openai:responses:m, OPENAI_API_KEY",
-        "anthropic:messages:m, ANTHROPIC_API_KEY"})
+            "anthropic:messages:m, ANTHROPIC_API_KEY"})
     void aMissingKeyFailsOnlyWhenTheModelIsCalled(String provider, String variable) {
         EvalSuite suite = ModelServer.load(dir, server.env("").replaceAll("sk-\\S+", "''")
                 + "prompts: [hi]\nproviders: ['" + provider + "']\ntests: [{}, {providerOutput: recorded}]");
@@ -102,13 +103,13 @@ class LangChain4jProviderTest {
         ModelServer.run(dir, server.env("").replace("sk-openai-secret", "''")
                 + "prompts: [hi]\nproviders: [{id: openai:chat:m, config: {apiKeyRequired: false}}]");
 
-        assertThat(server.requests).singleElement().satisfies(request ->
-                assertThat(request.header("Authorization")).isNull());
+        assertThat(server.requests).singleElement()
+                .satisfies(request -> assertThat(request.header("Authorization")).isNull());
     }
 
     @ParameterizedTest
     @CsvSource({"openai:chat:m, sk-openai-secret", "openai:responses:m, sk-openai-secret",
-        "anthropic:messages:m, sk-ant-secret"})
+            "anthropic:messages:m, sk-ant-secret"})
     void neverShowsAKeyThatTheServerRepeats(String provider, String key) {
         server.status = 401;
         server.answer = request -> "{\"error\": \"Incorrect API key: " + key + "\"}";
@@ -141,7 +142,8 @@ class LangChain4jProviderTest {
                 """);
 
         assertThat(server.body().path("messages").toString())
-                .isEqualTo("[{\"role\":\"system\",\"content\":\"Be \\\"kind\\\"\"},{\"role\":\"user\",\"content\":\"Hi\"}]");
+                .isEqualTo(
+                        "[{\"role\":\"system\",\"content\":\"Be \\\"kind\\\"\"},{\"role\":\"user\",\"content\":\"Hi\"}]");
     }
 
     @Test
@@ -162,7 +164,8 @@ class LangChain4jProviderTest {
     @Test
     void aModelCanBeTheJudge() {
         server.answer = request -> request.body().path("model").asText().equals("judge")
-                ? ModelServer.OPENAI.replace("Hi, Ana", "{\\\"pass\\\": true, \\\"score\\\": 0.8, \\\"reason\\\": \\\"ok\\\"}")
+                ? ModelServer.OPENAI.replace("Hi, Ana",
+                        "{\\\"pass\\\": true, \\\"score\\\": 0.8, \\\"reason\\\": \\\"ok\\\"}")
                 : ModelServer.OPENAI;
 
         EvalResult result = ModelServer.run(dir, server.env("") + """

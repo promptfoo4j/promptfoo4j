@@ -109,10 +109,10 @@ class TemplatesTest {
 
     @ParameterizedTest
     @ValueSource(strings = {
-        "{{ a | shout }}",
-        "{{ a | upper | shout | lower }}",
-        "{% for i in [1] %}{{ i | shout }}{% endfor %}",
-        "{% if a | shout %}x{% endif %}"
+            "{{ a | shout }}",
+            "{{ a | upper | shout | lower }}",
+            "{% for i in [1] %}{{ i | shout }}{% endfor %}",
+            "{% if a | shout %}x{% endif %}"
     })
     void rejectsUnknownFiltersByName(String template) {
         assertThatThrownBy(() -> templates.render(template, Map.of("a", "x")))
@@ -128,14 +128,14 @@ class TemplatesTest {
     @Test
     void usesTheEngineInTheClassPath() throws Exception {
         assertThat(withServices(List.of(UpperCaseEngine.class), () -> new Templates(Map.of("REGION", "br"))
-                        .renderPrompt("a {{ x }}", Map.of("x", "{{ y }}", "y", 1))))
+                .renderPrompt("a {{ x }}", Map.of("x", "{{ y }}", "y", 1))))
                 .isEqualTo("A {{ X }} [REGION=br, vars=[env, x, y]]");
     }
 
     @Test
     void rejectsMoreThanOneEngine() {
         assertThatThrownBy(() -> withServices(
-                        List.of(UpperCaseEngine.class, FailingEngine.class), () -> new Templates(Map.of())))
+                List.of(UpperCaseEngine.class, FailingEngine.class), () -> new Templates(Map.of())))
                 .isInstanceOf(ConfigException.class)
                 .hasMessageContaining("more than one template engine")
                 .hasMessageContaining(UpperCaseEngine.class.getName())
@@ -145,7 +145,7 @@ class TemplatesTest {
     @Test
     void reportsTheErrorsOfTheEngine() {
         assertThatThrownBy(() -> withServices(
-                        List.of(FailingEngine.class), () -> new Templates(Map.of()).render("a", Map.of())))
+                List.of(FailingEngine.class), () -> new Templates(Map.of()).render("a", Map.of())))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Cannot render template: broken")
                 .hasCauseInstanceOf(IllegalStateException.class);

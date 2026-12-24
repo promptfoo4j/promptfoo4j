@@ -67,7 +67,8 @@ final class OpenAiModels {
 
         List<String> secrets = new ArrayList<>(headers.values());
         secrets.add(key.orNull());
-        return new ModelSetup(responses ? responses(connection, options) : chat(connection, options), new Secrets(secrets));
+        return new ModelSetup(responses ? responses(connection, options) : chat(connection, options),
+                new Secrets(secrets));
     }
 
     private static Supplier<ChatModel> chat(Connection connection, ProviderOptions options) {
@@ -144,8 +145,8 @@ final class OpenAiModels {
                 .responseFormat(output.format())
                 .strictJsonSchema(output.strict());
         return () -> builder.httpClientBuilder(HttpClientBuilderLoader.loadHttpClientBuilder()
-                        .connectTimeout(connection.timeout())
-                        .readTimeout(connection.timeout()))
+                .connectTimeout(connection.timeout())
+                .readTimeout(connection.timeout()))
                 .apiKey(connection.key().get())
                 .build();
     }
