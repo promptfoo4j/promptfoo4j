@@ -1,0 +1,14 @@
+prompts: ["{{ text }}"]
+providers: [echo]
+defaultTest: { threshold: 0.5, vars: { text: x } }
+tests:
+  - {"description": "default threshold met", "providerOutput": "a", "assert": [{"type": "contains", "value": "a"}, {"type": "contains", "value": "z"}]}
+  - {"description": "default threshold not met", "providerOutput": "a", "assert": [{"type": "contains", "value": "a"}, {"type": "contains", "value": "z"}, {"type": "contains", "value": "z"}]}
+  - {"description": "own threshold", "threshold": 0.6, "providerOutput": "a", "assert": [{"type": "contains", "value": "a"}, {"type": "contains", "value": "z"}]}
+  - {"description": "threshold zero", "threshold": 0, "providerOutput": "a", "assert": [{"type": "contains", "value": "z"}]}
+  - {"description": "threshold one", "threshold": 1, "providerOutput": "a", "assert": [{"type": "contains", "value": "a"}, {"type": "contains", "value": "a"}]}
+  - {"description": "no assertions", "providerOutput": "a"}
+  - {"description": "equal thirds", "threshold": 0.3333, "providerOutput": "a", "assert": [{"type": "contains", "value": "a"}, {"type": "contains", "value": "z"}, {"type": "contains", "value": "z"}]}
+  - {"description": "failed set under a threshold", "providerOutput": "a", "assert": [{"type": "assert-set", "assert": [{"type": "contains", "value": "z"}, {"type": "contains", "value": "a"}]}, {"type": "contains", "value": "a"}]}
+  - {"description": "weight zero under a threshold", "providerOutput": "a", "assert": [{"type": "contains", "value": "z", "weight": 0}, {"type": "contains", "value": "a"}]}
+  - {"description": "only weight zero under a threshold", "providerOutput": "a", "assert": [{"type": "contains", "value": "a", "weight": 0}]}

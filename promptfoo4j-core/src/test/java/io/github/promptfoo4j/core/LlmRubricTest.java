@@ -55,7 +55,7 @@ class LlmRubricTest {
             {"pass": false, "score": 0.9}                 | threshold: 0.5 | false | 0.9  | Grading failed
             {"pass": true, "score": 0.5}                  | threshold: 0.5 | true  | 0.5  | Grading passed
             Sure! ```json {"pass": true, "reason": "r"}``` |               | true  | 1    | r
-            I thought {hard}. {"pass": true}              |                | true  | 1    | Grading passed
+            {'pass': true, 'score': 0.8                   |                | true  | 0.8  | Grading passed
             """)
     void readsTheVerdict(String answer, String options, boolean passed, double score, String reason) {
         AssertionResult assertion = grade(answer, options == null ? "" : ", " + options).assertions().get(0);
@@ -85,7 +85,7 @@ class LlmRubricTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"The answer is fine", "", "{\"pass\": tr", "[true]", "{\"reason\": \"no verdict\"}", "{\"score\": \"high\"}"})
+    @ValueSource(strings = {"The answer is fine", "", "I thought {hard}. {\"pass\": true}", "[true]", "{\"reason\": \"no verdict\"}", "{\"score\": \"high\"}"})
     void anUnreadableAnswerIsAnExecutionError(String answer) {
         for (String type : List.of("llm-rubric", "not-llm-rubric")) {
             judge.answer = answer;

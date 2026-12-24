@@ -1,0 +1,304 @@
+[
+  {
+    "description": "two of three",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "FAILED",
+    "score": 0.6666666666666666,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "weights",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "FAILED",
+    "score": 0.75,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "weight zero that fails",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": true,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "only weight zero",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "only weight zero that passes",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "fractional weights",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "FAILED",
+    "score": 0.6666666666666666,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "set that passes",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "set that fails",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "FAILED",
+    "score": 0.75,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0.5
+      },
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": false,
+        "score": 0
+      },
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "set with a threshold",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 0.5,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.5
+      },
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "set below its threshold",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "FAILED",
+    "score": 0.5,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0.5
+      },
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "set with a weight",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 0.625,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.5
+      },
+      {
+        "pass": false,
+        "score": 0
+      },
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "set with weight zero",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "FAILED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      },
+      {
+        "pass": false,
+        "score": 0
+      },
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "weights inside a set",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 0.75,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.75
+      },
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "weight zero inside a set",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": true,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "metric",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  }
+]

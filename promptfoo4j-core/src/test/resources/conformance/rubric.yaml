@@ -1,0 +1,54 @@
+prompts: ["{{ text }}"]
+providers: [echo]
+defaultTest: { options: { provider: echo } }
+tests:
+  - {"description": "passes", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": 0.9, \"reason\": \"ok\"}"}]}
+  - {"description": "fails", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": false, \"score\": 0.2, \"reason\": \"no\"}"}]}
+  - {"description": "only pass", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true}"}]}
+  - {"description": "only pass false", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": false}"}]}
+  - {"description": "only score", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"score\": 0.7}"}]}
+  - {"description": "only score zero", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"score\": 0}"}]}
+  - {"description": "score below the threshold", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": 0.4}", "threshold": 0.5}]}
+  - {"description": "score at the threshold", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": 0.5}", "threshold": 0.5}]}
+  - {"description": "fails above the threshold", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": false, \"score\": 0.9}", "threshold": 0.5}]}
+  - {"description": "only score with a threshold", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"score\": 0.3}", "threshold": 0.5}]}
+  - {"description": "only pass with a threshold", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true}", "threshold": 0.5}]}
+  - {"description": "only score zero with threshold zero", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"score\": 0}", "threshold": 0}]}
+  - {"description": "pass as text yes", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": \"yes\"}"}]}
+  - {"description": "pass as text TRUE", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": \"TRUE\", \"score\": 1}"}]}
+  - {"description": "pass as text no", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": \"no\", \"score\": 1}"}]}
+  - {"description": "pass as number", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": 1, \"score\": 0.5}"}]}
+  - {"description": "score as text", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": \"0.6\"}"}]}
+  - {"description": "score as invalid text", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": \"high\"}"}]}
+  - {"description": "score above one", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": 8}"}]}
+  - {"description": "text around", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "Sure! {\"pass\": true, \"score\": 0.8} Bye"}]}
+  - {"description": "code block", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "```json\n{\"pass\": false, \"score\": 0.1}\n```"}]}
+  - {"description": "two objects", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": false, \"score\": 0.1} {\"pass\": true, \"score\": 1}"}]}
+  - {"description": "braces before", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{hmm} {\"pass\": true, \"score\": 1}"}]}
+  - {"description": "trailing comma", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": 1,}"}]}
+  - {"description": "no JSON", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "I think it is fine"}]}
+  - {"description": "neither pass nor score", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"reason\": \"x\"}"}]}
+  - {"description": "not and no JSON", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "not-llm-rubric", "value": "polite", "rubricPrompt": "I think it is fine"}]}
+  - {"description": "not passes", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "not-llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": 0.9}"}]}
+  - {"description": "not fails", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "not-llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": false, \"score\": 0.2}"}]}
+  - {"description": "not with a threshold", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "not-llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": 0.4}", "threshold": 0.5}]}
+  - {"description": "weight", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": 0.5}", "weight": 3}, {"type": "contains", "value": "zzz"}]}
+  - {"description": "variables in the rubric prompt", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": {{ text }}}"}]}
+  - {"description": "output in the rubric prompt", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": {{ output }}, \"score\": 1}"}]}
+  - {"description": "single quotes", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{'pass': true, 'score': 0.8, 'reason': 'fine'}"}]}
+  - {"description": "names without quotes", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{pass: true, score: 0.7}"}]}
+  - {"description": "cut before the end", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": 0.6, \"reason\": \"fine\""}]}
+  - {"description": "cut inside a text", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": 0.6, \"reason\": \"fi"}]}
+  - {"description": "comment", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, // good\n \"score\": 0.5}"}]}
+  - {"description": "line break in the reason", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": 0.5, \"reason\": \"a\nb\"}"}]}
+  - {"description": "brace in the reason", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": true, \"score\": 0.5, \"reason\": \"a } b\"}"}]}
+  - {"description": "object inside", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"result\": {\"pass\": true, \"score\": 1}}"}]}
+  - {"description": "list with an object", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "[{\"pass\": true, \"score\": 0.4}]"}]}
+  - {"description": "empty object before", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{} {\"pass\": true, \"score\": 1}"}]}
+  - {"description": "Python values", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": True, \"score\": 1.0}"}]}
+  - {"description": "pass null", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": null, \"score\": 0.5}"}]}
+  - {"description": "pass null and no score", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": null}"}]}
+  - {"description": "empty answer", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": " "}]}
+  - {"description": "braces in a sentence before", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "I thought {hard}. {\"pass\": true}"}]}
+  - {"description": "cut inside a value", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": tr"}]}
+  - {"description": "not and cut inside a value", "vars": {"text": "0.25"}, "providerOutput": "true", "assert": [{"type": "not-llm-rubric", "value": "polite", "rubricPrompt": "{\"pass\": tr"}]}

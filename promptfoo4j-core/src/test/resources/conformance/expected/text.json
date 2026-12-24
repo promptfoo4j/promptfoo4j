@@ -1,0 +1,646 @@
+[
+  {
+    "description": "contains true",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-contains true",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-contains false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "icontains true",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "icontains false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-icontains true",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-icontains false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains-any true",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains-any false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-contains-any true",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-contains-any false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "icontains-any true",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "icontains-any false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "not-icontains-any true",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-icontains-any false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "contains-all true",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains-all false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-contains-all true",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-contains-all false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "icontains-all true",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "icontains-all false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-icontains-all true",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-icontains-all false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "starts-with true",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "starts-with false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-starts-with true",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-starts-with false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains a number",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains a decimal number",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "total 5.5",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains-any with commas",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains-any with a quoted comma",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains-all with commas",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains-all with spaces around commas",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains-any with numbers",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "it costs 5",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains-all with an empty list",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains-any with an empty list",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Refund approved: we send R$ 1,50 on Monday.",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "icontains with accents",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "AÇÃO CONCLUÍDA",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "icontains with a dotted I",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "İstanbul",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "icontains with a sharp s",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "STRASSE",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "contains with an emoji",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "done 👍🏽",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains with a line break",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a\nb",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "starts-with after a space",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": " Refund",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "contains with a variable",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "x marks",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "contains in an empty output",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "x",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-contains in an empty output",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "x",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+prompts:
+  - "one {{ a }} {{ b }}"
+  - { id: second, label: two, raw: "two {{ a }} {{ b }}" }
+providers:
+  - echo
+  - { id: echo, label: other }
+tests:
+  - vars: { a: [x, y], b: ["1", "2"] }
+    assert: [{ type: contains, value: "{{ a }} 1" }]
+  - description: list that is not expanded
+    vars: { a: [x, y], b: z }
+    options: { disableVarExpansion: true }
+    assert: [{ type: contains, value: "x" }]
+  - description: list of numbers
+    vars: { a: [1, 2], b: z }
+  - description: only one provider
+    vars: { a: p, b: q }
+    providers: [other]
+  - description: only one prompt
+    vars: { a: p, b: q }
+    prompts: [two]
+  - description: repeated
+    vars: { a: [r, s], b: t }
+    options: { repeat: 2 }

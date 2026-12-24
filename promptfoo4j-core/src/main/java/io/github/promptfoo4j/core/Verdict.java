@@ -12,9 +12,11 @@ import java.util.regex.Pattern;
 record Verdict(boolean passed, double score, String reason) {
 
     private static final Pattern PASS = Pattern.compile("true|yes|pass|y|1", Pattern.CASE_INSENSITIVE);
-    // Models often write line breaks and trailing commas that strict JSON does not allow.
+    // Models often write line breaks, comments and trailing commas that strict JSON does not allow.
     private static final ObjectReader READER = JsonMapper.builder()
-            .enable(JsonReadFeature.ALLOW_UNESCAPED_CONTROL_CHARS, JsonReadFeature.ALLOW_TRAILING_COMMA)
+            .enable(JsonReadFeature.ALLOW_UNESCAPED_CONTROL_CHARS,
+                    JsonReadFeature.ALLOW_TRAILING_COMMA,
+                    JsonReadFeature.ALLOW_JAVA_COMMENTS)
             .disable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
             .build()
             .readerFor(JsonNode.class);
@@ -36,10 +38,34 @@ record Verdict(boolean passed, double score, String reason) {
             try {
                 return Optional.of(READER.readTree(answer.substring(start)));
             } catch (IOException e) {
-                // The text around the object can contain braces too.
+                Optional<JsonNode> object = readYaml(balance(answer.substring(start)));
+                if (object.isPresent()) {
+                    return object;
+                }
             }
         }
         return Optional.empty();
+    }
+
+    // As in promptfoo: YAML accepts names without quotes and single quotes, and answers can be cut before the end.
+    private static Optional<JsonNode> readYaml(String text) {
+        try {
+            return Optional.of(FileLoader.parseYaml(text, "answer")).filter(JsonNode::isObject);
+        } catch (ConfigException e) {
+            return Optional.empty();
+        }
+    }
+
+    private static String balance(String text) {
+        int open = 0;
+        for (int i = 0; i < text.length(); i++) {
+            if (text.charAt(i) == '{') {
+                open++;
+            } else if (text.charAt(i) == '}' && --open == 0) {
+                return text.substring(0, i + 1);
+            }
+        }
+        return text + "}".repeat(open);
     }
 
     private static Optional<Verdict> read(JsonNode json, Double threshold) {

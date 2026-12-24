@@ -6,7 +6,7 @@ description: What promptfoo4j supports from promptfoo, what it does not, and wha
 promptfoo4j reads promptfoo's config format. It implements part of it, and it is in early development.
 
 > [!IMPORTANT]
-> The results have not been compared with those of the original promptfoo yet. The assertions follow its behavior, but do not assume that both tools give the same result for every file.
+> Each build compares promptfoo4j with recorded results of promptfoo 0.128.0, for a set of [conformance files](https://github.com/promptfoo4j/promptfoo4j/tree/main/promptfoo4j-core/src/test/resources/conformance). They cover the assertions, scoring, variables, files and templates, but not every file that you can write.
 
 ## Supported
 
@@ -44,16 +44,40 @@ There is no cache or command line. Instead of promptfoo's web viewer, each `@Pro
 |---|---|
 | Key that is not supported | Error, with its position in the file. |
 | Prompt file without `file://` | Error that suggests the prefix. |
-| Templates | Jinjava instead of Nunjucks. Common variables, conditions, loops and filters are similar, but some filters differ. |
-| List in a template | Becomes `[a, b]`, and not `a,b`. |
+| Templates | Jinjava instead of Nunjucks. The [differences](#templates) are below. |
 | `llm-rubric` without a judge | Error. promptfoo chooses a model. |
-| Judge that does not answer with JSON | Error, also with `not-llm-rubric` and with a `threshold`. In promptfoo, the assertion fails. |
+| Judge that does not answer with JSON | Error, also with `not-llm-rubric` and with a `threshold`. In promptfoo, the assertion fails. The same applies to JSON without `pass` and `score`. |
 | Price of a model | Only from `inputCost` and `outputCost`. promptfoo has a table of prices. |
 | `openai:<model>` | Always uses Chat Completions. promptfoo uses Responses for recent models. |
 | `ollama:<model>` | Uses Ollama's chat API, which accepts conversations. promptfoo uses the one for completions. |
 | Reasoning of a model | Never part of the output. promptfoo can add it. |
-| `regex` | Java syntax. In Java, `$` also matches before a line break at the end of the output. |
+| `regex` | Java syntax. The [differences](#regular-expressions) are below. |
 | `java:` providers | Exist only in promptfoo4j. |
+
+### Templates
+
+| Template | promptfoo4j | promptfoo |
+|---|---|---|
+| A list, such as `{{ tags }}` | `[a, b]` | `a,b` |
+| An object, such as `{{ user }}` | `{name=Ana}` | `[object Object]` |
+| An empty list in an `if` | False | True |
+| `else` of a `for` | Ignored | Used when the list is empty |
+| `for k, v in user` | Error. Use `user.items()`. | Works |
+| `===` | Error. Use `==`. | Works |
+| `truncate` | Keeps the space before `...` | Removes it |
+| `urlencode` | A space becomes `+` | A space becomes `%20` |
+| A field called `empty` | Error | Works |
+
+### Regular expressions
+
+| Pattern | promptfoo4j | promptfoo |
+|---|---|---|
+| `$` | Also matches before a line break at the end of the output | Only matches at the end |
+| `\s` | Only ASCII spaces | Also others, such as the non-breaking space |
+| `\b` next to a letter with an accent | Up to Java 18, the letter is part of a word | It is not |
+| `[` and `&&` inside `[...]` | Special. Write `\[` and `\&&`. | Normal characters |
+| `(?i)` and `a++` | Work | Invalid |
+| `.` and an emoji | Matches the whole emoji | Matches half of it |
 
 ## Versions
 
@@ -62,6 +86,7 @@ There is no cache or command line. Instead of promptfoo's web viewer, each `@Pro
 | Java | 17 or later. Tested with 17, 21 and 25. |
 | JUnit | 5.10 or later, and 6. Tested with 5.10.5 and 6.1.3. |
 | promptfoo schema | Commit `48d7fa5`. |
+| promptfoo in the recorded results | 0.128.0 |
 
 The links to promptfoo's documentation open its current version, which can describe features that are newer than this commit.
 

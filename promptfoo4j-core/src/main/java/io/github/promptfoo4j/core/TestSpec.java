@@ -77,7 +77,8 @@ record TestSpec(
     }
 
     private static String parseOutput(JsonNode node) {
-        if (Nodes.isAbsent(node)) {
+        // As in promptfoo, an empty text is the same as no output.
+        if (Nodes.isAbsent(node) || node.isTextual() && node.textValue().isEmpty()) {
             return null;
         }
         return node.isTextual() ? node.textValue() : Json.write(node);

@@ -1,0 +1,324 @@
+[
+  {
+    "description": "exact count",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "one two three",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "wrong count",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "one two three",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "count as text",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "one two three",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "range",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "one two three",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "below the range",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "one",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "only max",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "one two",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "only min",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "one two",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "not-word-count",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "one two",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-word-count range",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "one two",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "spaces and line breaks",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "  one \n\t two ",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "empty output",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "x",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "non-breaking space",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "one two",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "punctuation",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "one - two",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "invalid value",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "status": "ERROR",
+    "error": "Error: Invariant failed: \"word-count\" assertion value must be a number or an object with min/max properties"
+  },
+  {
+    "description": "empty range",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "status": "ERROR",
+    "error": "Error: Invariant failed: \"word-count\" assertion object must have \"min\" and/or \"max\" properties"
+  },
+  {
+    "description": "levenshtein below the default",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "kitten",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "levenshtein at the default",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "abcde",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "levenshtein above the default",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "abcdef",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "levenshtein with a threshold",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "kitten",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "levenshtein with threshold 0",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "kitten",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "not-levenshtein",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "kitten",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "levenshtein with an emoji",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "👍",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "latency",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "not-latency",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  }
+]

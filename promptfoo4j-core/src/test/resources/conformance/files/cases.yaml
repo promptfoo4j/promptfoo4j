@@ -1,0 +1,3 @@
+- description: from a file
+  vars: { name: Rui, mood: kind }
+  assert: [{ type: contains, value: Rui }]

@@ -1,0 +1,103 @@
+prompts: ["{{ text }}"]
+providers: [echo]
+tests:
+  - description: "equal text"
+    vars: { text: "x" }
+    providerOutput: "abc"
+    assert:
+      - {"type": "equals", "value": "abc"}
+  - description: "different case"
+    vars: { text: "x" }
+    providerOutput: "abc"
+    assert:
+      - {"type": "equals", "value": "ABC"}
+  - description: "trailing space"
+    vars: { text: "x" }
+    providerOutput: "abc "
+    assert:
+      - {"type": "equals", "value": "abc"}
+  - description: "not-equals same"
+    vars: { text: "x" }
+    providerOutput: "abc"
+    assert:
+      - {"type": "not-equals", "value": "abc"}
+  - description: "not-equals other"
+    vars: { text: "x" }
+    providerOutput: "abc"
+    assert:
+      - {"type": "not-equals", "value": "abd"}
+  - description: "number and text"
+    vars: { text: "x" }
+    providerOutput: "5"
+    assert:
+      - {"type": "equals", "value": 5}
+  - description: "decimal and text"
+    vars: { text: "x" }
+    providerOutput: "5.0"
+    assert:
+      - {"type": "equals", "value": 5}
+  - description: "float without fraction"
+    vars: { text: "x" }
+    providerOutput: "5"
+    assert:
+      - {"type": "equals", "value": 5.0}
+  - description: "true and text"
+    vars: { text: "x" }
+    providerOutput: "true"
+    assert:
+      - {"type": "equals", "value": true}
+  - description: "object in another order"
+    vars: { text: "x" }
+    providerOutput: "{\"b\": [1, 2], \"a\": 1}"
+    assert:
+      - {"type": "equals", "value": {"a": 1, "b": [1, 2]}}
+  - description: "object with an extra key"
+    vars: { text: "x" }
+    providerOutput: "{\"a\": 1, \"b\": 2}"
+    assert:
+      - {"type": "equals", "value": {"a": 1}}
+  - description: "list in another order"
+    vars: { text: "x" }
+    providerOutput: "[2, 1]"
+    assert:
+      - {"type": "equals", "value": [1, 2]}
+  - description: "list"
+    vars: { text: "x" }
+    providerOutput: "[1, 2]"
+    assert:
+      - {"type": "equals", "value": [1, 2]}
+  - description: "numbers inside an object"
+    vars: { text: "x" }
+    providerOutput: "{\"a\": 1.0}"
+    assert:
+      - {"type": "equals", "value": {"a": 1}}
+  - description: "text inside an object"
+    vars: { text: "x" }
+    providerOutput: "{\"a\": \"1\"}"
+    assert:
+      - {"type": "equals", "value": {"a": 1}}
+  - description: "object and invalid JSON"
+    vars: { text: "x" }
+    providerOutput: "a: 1"
+    assert:
+      - {"type": "equals", "value": {"a": 1}}
+  - description: "not-equals object and invalid JSON"
+    vars: { text: "x" }
+    providerOutput: "a: 1"
+    assert:
+      - {"type": "not-equals", "value": {"a": 1}}
+  - description: "text with JSON"
+    vars: { text: "x" }
+    providerOutput: "{\"a\": 1}"
+    assert:
+      - {"type": "equals", "value": "{\"a\":1}"}
+  - description: "object with a template"
+    vars: { text: "x" }
+    providerOutput: "{\"a\": \"x\"}"
+    assert:
+      - {"type": "equals", "value": {"a": "{{ text }}"}}
+  - description: "unicode forms"
+    vars: { text: "x" }
+    providerOutput: "café"
+    assert:
+      - {"type": "equals", "value": "café"}

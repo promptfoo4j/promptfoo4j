@@ -1,0 +1,39 @@
+# Cases whose result is different from promptfoo's, with the reason. ConformanceTest fails if one of them stops being
+# different. The names are descriptions of test cases, or labels of prompts in templates.yaml. A divergence with
+# lastJava only exists up to that version of Java.
+matrix:
+  list that is not expanded: &list Jinjava writes a list as [a, b], and Nunjucks as a,b.
+  list of numbers: *list
+references:
+  reference to an object: &object Jinjava writes an object as {k=v}, and Nunjucks as [object Object].
+templates:
+  list: *list
+  slice: *list
+  object: *object
+  empty list is truthy: An empty list is false in Jinjava, and true in Nunjucks.
+  for else: Jinjava ignores the else of a for.
+  for over an object: Jinjava needs .items() to read the names and values of an object.
+  comparison of types: Jinjava does not have ===.
+  truncate: Jinjava keeps the space before the ellipsis.
+  urlencode: Jinjava writes a space as +, and Nunjucks as %20.
+  reserved name: Jinjava does not read a field called empty.
+regex:
+  word boundary with accents: { lastJava: 18, reason: 'Up to Java 18, \b treats letters with accents as part of a word.' }
+  end anchor before a final line break: In Java, $ also matches before a line break at the end.
+  s with a non-breaking space: 'In Java, \s only matches ASCII spaces.'
+  character class with a bracket: 'In Java, [ inside a character class starts another class.'
+  nested class and intersection: In Java, && inside a character class is an intersection.
+  possessive quantifier: JavaScript does not have possessive quantifiers.
+  inline flag: 'JavaScript does not have (?i).'
+  dot and an emoji: In JavaScript, a dot matches half of an emoji.
+rubric:
+  no JSON: &judge An answer of the judge without a verdict is an error, because it says nothing about the output.
+  neither pass nor score: *judge
+  not and no JSON: *judge
+  braces before: *judge
+  braces in a sentence before: *judge
+  cut inside a text: *judge
+  object inside: *judge
+  empty object before: *judge
+  pass null and no score: *judge
+  empty answer: *judge

@@ -1,0 +1,422 @@
+[
+  {
+    "provider": "echo",
+    "promptLabel": "plain",
+    "output": "Hi Ana\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "missing",
+    "output": "[]\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "nested",
+    "output": "Bia Bia b\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "missing in an object",
+    "output": "[]\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "numbers",
+    "output": "3 2.5 2 4 1.5 3 3 8\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "booleans",
+    "output": "true false\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "null",
+    "output": "[]\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "html",
+    "output": "<b>\"&'</b>\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "if",
+    "output": "yes\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "elif",
+    "output": "three\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "empty list is truthy",
+    "output": "yes\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "for",
+    "output": "1a,2b\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "for over an object",
+    "output": "name;tags;\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "for else",
+    "output": "none\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "set",
+    "output": "6\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "upper and lower",
+    "output": "ANA ana Ana maria Ana Maria\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "default",
+    "output": "d  e\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "length",
+    "output": "3 2\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "join",
+    "output": "a-b\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "replace",
+    "output": "a+b+c\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "trim",
+    "output": "[a]\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "dump",
+    "output": "{\"name\":\"Bia\",\"tags\":[\"x\"]}\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "dump a text",
+    "output": "\"<b>\\\"&'</b>\"\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "list",
+    "output": "a,b\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "object",
+    "output": "[object Object]\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "first and last",
+    "output": "a b\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "round",
+    "output": "3 2.3\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "inline if",
+    "output": "a\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "concatenation",
+    "output": "Ana! Ana3\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "in",
+    "output": "true\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "comment",
+    "output": "ab\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "raw",
+    "output": "{{ name }}\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "whitespace control",
+    "output": "a b c\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "env",
+    "output": "ola\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "missing env",
+    "output": "[]\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "comparison of types",
+    "output": "true true\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "safe",
+    "output": "<b>\"&'</b>\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "escape",
+    "output": "&lt;b&gt;&quot;&amp;&#39;&lt;/b&gt;\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "sort",
+    "output": "1,2,3\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "reverse",
+    "output": "cba\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "slice",
+    "output": "1,2/3,4\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "int and float",
+    "output": "3 2.5\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "truncate",
+    "output": "one two...\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "wordcount",
+    "output": "3\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "urlencode",
+    "output": "a%20b%26c\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "test defined",
+    "output": "true false\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "unclosed tag",
+    "output": "open {{ name\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "template in a value",
+    "output": "Ana\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "unknown filter",
+    "status": "ERROR",
+    "error": "Template render error: (unknown path)"
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "invalid template",
+    "status": "ERROR",
+    "error": "Template render error: (unknown path) [Line 1, Column 7]"
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "json prompt",
+    "output": "[\n  {\n    \"role\": \"user\",\n    \"content\": \"<b>\\\"&'</b>\"\n  }\n]",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "json prompt with a list",
+    "output": "{\"a\": [\"a\",\"b\"]}\n",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "reserved name",
+    "output": "e\n.",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  }
+]

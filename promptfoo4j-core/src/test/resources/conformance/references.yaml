@@ -1,0 +1,10 @@
+prompts: ["{{ a }}|{{ b }}|{{ c }}"]
+providers: [echo]
+tests:
+  - {"description": "reference", "vars": {"a": "{{ b }}", "b": "B", "c": "C"}}
+  - {"description": "chain", "vars": {"a": "{{ b }}", "b": "{{ c }}", "c": "C"}}
+  - {"description": "reference in text", "vars": {"a": "x {{ b }} y", "b": "B", "c": ""}}
+  - {"description": "reference to an object", "vars": {"a": "{{ b.k }}", "b": {"k": "v"}, "c": ""}}
+  - {"description": "filter in a variable", "vars": {"a": "{{ b | upper }}", "b": "b", "c": ""}}
+  - {"description": "missing reference", "vars": {"a": "{{ none }}", "b": "", "c": ""}}
+  - {"description": "quotes and line breaks", "vars": {"a": "\"q\"\n", "b": "\\", "c": "'"}}

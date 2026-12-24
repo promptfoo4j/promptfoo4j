@@ -1,0 +1,68 @@
+prompts:
+  - { id: "plain", label: "plain", raw: "Hi {{ name }}\n." }
+  - { id: "missing", label: "missing", raw: "[{{ missing }}]\n." }
+  - { id: "nested", label: "nested", raw: "{{ user.name }} {{ user['name'] }} {{ items.list[1] }}\n." }
+  - { id: "missing in an object", label: "missing in an object", raw: "[{{ user.absent }}]\n." }
+  - { id: "numbers", label: "numbers", raw: "{{ n }} {{ price }} {{ whole }} {{ n + 1 }} {{ n / 2 }} {{ 7 // 2 }} {{ 7 % 4 }} {{ 2 ** 3 }}\n." }
+  - { id: "booleans", label: "booleans", raw: "{{ flag }} {{ not flag }}\n." }
+  - { id: "null", label: "null", raw: "[{{ nothing }}]\n." }
+  - { id: "html", label: "html", raw: "{{ html }}\n." }
+  - { id: "if", label: "if", raw: "{% if flag %}yes{% else %}no{% endif %}\n." }
+  - { id: "elif", label: "elif", raw: "{% if n > 5 %}big{% elif n == 3 %}three{% else %}small{% endif %}\n." }
+  - { id: "empty list is truthy", label: "empty list is truthy", raw: "{% if items.zero %}yes{% else %}no{% endif %}\n." }
+  - { id: "for", label: "for", raw: "{% for i in items.list %}{{ loop.index }}{{ i }}{% if not loop.last %},{% endif %}{% endfor %}\n." }
+  - { id: "for over an object", label: "for over an object", raw: "{% for k, v in user %}{{ k }};{% endfor %}\n." }
+  - { id: "for else", label: "for else", raw: "{% for i in items.zero %}x{% else %}none{% endfor %}\n." }
+  - { id: "set", label: "set", raw: "{% set z = n * 2 %}{{ z }}\n." }
+  - { id: "upper and lower", label: "upper and lower", raw: "{{ name | upper }} {{ name | lower }} {{ 'ana maria' | capitalize }} {{ 'ana maria' | title }}\n." }
+  - { id: "default", label: "default", raw: "{{ missing | default('d') }} {{ '' | default('e') }} {{ '' | default('e', true) }}\n." }
+  - { id: "length", label: "length", raw: "{{ name | length }} {{ items.list | length }}\n." }
+  - { id: "join", label: "join", raw: "{{ items.list | join('-') }}\n." }
+  - { id: "replace", label: "replace", raw: "{{ 'a-b-c' | replace('-', '+') }}\n." }
+  - { id: "trim", label: "trim", raw: "[{{ '  a ' | trim }}]\n." }
+  - { id: "dump", label: "dump", raw: "{{ user | dump }}\n." }
+  - { id: "dump a text", label: "dump a text", raw: "{{ html | dump }}\n." }
+  - { id: "list", label: "list", raw: "{{ items.list }}\n." }
+  - { id: "object", label: "object", raw: "{{ user }}\n." }
+  - { id: "first and last", label: "first and last", raw: "{{ items.list | first }} {{ items.list | last }}\n." }
+  - { id: "round", label: "round", raw: "{{ 2.5 | round }} {{ 2.34 | round(1) }}\n." }
+  - { id: "inline if", label: "inline if", raw: "{{ 'a' if flag else 'b' }}\n." }
+  - { id: "concatenation", label: "concatenation", raw: "{{ name ~ '!' }} {{ name + n }}\n." }
+  - { id: "in", label: "in", raw: "{{ 'a' in items.list }}\n." }
+  - { id: "comment", label: "comment", raw: "a{# hidden #}b\n." }
+  - { id: "raw", label: "raw", raw: "{% raw %}{{ name }}{% endraw %}\n." }
+  - { id: "whitespace control", label: "whitespace control", raw: "a {%- if flag %} b {%- endif %} c\n." }
+  - { id: "env", label: "env", raw: "{{ env.GREETING }}\n." }
+  - { id: "missing env", label: "missing env", raw: "[{{ env.PROMPTFOO4J_MISSING }}]\n." }
+  - { id: "comparison of types", label: "comparison of types", raw: "{{ 3 == '3' }} {{ 3 === 3 }}\n." }
+  - { id: "safe", label: "safe", raw: "{{ html | safe }}\n." }
+  - { id: "escape", label: "escape", raw: "{{ html | escape }}\n." }
+  - { id: "sort", label: "sort", raw: "{{ [3, 1, 2] | sort | join(',') }}\n." }
+  - { id: "reverse", label: "reverse", raw: "{{ 'abc' | reverse }}\n." }
+  - { id: "slice", label: "slice", raw: "{{ [1, 2, 3, 4] | slice(2) | join('/') }}\n." }
+  - { id: "int and float", label: "int and float", raw: "{{ '3' | int }} {{ '2.5' | float }}\n." }
+  - { id: "truncate", label: "truncate", raw: "{{ 'one two three' | truncate(8) }}\n." }
+  - { id: "wordcount", label: "wordcount", raw: "{{ 'a b c' | wordcount }}\n." }
+  - { id: "urlencode", label: "urlencode", raw: "{{ 'a b&c' | urlencode }}\n." }
+  - { id: "test defined", label: "test defined", raw: "{{ name is defined }} {{ missing is defined }}\n." }
+  - { id: "unclosed tag", label: "unclosed tag", raw: "open {{ name\n." }
+  - { id: "template in a value", label: "template in a value", raw: "{{ template }}\n." }
+  - { id: "unknown filter", label: "unknown filter", raw: "{{ name | shout }}\n." }
+  - { id: "invalid template", label: "invalid template", raw: "{% if %}\n." }
+  - { id: "json prompt", label: "json prompt", raw: "[{\"role\": \"user\", \"content\": \"{{ html }}\"}]\n" }
+  - { id: "json prompt with a list", label: "json prompt with a list", raw: "{\"a\": {{ items.list | dump }}}\n" }
+  - { id: "reserved name", label: "reserved name", raw: "{{ items.empty }}\n." }
+providers: [echo]
+env: { GREETING: ola }
+tests:
+  - vars:
+      name: Ana
+      n: 3
+      price: 2.5
+      whole: 2.0
+      flag: true
+      nothing: null
+      items: { list: [a, b], zero: [], empty: e }
+      user: { name: Bia, tags: [x] }
+      html: "<b>\"&'</b>"
+      template: "{% if flag %}{{ name }}{% endif %}"

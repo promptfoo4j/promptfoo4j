@@ -1,0 +1,65 @@
+[
+  {
+    "description": "reference",
+    "provider": "echo",
+    "promptLabel": "{{ a }}|{{ b }}|{{ c }}",
+    "output": "B|B|C",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "chain",
+    "provider": "echo",
+    "promptLabel": "{{ a }}|{{ b }}|{{ c }}",
+    "output": "C|C|C",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "reference in text",
+    "provider": "echo",
+    "promptLabel": "{{ a }}|{{ b }}|{{ c }}",
+    "output": "x B y|B|",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "reference to an object",
+    "provider": "echo",
+    "promptLabel": "{{ a }}|{{ b }}|{{ c }}",
+    "output": "v|[object Object]|",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "filter in a variable",
+    "provider": "echo",
+    "promptLabel": "{{ a }}|{{ b }}|{{ c }}",
+    "output": "B|b|",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "missing reference",
+    "provider": "echo",
+    "promptLabel": "{{ a }}|{{ b }}|{{ c }}",
+    "output": "{{ none }}||",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "quotes and line breaks",
+    "provider": "echo",
+    "promptLabel": "{{ a }}|{{ b }}|{{ c }}",
+    "output": "\"q\"|\\|'",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  }
+]

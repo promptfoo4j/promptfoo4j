@@ -1,0 +1,86 @@
+prompts: ["{{ text }}"]
+providers: [echo]
+tests:
+  - description: "two of three"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "contains", "value": "a"}
+      - {"type": "contains", "value": "a"}
+      - {"type": "contains", "value": "z"}
+  - description: "weights"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "contains", "value": "a", "weight": 3}
+      - {"type": "contains", "value": "z"}
+  - description: "weight zero that fails"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "contains", "value": "a"}
+      - {"type": "contains", "value": "z", "weight": 0}
+  - description: "only weight zero"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "contains", "value": "z", "weight": 0}
+  - description: "only weight zero that passes"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "contains", "value": "a", "weight": 0}
+  - description: "fractional weights"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "contains", "value": "a", "weight": 0.5}
+      - {"type": "contains", "value": "z", "weight": 0.25}
+  - description: "set that passes"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "assert-set", "assert": [{"type": "contains", "value": "a"}, {"type": "contains", "value": "a"}]}
+  - description: "set that fails"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "assert-set", "assert": [{"type": "contains", "value": "a"}, {"type": "contains", "value": "z"}]}
+      - {"type": "contains", "value": "a"}
+  - description: "set with a threshold"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "assert-set", "assert": [{"type": "contains", "value": "a"}, {"type": "contains", "value": "z"}], "threshold": 0.5}
+  - description: "set below its threshold"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "assert-set", "assert": [{"type": "contains", "value": "a"}, {"type": "contains", "value": "z"}], "threshold": 0.6}
+  - description: "set with a weight"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "assert-set", "assert": [{"type": "contains", "value": "z"}, {"type": "contains", "value": "a"}], "weight": 3, "threshold": 0.5}
+      - {"type": "contains", "value": "a"}
+  - description: "set with weight zero"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "assert-set", "assert": [{"type": "contains", "value": "z"}], "weight": 0}
+      - {"type": "contains", "value": "a"}
+  - description: "weights inside a set"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "assert-set", "assert": [{"type": "contains", "value": "a", "weight": 3}, {"type": "contains", "value": "z"}], "threshold": 0.7}
+  - description: "weight zero inside a set"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "assert-set", "assert": [{"type": "contains", "value": "a"}, {"type": "contains", "value": "z", "weight": 0}]}
+  - description: "metric"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "contains", "value": "a", "metric": "m-{{ text }}"}

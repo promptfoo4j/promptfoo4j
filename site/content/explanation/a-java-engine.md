@@ -26,6 +26,6 @@ With an engine in Java:
 
 A second engine has a cost. New features of promptfoo do not appear here automatically, and small differences between Java and JavaScript can change a result. Templates and regular expressions are the clearest examples.
 
-promptfoo4j handles this in two ways. What it does not support is an [error]({=site.url('explanation/unsupported-features')}), and the differences that we know are listed in [Compatibility with promptfoo]({=site.url('reference/compatibility')}). A systematic comparison with the original has not been done yet.
+promptfoo4j handles this in two ways. What it does not support is an [error]({=site.url('explanation/unsupported-features')}), and the differences that we know are listed in [Compatibility with promptfoo]({=site.url('reference/compatibility')}). Each build also compares the engine with recorded results of the original, so a new difference makes the build fail.
 
 If you need red teaming, a web viewer or the complete set of assertions today, use the original promptfoo.

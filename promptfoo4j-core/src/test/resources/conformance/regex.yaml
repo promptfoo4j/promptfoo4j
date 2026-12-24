@@ -1,0 +1,113 @@
+prompts: ["{{ text }}"]
+providers: [echo]
+tests:
+  - description: "digits"
+    vars: { text: "x" }
+    providerOutput: "order 4411"
+    assert:
+      - {"type": "regex", "value": "\\d+"}
+  - description: "no match"
+    vars: { text: "x" }
+    providerOutput: "order"
+    assert:
+      - {"type": "regex", "value": "\\d+"}
+  - description: "not-regex"
+    vars: { text: "x" }
+    providerOutput: "order"
+    assert:
+      - {"type": "not-regex", "value": "\\d+"}
+  - description: "anchors"
+    vars: { text: "x" }
+    providerOutput: "abc"
+    assert:
+      - {"type": "regex", "value": "^abc$"}
+  - description: "end anchor before a final line break"
+    vars: { text: "x" }
+    providerOutput: "abc\n"
+    assert:
+      - {"type": "regex", "value": "c$"}
+  - description: "dot and line break"
+    vars: { text: "x" }
+    providerOutput: "a\nb"
+    assert:
+      - {"type": "regex", "value": "a.b"}
+  - description: "case"
+    vars: { text: "x" }
+    providerOutput: "Abc"
+    assert:
+      - {"type": "regex", "value": "abc"}
+  - description: "word boundary with accents"
+    vars: { text: "x" }
+    providerOutput: "não é"
+    assert:
+      - {"type": "regex", "value": "\\bé"}
+  - description: "w with accents"
+    vars: { text: "x" }
+    providerOutput: "é"
+    assert:
+      - {"type": "regex", "value": "^\\w$"}
+  - description: "s with a non-breaking space"
+    vars: { text: "x" }
+    providerOutput: "a b"
+    assert:
+      - {"type": "regex", "value": "a\\sb"}
+  - description: "named group"
+    vars: { text: "x" }
+    providerOutput: "ab"
+    assert:
+      - {"type": "regex", "value": "(?<x>a)b"}
+  - description: "lookbehind"
+    vars: { text: "x" }
+    providerOutput: "$5"
+    assert:
+      - {"type": "regex", "value": "(?<=\\$)\\d"}
+  - description: "invalid pattern"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "regex", "value": "("}
+  - description: "not-regex with an invalid pattern"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "not-regex", "value": "("}
+  - description: "empty class"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "regex", "value": "[]"}
+  - description: "character class with a bracket"
+    vars: { text: "x" }
+    providerOutput: "["
+    assert:
+      - {"type": "regex", "value": "[[]"}
+  - description: "nested class and intersection"
+    vars: { text: "x" }
+    providerOutput: "&"
+    assert:
+      - {"type": "regex", "value": "[a&&b]"}
+  - description: "possessive quantifier"
+    vars: { text: "x" }
+    providerOutput: "aa"
+    assert:
+      - {"type": "regex", "value": "a++"}
+  - description: "inline flag"
+    vars: { text: "x" }
+    providerOutput: "ABC"
+    assert:
+      - {"type": "regex", "value": "(?i)abc"}
+  - description: "unicode escape"
+    vars: { text: "x" }
+    providerOutput: "A"
+    assert:
+      - {"type": "regex", "value": "\\u0041"}
+  - description: "dash escape"
+    vars: { text: "x" }
+    providerOutput: "a-b"
+    assert:
+      - {"type": "regex", "value": "a\\-b"}
+  - description: "dot and an emoji"
+    vars: { text: "x" }
+    providerOutput: "👍"
+    assert:
+      - {"type": "regex", "value": "^.$"}

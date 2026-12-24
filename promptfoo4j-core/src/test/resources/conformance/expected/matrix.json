@@ -1,0 +1,482 @@
+[
+  {
+    "provider": "echo",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one x 1",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "two",
+    "output": "two x 1",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "provider": "other",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one x 1",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "provider": "other",
+    "promptLabel": "two",
+    "output": "two x 1",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one x 2",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "two",
+    "output": "two x 2",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "provider": "other",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one x 2",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "provider": "other",
+    "promptLabel": "two",
+    "output": "two x 2",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one y 1",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "two",
+    "output": "two y 1",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "provider": "other",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one y 1",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "provider": "other",
+    "promptLabel": "two",
+    "output": "two y 1",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one y 2",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "provider": "echo",
+    "promptLabel": "two",
+    "output": "two y 2",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "provider": "other",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one y 2",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "provider": "other",
+    "promptLabel": "two",
+    "output": "two y 2",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "list that is not expanded",
+    "provider": "echo",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one x,y z",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "list that is not expanded",
+    "provider": "echo",
+    "promptLabel": "two",
+    "output": "two x,y z",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "list that is not expanded",
+    "provider": "other",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one x,y z",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "list that is not expanded",
+    "provider": "other",
+    "promptLabel": "two",
+    "output": "two x,y z",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "list of numbers",
+    "provider": "echo",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one 1,2 z",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "list of numbers",
+    "provider": "echo",
+    "promptLabel": "two",
+    "output": "two 1,2 z",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "list of numbers",
+    "provider": "other",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one 1,2 z",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "list of numbers",
+    "provider": "other",
+    "promptLabel": "two",
+    "output": "two 1,2 z",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "only one provider",
+    "provider": "other",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one p q",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "only one provider",
+    "provider": "other",
+    "promptLabel": "two",
+    "output": "two p q",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "only one prompt",
+    "provider": "echo",
+    "promptLabel": "two",
+    "output": "two p q",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "only one prompt",
+    "provider": "other",
+    "promptLabel": "two",
+    "output": "two p q",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "echo",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one r t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "echo",
+    "promptLabel": "two",
+    "output": "two r t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "other",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one r t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "other",
+    "promptLabel": "two",
+    "output": "two r t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "echo",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one s t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "echo",
+    "promptLabel": "two",
+    "output": "two s t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "other",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one s t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "other",
+    "promptLabel": "two",
+    "output": "two s t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "echo",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one r t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "echo",
+    "promptLabel": "two",
+    "output": "two r t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "other",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one r t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "other",
+    "promptLabel": "two",
+    "output": "two r t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "echo",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one s t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "echo",
+    "promptLabel": "two",
+    "output": "two s t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "other",
+    "promptLabel": "one {{ a }} {{ b }}",
+    "output": "one s t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "repeated",
+    "provider": "other",
+    "promptLabel": "two",
+    "output": "two s t",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  }
+]

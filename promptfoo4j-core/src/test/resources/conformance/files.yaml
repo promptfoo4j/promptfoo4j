@@ -1,0 +1,14 @@
+prompts: [file://files/prompt.txt, file://files/many.txt, file://files/chat.json]
+providers: [echo]
+tests:
+  - file://files/cases.yaml
+  - description: text file in a variable
+    vars: { name: file://files/name.txt, mood: calm }
+    assert: [{ type: contains, value: file://files/expected.txt }]
+  - description: JSON file in a variable
+    vars: { name: file://files/data.json, mood: calm }
+  - description: YAML file in a variable
+    vars: { name: file://files/data.yaml, mood: calm }
+  - description: list from a file
+    vars: { name: Ana, mood: calm }
+    assert: [{ type: contains-any, value: file://files/list.json }]

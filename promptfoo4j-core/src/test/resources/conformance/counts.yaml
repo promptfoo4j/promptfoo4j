@@ -1,0 +1,123 @@
+prompts: ["{{ text }}"]
+providers: [echo]
+tests:
+  - description: "exact count"
+    vars: { text: "x" }
+    providerOutput: "one two three"
+    assert:
+      - {"type": "word-count", "value": 3}
+  - description: "wrong count"
+    vars: { text: "x" }
+    providerOutput: "one two three"
+    assert:
+      - {"type": "word-count", "value": 2}
+  - description: "count as text"
+    vars: { text: "x" }
+    providerOutput: "one two three"
+    assert:
+      - {"type": "word-count", "value": "3"}
+  - description: "range"
+    vars: { text: "x" }
+    providerOutput: "one two three"
+    assert:
+      - {"type": "word-count", "value": {"min": 2, "max": 3}}
+  - description: "below the range"
+    vars: { text: "x" }
+    providerOutput: "one"
+    assert:
+      - {"type": "word-count", "value": {"min": 2, "max": 3}}
+  - description: "only max"
+    vars: { text: "x" }
+    providerOutput: "one two"
+    assert:
+      - {"type": "word-count", "value": {"max": 1}}
+  - description: "only min"
+    vars: { text: "x" }
+    providerOutput: "one two"
+    assert:
+      - {"type": "word-count", "value": {"min": 1}}
+  - description: "not-word-count"
+    vars: { text: "x" }
+    providerOutput: "one two"
+    assert:
+      - {"type": "not-word-count", "value": 2}
+  - description: "not-word-count range"
+    vars: { text: "x" }
+    providerOutput: "one two"
+    assert:
+      - {"type": "not-word-count", "value": {"min": 3}}
+  - description: "spaces and line breaks"
+    vars: { text: "x" }
+    providerOutput: "  one \n\t two "
+    assert:
+      - {"type": "word-count", "value": 2}
+  - description: "empty output"
+    vars: { text: "x" }
+    providerOutput: ""
+    assert:
+      - {"type": "word-count", "value": 0}
+  - description: "non-breaking space"
+    vars: { text: "x" }
+    providerOutput: "one two"
+    assert:
+      - {"type": "word-count", "value": 2}
+  - description: "punctuation"
+    vars: { text: "x" }
+    providerOutput: "one - two"
+    assert:
+      - {"type": "word-count", "value": 3}
+  - description: "invalid value"
+    vars: { text: "x" }
+    providerOutput: "one"
+    assert:
+      - {"type": "word-count", "value": "many"}
+  - description: "empty range"
+    vars: { text: "x" }
+    providerOutput: "one"
+    assert:
+      - {"type": "word-count", "value": {}}
+  - description: "levenshtein below the default"
+    vars: { text: "x" }
+    providerOutput: "kitten"
+    assert:
+      - {"type": "levenshtein", "value": "sitting"}
+  - description: "levenshtein at the default"
+    vars: { text: "x" }
+    providerOutput: "abcde"
+    assert:
+      - {"type": "levenshtein", "value": "fghij"}
+  - description: "levenshtein above the default"
+    vars: { text: "x" }
+    providerOutput: "abcdef"
+    assert:
+      - {"type": "levenshtein", "value": "ghijkl"}
+  - description: "levenshtein with a threshold"
+    vars: { text: "x" }
+    providerOutput: "kitten"
+    assert:
+      - {"type": "levenshtein", "value": "sitting", "threshold": 2}
+  - description: "levenshtein with threshold 0"
+    vars: { text: "x" }
+    providerOutput: "kitten"
+    assert:
+      - {"type": "levenshtein", "value": "kitten", "threshold": 0}
+  - description: "not-levenshtein"
+    vars: { text: "x" }
+    providerOutput: "kitten"
+    assert:
+      - {"type": "not-levenshtein", "value": "sitting"}
+  - description: "levenshtein with an emoji"
+    vars: { text: "x" }
+    providerOutput: "👍"
+    assert:
+      - {"type": "levenshtein", "value": "a", "threshold": 1}
+  - description: "latency"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "latency", "threshold": 60000}
+  - description: "not-latency"
+    vars: { text: "x" }
+    providerOutput: "a"
+    assert:
+      - {"type": "not-latency", "threshold": 60000}

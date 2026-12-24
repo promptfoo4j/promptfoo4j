@@ -1,0 +1,233 @@
+prompts: ["{{ text }}"]
+providers: [echo]
+tests:
+  - description: "contains true"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "contains", "value": "approved"}
+  - description: "contains false"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "contains", "value": "Approved"}
+  - description: "not-contains true"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "not-contains", "value": "approved"}
+  - description: "not-contains false"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "not-contains", "value": "Approved"}
+  - description: "icontains true"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "icontains", "value": "APPROVED"}
+  - description: "icontains false"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "icontains", "value": "denied"}
+  - description: "not-icontains true"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "not-icontains", "value": "APPROVED"}
+  - description: "not-icontains false"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "not-icontains", "value": "denied"}
+  - description: "contains-any true"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "contains-any", "value": ["x", "Monday"]}
+  - description: "contains-any false"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "contains-any", "value": ["x", "monday"]}
+  - description: "not-contains-any true"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "not-contains-any", "value": ["x", "Monday"]}
+  - description: "not-contains-any false"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "not-contains-any", "value": ["x", "monday"]}
+  - description: "icontains-any true"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "icontains-any", "value": ["x", "MONDAY"]}
+  - description: "icontains-any false"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "icontains-any", "value": ["x", "y"]}
+  - description: "not-icontains-any true"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "not-icontains-any", "value": ["x", "MONDAY"]}
+  - description: "not-icontains-any false"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "not-icontains-any", "value": ["x", "y"]}
+  - description: "contains-all true"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "contains-all", "value": ["Refund", "Monday"]}
+  - description: "contains-all false"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "contains-all", "value": ["Refund", "monday"]}
+  - description: "not-contains-all true"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "not-contains-all", "value": ["Refund", "Monday"]}
+  - description: "not-contains-all false"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "not-contains-all", "value": ["Refund", "monday"]}
+  - description: "icontains-all true"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "icontains-all", "value": ["refund", "MONDAY"]}
+  - description: "icontains-all false"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "icontains-all", "value": ["refund", "sunday"]}
+  - description: "not-icontains-all true"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "not-icontains-all", "value": ["refund", "MONDAY"]}
+  - description: "not-icontains-all false"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "not-icontains-all", "value": ["refund", "sunday"]}
+  - description: "starts-with true"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "starts-with", "value": "Refund"}
+  - description: "starts-with false"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "starts-with", "value": "refund"}
+  - description: "not-starts-with true"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "not-starts-with", "value": "Refund"}
+  - description: "not-starts-with false"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "not-starts-with", "value": "refund"}
+  - description: "contains a number"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "contains", "value": 1}
+  - description: "contains a decimal number"
+    vars: { text: "x" }
+    providerOutput: "total 5.5"
+    assert:
+      - {"type": "contains", "value": 5.5}
+  - description: "contains-any with commas"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "contains-any", "value": "sunday, Monday"}
+  - description: "contains-any with a quoted comma"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "contains-any", "value": "x,\"1,50\""}
+  - description: "contains-all with commas"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "contains-all", "value": "Refund,Monday"}
+  - description: "contains-all with spaces around commas"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "contains-all", "value": "Refund , Monday "}
+  - description: "contains-any with numbers"
+    vars: { text: "x" }
+    providerOutput: "it costs 5"
+    assert:
+      - {"type": "contains-any", "value": [5, 7]}
+  - description: "contains-all with an empty list"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "contains-all", "value": []}
+  - description: "contains-any with an empty list"
+    vars: { text: "x" }
+    providerOutput: "Refund approved: we send R$ 1,50 on Monday."
+    assert:
+      - {"type": "contains-any", "value": []}
+  - description: "icontains with accents"
+    vars: { text: "x" }
+    providerOutput: "AÇÃO CONCLUÍDA"
+    assert:
+      - {"type": "icontains", "value": "ação"}
+  - description: "icontains with a dotted I"
+    vars: { text: "x" }
+    providerOutput: "İstanbul"
+    assert:
+      - {"type": "icontains", "value": "istanbul"}
+  - description: "icontains with a sharp s"
+    vars: { text: "x" }
+    providerOutput: "STRASSE"
+    assert:
+      - {"type": "icontains", "value": "straße"}
+  - description: "contains with an emoji"
+    vars: { text: "x" }
+    providerOutput: "done 👍🏽"
+    assert:
+      - {"type": "contains", "value": "👍"}
+  - description: "contains with a line break"
+    vars: { text: "x" }
+    providerOutput: "a\nb"
+    assert:
+      - {"type": "contains", "value": "a\nb"}
+  - description: "starts-with after a space"
+    vars: { text: "x" }
+    providerOutput: " Refund"
+    assert:
+      - {"type": "starts-with", "value": "Refund"}
+  - description: "contains with a variable"
+    vars: { text: "x" }
+    providerOutput: "x marks"
+    assert:
+      - {"type": "contains", "value": "{{ text }} marks"}
+  - description: "contains in an empty output"
+    vars: { text: "x" }
+    providerOutput: ""
+    assert:
+      - {"type": "contains", "value": "a"}
+  - description: "not-contains in an empty output"
+    vars: { text: "x" }
+    providerOutput: ""
+    assert:
+      - {"type": "not-contains", "value": "a"}

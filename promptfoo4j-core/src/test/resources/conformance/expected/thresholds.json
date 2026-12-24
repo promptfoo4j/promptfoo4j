@@ -1,0 +1,181 @@
+[
+  {
+    "description": "default threshold met",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 0.5,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "default threshold not met",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "FAILED",
+    "score": 0.3333333333333333,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": false,
+        "score": 0
+      },
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "own threshold",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "FAILED",
+    "score": 0.5,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "threshold zero",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "threshold one",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "no assertions",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": []
+  },
+  {
+    "description": "equal thirds",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 0.3333333333333333,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": false,
+        "score": 0
+      },
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "failed set under a threshold",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 0.75,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0.5
+      },
+      {
+        "pass": false,
+        "score": 0
+      },
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "weight zero under a threshold",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0
+      },
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "only weight zero under a threshold",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  }
+]

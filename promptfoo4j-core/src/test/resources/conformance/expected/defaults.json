@@ -1,0 +1,76 @@
+[
+  {
+    "description": "inherits everything",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "from defaults",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "overrides a variable",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "mine",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "adds an assertion",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "from defaults",
+    "status": "FAILED",
+    "score": 0.5,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      },
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "without the default assertions",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "from defaults",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "null variable",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "status": "ERROR",
+    "error": "Error: Invariant failed: \"contains\" assertion type must have a string or number value"
+  },
+  {
+    "description": "empty variable",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "status": "ERROR",
+    "error": "Error: Invariant failed: \"contains\" assertion type must have a string or number value"
+  }
+]

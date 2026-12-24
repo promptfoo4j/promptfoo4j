@@ -1,0 +1,282 @@
+[
+  {
+    "description": "equal text",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "abc",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "different case",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "abc",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "trailing space",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "abc ",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-equals same",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "abc",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-equals other",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "abc",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "number and text",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "5",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "decimal and text",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "5.0",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "float without fraction",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "5",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "true and text",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "object in another order",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "{\"b\": [1, 2], \"a\": 1}",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "object with an extra key",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "{\"a\": 1, \"b\": 2}",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "list in another order",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "[2, 1]",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "list",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "[1, 2]",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "numbers inside an object",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "{\"a\": 1.0}",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "text inside an object",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "{\"a\": \"1\"}",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "object and invalid JSON",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a: 1",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-equals object and invalid JSON",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a: 1",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "text with JSON",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "{\"a\": 1}",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "object with a template",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "{\"a\": \"x\"}",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "unicode forms",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "café",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  }
+]

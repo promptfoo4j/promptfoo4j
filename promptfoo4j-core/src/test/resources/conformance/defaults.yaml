@@ -1,0 +1,12 @@
+prompts: ["{{ text }}"]
+providers: [echo]
+defaultTest:
+  vars: { text: from defaults, other: o }
+  assert: [{ type: contains, value: "{{ text }}" }]
+tests:
+  - {"description": "inherits everything"}
+  - {"description": "overrides a variable", "vars": {"text": "mine"}}
+  - {"description": "adds an assertion", "assert": [{"type": "contains", "value": "zzz"}]}
+  - {"description": "without the default assertions", "options": {"disableDefaultAsserts": true}, "assert": [{"type": "contains", "value": "defaults"}]}
+  - {"description": "null variable", "vars": {"text": null}}
+  - {"description": "empty variable", "vars": {"text": ""}}

@@ -1,0 +1,706 @@
+[
+  {
+    "description": "passes",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.9,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.9
+      }
+    ]
+  },
+  {
+    "description": "fails",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0.2,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0.2
+      }
+    ]
+  },
+  {
+    "description": "only pass",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "only pass false",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "only score",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.7,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.7
+      }
+    ]
+  },
+  {
+    "description": "only score zero",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "score below the threshold",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0.4,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0.4
+      }
+    ]
+  },
+  {
+    "description": "score at the threshold",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.5,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "description": "fails above the threshold",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0.9,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0.9
+      }
+    ]
+  },
+  {
+    "description": "only score with a threshold",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0.3,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0.3
+      }
+    ]
+  },
+  {
+    "description": "only pass with a threshold",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "only score zero with threshold zero",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "pass as text yes",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "pass as text TRUE",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "pass as text no",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "pass as number",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.5,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "description": "score as text",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.6,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.6
+      }
+    ]
+  },
+  {
+    "description": "score as invalid text",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "score above one",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 8,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 8
+      }
+    ]
+  },
+  {
+    "description": "text around",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.8,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.8
+      }
+    ]
+  },
+  {
+    "description": "code block",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0.1,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0.1
+      }
+    ]
+  },
+  {
+    "description": "two objects",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0.1,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0.1
+      }
+    ]
+  },
+  {
+    "description": "braces before",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "trailing comma",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "no JSON",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "neither pass nor score",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not and no JSON",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not passes",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0.09999999999999998,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0.09999999999999998
+      }
+    ]
+  },
+  {
+    "description": "not fails",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.8,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.8
+      }
+    ]
+  },
+  {
+    "description": "not with a threshold",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.6,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.6
+      }
+    ]
+  },
+  {
+    "description": "weight",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0.375,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.5
+      },
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "variables in the rubric prompt",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.25,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.25
+      }
+    ]
+  },
+  {
+    "description": "output in the rubric prompt",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "single quotes",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.8,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.8
+      }
+    ]
+  },
+  {
+    "description": "names without quotes",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.7,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.7
+      }
+    ]
+  },
+  {
+    "description": "cut before the end",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.6,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.6
+      }
+    ]
+  },
+  {
+    "description": "cut inside a text",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "comment",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.5,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "description": "line break in the reason",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.5,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "description": "brace in the reason",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.5,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "description": "object inside",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "list with an object",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.4,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.4
+      }
+    ]
+  },
+  {
+    "description": "empty object before",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "Python values",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "pass null",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 0.5,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "description": "pass null and no score",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "empty answer",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "braces in a sentence before",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "cut inside a value",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not and cut inside a value",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "true",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  }
+]

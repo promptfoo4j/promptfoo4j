@@ -1,0 +1,310 @@
+[
+  {
+    "description": "digits",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "order 4411",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "no match",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "order",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-regex",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "order",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "anchors",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "abc",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "end anchor before a final line break",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "abc\n",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "dot and line break",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a\nb",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "case",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "Abc",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "word boundary with accents",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "não é",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "w with accents",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "é",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "s with a non-breaking space",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a b",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "named group",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "ab",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "lookbehind",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "$5",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "invalid pattern",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "not-regex with an invalid pattern",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "empty class",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "character class with a bracket",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "[",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "nested class and intersection",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "&",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "possessive quantifier",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "aa",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "inline flag",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "ABC",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "description": "unicode escape",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "A",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "dash escape",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "a-b",
+    "status": "PASSED",
+    "score": 1,
+    "assertions": [
+      {
+        "pass": true,
+        "score": 1
+      }
+    ]
+  },
+  {
+    "description": "dot and an emoji",
+    "provider": "echo",
+    "promptLabel": "{{ text }}",
+    "output": "👍",
+    "status": "FAILED",
+    "score": 0,
+    "assertions": [
+      {
+        "pass": false,
+        "score": 0
+      }
+    ]
+  }
+]
