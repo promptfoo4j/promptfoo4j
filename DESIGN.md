@@ -193,7 +193,7 @@ One strong blue on white, with pale tints of the same blue for apparatus and a r
 **Navigation and Label Font:** Source Sans 3 (with system-ui, sans-serif)
 **Mono Font:** JetBrains Mono (with ui-monospace, Menlo, monospace)
 
-**Character:** A sturdy text serif makes the page read as a book, and its companion sans keeps the apparatus small and clear. All three families are variable fonts served by the site.
+**Character:** A sturdy text serif makes the page read as a book, and its companion sans keeps the apparatus small and clear. All three families are served by the site, from the Fontsource packages on mvnpm, in the regular, semibold and bold weights that the styles use.
 
 ### Hierarchy
 - **Display** (700, 13rem, 0.8): the chapter numeral on openers, with lining figures. 6.5rem on narrow screens.
