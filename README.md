@@ -17,7 +17,7 @@ void evaluates(EvalResult result) {
 
 Each combination of prompt, model and test case runs as its own JUnit test.
 
-Read the [documentation](site), or see the [examples](promptfoo4j-examples), which run without an API key.
+Read the [documentation](https://promptfoo4j.github.io/promptfoo4j/), or see the [examples](promptfoo4j-examples), which run without an API key.
 
 ## Building
 

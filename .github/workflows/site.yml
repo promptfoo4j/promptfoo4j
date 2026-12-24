@@ -6,6 +6,7 @@ on:
     paths: [site/**, .github/workflows/site.yml]
   pull_request:
     paths: [site/**, .github/workflows/site.yml]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -35,5 +36,27 @@ jobs:
       - run: mvn -B -ntp package quarkus:run
         env:
           QUARKUS_ROQ_GENERATOR_BATCH: true
+          QUARKUS_HTTP_ROOT_PATH: /promptfoo4j
+          SITE_URL: https://promptfoo4j.github.io
       - name: Check the generated pages
         run: test -s target/roq/index.html && test -s target/roq/404.html
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site/target/roq
+
+  publish:
+    name: Publish
+    needs: generate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

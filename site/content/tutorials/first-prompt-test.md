@@ -9,7 +9,7 @@ You need Java 17 or later, Maven and Git. You do not need Node, an API key or an
 
 ## Install the library
 
-promptfoo4j has no release yet, so first build it on your machine. The repository is still private, so your GitHub account needs access to it:
+promptfoo4j has no release yet, so first build it on your machine:
 
 ```shell
 git clone https://github.com/promptfoo4j/promptfoo4j.git

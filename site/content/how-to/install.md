@@ -7,8 +7,6 @@ promptfoo4j requires Java 17 or later and JUnit 5.10 or later, including JUnit 6
 
 ## Build it
 
-The repository is still private, so your GitHub account needs access to it.
-
 ```shell
 git clone https://github.com/promptfoo4j/promptfoo4j.git
 cd promptfoo4j

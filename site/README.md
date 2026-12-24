@@ -14,6 +14,8 @@ Generate the static files in `target/roq`:
 QUARKUS_ROQ_GENERATOR_BATCH=true mvn package quarkus:run
 ```
 
+The Site workflow publishes the `main` branch at https://promptfoo4j.github.io/promptfoo4j/.
+
 ## Structure
 
 The content follows [Diátaxis](https://diataxis.fr). Before you add a page, decide which need it serves:

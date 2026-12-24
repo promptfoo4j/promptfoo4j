@@ -37,7 +37,7 @@ Used from an IDE, `mvn test` and CI. The documentation is read next to an editor
 - Results have not yet been compared with the original promptfoo. The documentation must not claim identical results.
 - Requires Java 17+ and JUnit 5.10+ or 6.
 - The documentation follows Diátaxis: tutorials, how-to guides, reference and explanation. It is written in English.
-- The site runs locally for now; publishing is undecided.
+- The site is published at https://promptfoo4j.github.io/promptfoo4j/ with GitHub Pages, from the `main` branch.
 
 ## Brand Commitments
 
