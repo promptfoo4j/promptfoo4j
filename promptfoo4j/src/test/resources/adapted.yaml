@@ -1,0 +1,7 @@
+prompts: ["{{ name }}"]
+providers:
+  - id: java:greeter
+    config: { suffix: "!" }
+tests:
+  - vars: { name: Ana }
+    assert: [{ type: equals, value: "Hello, Ana!" }]

@@ -40,7 +40,7 @@ An item of `providers` is an identifier, or an object with `id`, `label` and `co
 | Identifier | Description |
 |---|---|
 | [`echo`](https://www.promptfoo.dev/docs/providers/echo/) | Returns the prompt. |
-| `java:<name>` | Calls the `@PromptfooProvider("<name>")` method. Does not accept `config`. |
+| `java:<name>` | Calls the `@PromptfooProvider("<name>")` [method or field]({=site.url('reference/junit-annotations')}#promptfooprovider). Only fields can accept `config`. |
 | `openai:`, `anthropic:`, `ollama:` | Call a model. See [Model providers]({=site.url('reference/model-providers')}). |
 | Others | Any identifier supported by a [`ProviderFactory`]({=site.url('how-to/add-a-provider-type')}). |
 

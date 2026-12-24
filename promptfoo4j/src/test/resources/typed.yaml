@@ -1,0 +1,7 @@
+prompts: ["Hello,"]
+providers: [java:person]
+defaultTest:
+  options: { provider: java:judge }
+tests:
+  - vars: { name: Ana }
+    assert: [{ type: llm-rubric, value: "greets {{ name }}" }]

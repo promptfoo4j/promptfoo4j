@@ -23,7 +23,7 @@ providers:
 
 ## Use the variables
 
-If your service takes separate values instead of one text, add a `Map<String, Object>` parameter. It contains the variables of the test case, and you cannot modify it:
+If your service takes separate values instead of one text, add a record as a parameter. Each component receives the variable of the test case with the same name:
 
 <p class="file">src/test/resources/greetings.yaml</p>
 
@@ -48,14 +48,15 @@ package com.example;
 
 import io.github.promptfoo4j.junit.PromptfooProvider;
 import io.github.promptfoo4j.junit.PromptfooTest;
-import java.util.Map;
 
 class GreeterTest {
 
+    record Person(String name, String language) {}
+
     @PromptfooProvider("greeter")
-    String greet(Map<String, Object> vars) {
-        String greeting = vars.get("language").equals("Portuguese") ? "Olá" : "Hello";
-        return greeting + ", " + vars.get("name") + "!";
+    String greet(Person person) {
+        String greeting = person.language().equals("Portuguese") ? "Olá" : "Hello";
+        return greeting + ", " + person.name() + "!";
     }
 
     @PromptfooTest("greetings.yaml")
@@ -63,7 +64,9 @@ class GreeterTest {
 }
 ```
 
-You can declare the prompt, the variables or both.
+If a variable can be missing, declare it as `Optional<String>`. Otherwise, the test fails and the message names the variable. [JUnit annotations]({=site.url('reference/junit-annotations')}#variables-in-a-record) lists the types that a record can have.
+
+You can declare the prompt, the variables or both. To receive all the variables without a type, use a `Map<String, Object>`.
 
 ## Prepare the service before each test
 

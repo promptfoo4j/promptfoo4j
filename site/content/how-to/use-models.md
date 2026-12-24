@@ -105,6 +105,52 @@ prompts:
 
 Any other prompt is sent as one user message.
 
+## Use the model of your application
+
+If your application already has a LangChain4j `ChatModel`, for example one that Spring or Quarkus injects, annotate the field. You need only `promptfoo4j-langchain4j`, and it works with a model of any vendor:
+
+<p class="file">src/test/java/com/example/ApplicationModelTest.java</p>
+
+```java
+package com.example;
+
+import dev.langchain4j.model.chat.ChatModel;
+import io.github.promptfoo4j.junit.PromptfooProvider;
+import io.github.promptfoo4j.junit.PromptfooTest;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class ApplicationModelTest {
+
+    @Autowired
+    @PromptfooProvider("model")
+    ChatModel model;
+
+    @PromptfooTest("application-model.yaml")
+    void findsTheTopic() {}
+}
+```
+
+<p class="file">src/test/resources/application-model.yaml</p>
+
+```yaml
+prompts:
+  - "Answer in one word. What is the topic of this ticket? {{ ticket }}"
+providers:
+  - java:model
+tests:
+  - vars:
+      ticket: I want my money back.
+    assert:
+      - type: icontains
+        value: refund
+```
+
+The key, the temperature and the other settings come from the application. `config` accepts only `inputCost` and `outputCost`. The field can also be the [judge]({=site.url('how-to/grade-with-a-rubric')}), with `provider: java:model`.
+
+The repository has complete applications for [Spring Boot 4](https://github.com/promptfoo4j/promptfoo4j/tree/main/promptfoo4j-examples/spring-boot) and [Quarkus 4](https://github.com/promptfoo4j/promptfoo4j/tree/main/promptfoo4j-examples/quarkus).
+
 ## Use a compatible server
 
 Many servers accept OpenAI's format. Set the address, and `apiKeyRequired: false` if there is no key:

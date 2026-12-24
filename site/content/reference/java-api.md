@@ -77,6 +77,17 @@ Creates providers for the identifiers that it supports. It is found with `Servic
 
 If more than one factory supports an identifier, `java:` and `echo` have priority over factories found with `ServiceLoader`.
 
+## ProviderAdapter
+
+Creates providers from the fields annotated with `@PromptfooProvider`. It is found with `ServiceLoader`, in the file `META-INF/services/io.github.promptfoo4j.core.ProviderAdapter`. It is experimental, and can change in any version.
+
+| Method | Description |
+|---|---|
+| `supports(Class<?> type)` | Whether this adapter accepts fields declared with this type. |
+| `create(Class<?> type, Supplier<?> target, ProviderSpec spec)` | Creates the provider, without reading `target` or calling an external service. |
+
+`create` runs while JUnit lists the tests, before the field has a value. Call `target.get()` in each call of the provider and in the same thread, because each test can have its own object.
+
 ## Run without JUnit
 
 `EvalSuite` and `EvalRunner` run a file from any Java code:

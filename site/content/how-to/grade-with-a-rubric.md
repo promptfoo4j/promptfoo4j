@@ -63,9 +63,10 @@ package com.example;
 
 import io.github.promptfoo4j.junit.PromptfooProvider;
 import io.github.promptfoo4j.junit.PromptfooTest;
-import java.util.Map;
 
 class ToneTest {
+
+    record Grading(String output, String rubric) {}
 
     @PromptfooProvider("support")
     String reply(String prompt) {
@@ -73,9 +74,9 @@ class ToneTest {
     }
 
     @PromptfooProvider("judge")
-    String judge(String prompt, Map<String, Object> vars) {
-        // Send the prompt to a model here. The variables include "output" and "rubric".
-        boolean apologizes = vars.get("output").toString().contains("sorry");
+    String judge(String prompt, Grading grading) {
+        // Send the prompt to a model here. The record has the values that it is about.
+        boolean apologizes = grading.output().contains("sorry");
         return "{\"pass\": " + apologizes + ", \"reason\": \"looked for an apology\"}";
     }
 

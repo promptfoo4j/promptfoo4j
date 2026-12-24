@@ -6,6 +6,7 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
 import io.github.promptfoo4j.core.ConfigException;
 import io.github.promptfoo4j.core.EvalExecutionException;
 import io.github.promptfoo4j.core.EvalResult;
+import io.github.promptfoo4j.core.Provider;
 import io.github.promptfoo4j.core.ProviderResponse;
 import java.util.List;
 import java.util.Map;
@@ -108,16 +109,87 @@ class PromptfooTestTest {
     }
 
     @Test
+    void fillsRecordsWithTheVariables() {
+        assertThat(execute(RecordCase.class).testEvents().succeeded().count()).isEqualTo(1);
+    }
+
+    @Test
+    void validatesTheRecordBeforeAnyTestRuns() {
+        assertThat(failure(execute(UnsupportedRecordCase.class)))
+                .isInstanceOf(ConfigException.class)
+                .hasMessageContaining("Person.name")
+                .hasMessageContaining("java.lang.StringBuilder");
+    }
+
+    @Test
+    void aMissingVariableFailsOnlyTheTest() {
+        assertThat(failure(execute(MissingVariableCase.class)))
+                .isInstanceOf(EvalExecutionException.class)
+                .hasRootCauseMessage("Person.surname: the variable \"surname\" is not set");
+    }
+
+    @Test
+    void aFieldCanBeTheProvider() {
+        assertThat(execute(ProviderFieldCase.class).testEvents().succeeded().count()).isEqualTo(2);
+    }
+
+    @Test
+    void adaptsFieldsOfOtherTypes() {
+        assertThat(execute(AdaptedFieldCase.class).testEvents().succeeded().count()).isEqualTo(1);
+    }
+
+    @Test
+    void findsFieldsInSuperclassesAndEnclosingClasses() {
+        assertThat(execute(InheritedFieldCase.class).testEvents().succeeded().count()).isEqualTo(1);
+        assertThat(execute(OuterFieldCase.class).testEvents().succeeded().count()).isEqualTo(1);
+    }
+
+    @Test
+    void acceptsStaticFields() {
+        assertThat(execute(StaticFieldCase.class).testEvents().succeeded().count()).isEqualTo(1);
+    }
+
+    @Test
+    void validatesTheFieldBeforeAnyTestRuns() {
+        assertThat(failure(execute(UnknownTypeCase.class)))
+                .isInstanceOf(ConfigException.class)
+                .hasMessageContaining("providers[0]: ")
+                .hasMessageContaining("java.lang.StringBuilder")
+                .hasMessageContaining("UnknownTypeCase.greeter");
+        assertThat(failure(execute(AmbiguousCase.class)))
+                .isInstanceOf(ConfigException.class)
+                .hasMessageContaining("More than one @PromptfooProvider(\"greeter\")");
+        assertThat(failure(execute(ConfiguredProviderFieldCase.class)))
+                .isInstanceOf(ConfigException.class)
+                .hasMessageContaining("does not accept \"config\"");
+    }
+
+    @Test
+    void reportsAFieldThatWasNotSet() {
+        assertThat(failure(execute(NullFieldCase.class)))
+                .isInstanceOf(EvalExecutionException.class)
+                .hasRootCauseMessage("the field NullFieldCase.greeter is null; set it before the provider is called, "
+                        + "for example in a @BeforeEach method");
+    }
+
+    @Test
+    void eachParallelTestReadsItsOwnField() {
+        assertThat(executeInParallel(ParallelFieldCase.class).testEvents().succeeded().count()).isEqualTo(2);
+    }
+
+    @Test
     void supportsParallelExecution() {
-        EngineExecutionResults results = EngineTestKit.engine("junit-jupiter")
+        assertThat(executeInParallel(ParallelCase.class).testEvents().succeeded().count()).isEqualTo(2);
+    }
+
+    private static EngineExecutionResults executeInParallel(Class<?> testClass) {
+        return EngineTestKit.engine("junit-jupiter")
                 .configurationParameter("junit.jupiter.execution.parallel.enabled", "true")
                 .configurationParameter("junit.jupiter.execution.parallel.mode.default", "concurrent")
                 .configurationParameter("junit.jupiter.execution.parallel.config.strategy", "fixed")
                 .configurationParameter("junit.jupiter.execution.parallel.config.fixed.parallelism", "2")
-                .selectors(selectClass(ParallelCase.class))
+                .selectors(selectClass(testClass))
                 .execute();
-
-        assertThat(results.testEvents().succeeded().count()).isEqualTo(2);
     }
 
     private static EngineExecutionResults execute(Class<?> testClass) {
@@ -282,6 +354,176 @@ class PromptfooTestTest {
 
             @PromptfooTest(value = "failing.yaml")
             void evaluates(EvalResult result) {}
+        }
+    }
+
+    static class RecordCase {
+
+        private record Person(String name) {}
+
+        private record Grading(String output, String rubric) {}
+
+        @PromptfooProvider("person")
+        String greet(String prompt, Person person) {
+            return prompt + " " + person.name();
+        }
+
+        @PromptfooProvider("judge")
+        String judge(Grading grading) {
+            boolean greets = grading.output().equals("Hello, Ana") && grading.rubric().equals("greets Ana");
+            return "{\"pass\": " + greets + "}";
+        }
+
+        @PromptfooTest("typed.yaml")
+        void evaluates() {}
+    }
+
+    static class UnsupportedRecordCase {
+
+        record Person(StringBuilder name) {}
+
+        @PromptfooProvider("person")
+        String greet(Person person) {
+            return "";
+        }
+
+        @PromptfooProvider("judge")
+        String judge() {
+            return "";
+        }
+
+        @PromptfooTest("typed.yaml")
+        void evaluates() {}
+    }
+
+    static class MissingVariableCase {
+
+        record Person(String name, String surname) {}
+
+        @PromptfooProvider("person")
+        String greet(Person person) {
+            return "";
+        }
+
+        @PromptfooProvider("judge")
+        String judge() {
+            return "";
+        }
+
+        @PromptfooTest("typed.yaml")
+        void evaluates() {}
+    }
+
+    static class ProviderFieldCase {
+
+        @PromptfooProvider("counted")
+        private final Provider provider = request -> ProviderResponse.of(request.prompt() + " bye");
+
+        @PromptfooTest("failing.yaml")
+        void evaluates() {}
+    }
+
+    static class AdaptedFieldCase {
+
+        @PromptfooProvider("greeter")
+        private Greeter greeter;
+
+        @BeforeEach
+        void setUp() {
+            greeter = name -> "Hello, " + name;
+        }
+
+        @PromptfooTest("adapted.yaml")
+        void evaluates(EvalResult result) {
+            assertThat(result.output()).isEqualTo("Hello, Ana!");
+        }
+    }
+
+    static class InheritedFieldCase extends AdaptedFieldCase {}
+
+    static class OuterFieldCase {
+
+        @PromptfooProvider("greeter")
+        private final Greeter greeter = name -> "Hello, " + name;
+
+        @Nested
+        class InnerCase {
+
+            @PromptfooTest("adapted.yaml")
+            void evaluates() {}
+        }
+    }
+
+    static class StaticFieldCase {
+
+        @PromptfooProvider("greeter")
+        private static final Greeter GREETER = name -> "Hello, " + name;
+
+        @PromptfooTest("adapted.yaml")
+        void evaluates() {}
+    }
+
+    static class UnknownTypeCase {
+
+        @PromptfooProvider("greeter")
+        private StringBuilder greeter;
+
+        @PromptfooTest("adapted.yaml")
+        void evaluates() {}
+    }
+
+    static class AmbiguousCase {
+
+        @PromptfooProvider("greeter")
+        private Greeter greeter;
+
+        @PromptfooProvider("greeter")
+        String greet() {
+            return "";
+        }
+
+        @PromptfooTest("adapted.yaml")
+        void evaluates() {}
+    }
+
+    static class ConfiguredProviderFieldCase {
+
+        @PromptfooProvider("greeter")
+        private Provider greeter;
+
+        @PromptfooTest("adapted.yaml")
+        void evaluates() {}
+    }
+
+    static class NullFieldCase {
+
+        @PromptfooProvider("greeter")
+        private Greeter greeter;
+
+        @PromptfooTest("adapted.yaml")
+        void evaluates() {}
+    }
+
+    static class ParallelFieldCase {
+
+        private static final CyclicBarrier BOTH_RUNNING = new CyclicBarrier(2);
+
+        private final String own = "hello bye " + System.identityHashCode(this);
+
+        @PromptfooProvider("counted")
+        private Provider provider;
+
+        @BeforeEach
+        void setUp() {
+            provider = request -> {
+                BOTH_RUNNING.await(10, TimeUnit.SECONDS);
+                return ProviderResponse.of(own);
+            };
+        }
+
+        @PromptfooTest("failing.yaml")
+        void evaluates(EvalResult result) {
+            assertThat(result.output()).isEqualTo(own);
         }
     }
 }
