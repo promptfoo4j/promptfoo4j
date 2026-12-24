@@ -1,0 +1,21 @@
+---
+layout: main
+body-class: opening
+---
+{#let path=cdi:book.pathOf(page.sourcePath)}
+{#let entry=cdi:book.entry(path)}
+<div class="opener">
+  <div class="numeral" aria-hidden="true">{=entry.number}</div>
+  <div>
+    <h1>{=page.title}</h1>
+    <p>{=page.description}</p>
+  </div>
+</div>
+{#insert /}
+<ol class="sections">
+  {#for item in entry.chapter.pages}
+  <li><a href="{=site.url(item.path)}"><span class="number">{=entry.number}.{=item_count}</span><span><strong>{=item.title}</strong>{=item.summary}</span></a></li>
+  {/for}
+</ol>
+{/let}
+{/let}

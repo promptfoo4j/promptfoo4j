@@ -1,0 +1,72 @@
+---
+title: promptfoo4j documentation
+description: Run promptfoo config files as JUnit tests, in pure Java.
+layout: home
+lang: en
+---
+<div class="prose">
+<h1>Test your prompts with JUnit</h1>
+<p><a href="https://github.com/promptfoo/promptfoo"><strong>promptfoo</strong></a> is an open source tool that tests prompts and applications built on language models, from cases listed in a config file. promptfoo4j brings its config files to pure Java, where each combination of prompt, provider and test case is a JUnit test.</p>
+</div>
+
+<div class="prose">
+<div class="starts">
+  <div>
+    <a href="{=site.url('tutorials/first-prompt-test')}">Write your first prompt test</a>
+    <p>Start here if promptfoo is new to you. It needs no API key.</p>
+  </div>
+  <div>
+    <a href="{=site.url('how-to/run-an-existing-file')}">Run an existing promptfoo file</a>
+    <p>Start here if you already have a config file from a Node or Python project.</p>
+  </div>
+</div>
+</div>
+
+<div class="sample">
+<div>
+<p class="file">src/test/resources/promptfooconfig.yaml</p>
+<pre><code class="language-yaml">prompts:
+  - "{{ ticket }}"
+providers:
+  - java:router
+tests:
+  - description: refund
+    vars:
+      ticket: I want a refund.
+    assert:
+      - type: equals
+        value: billing
+</code></pre>
+</div>
+<div>
+<p class="file">src/test/java/com/example/TicketRouterTest.java</p>
+<pre><code class="language-java">class TicketRouterTest {
+
+    final TicketRouter router = new TicketRouter();
+
+    @PromptfooProvider("router")
+    String route(String prompt) {
+        return router.route(prompt);
+    }
+
+    @PromptfooTest
+    void routesTickets() {}
+}
+</code></pre>
+</div>
+</div>
+
+<h2>Find what you need</h2>
+<ol class="sections">
+  {#for chapter in cdi:book.chapters}
+  <li><a href="{=site.url(chapter.path)}"><span class="number">{=chapter_count}</span><span><strong>{=chapter.title}</strong>{=chapter.summary}</span></a></li>
+  {/for}
+</ol>
+
+<div class="prose">
+<h2>The project behind the idea</h2>
+<p>The config format, the assertions and the way of scoring come from promptfoo, created by its authors and contributors under the MIT license. promptfoo4j is a separate engine, written in Java, that implements part of it. For red teaming, the web viewer or the complete set of features, use the original: see its <a href="https://www.promptfoo.dev/docs/intro/">documentation</a> and its <a href="https://github.com/promptfoo/promptfoo">source code</a>. <a href="{=site.url('explanation/a-java-engine')}">A Java engine for a shared format</a> explains how the two relate.</p>
+
+<h2>Before you start</h2>
+<p>promptfoo4j is in early development. There is no release yet, so you <a href="{=site.url('how-to/install')}">build it from source</a>. It does not connect to model providers by itself: your code calls the model, and promptfoo4j tests the answer. See <a href="{=site.url('reference/compatibility')}">what is supported</a>.</p>
+</div>

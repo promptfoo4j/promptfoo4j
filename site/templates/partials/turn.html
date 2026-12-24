@@ -1,0 +1,7 @@
+{@java.lang.String path}
+<nav class="turn" aria-label="Previous and next page">
+  {#let previous=cdi:book.previous(path) next=cdi:book.next(path)}
+  {#if previous}<a class="previous" href="{=site.url(previous.path)}" rel="prev"><span>Previous</span>{=previous.number} {=previous.title}</a>{/if}
+  {#if next}<a class="next" href="{=site.url(next.path)}" rel="next"><span>Next</span>{=next.number} {=next.title}</a>{/if}
+  {/let}
+</nav>

@@ -1,0 +1,89 @@
+chapters:
+  - title: Tutorials
+    path: tutorials
+    summary: Learn promptfoo4j by building something that works, one step at a time.
+    pages:
+      - title: Your first prompt test
+        path: tutorials/first-prompt-test
+        summary: "Create a project, test a ticket router and read your first failure."
+      - title: Compare two implementations
+        path: tutorials/compare-two-implementations
+        summary: "Run the same cases against two summarizers and score them."
+  - title: How-to guides
+    path: how-to
+    summary: Finish a specific task. These guides assume you already know the basics.
+    pages:
+      - title: Install promptfoo4j
+        path: how-to/install
+        summary: "Build it from source and add it to a Maven or Gradle project."
+      - title: Run an existing promptfoo file
+        path: how-to/run-an-existing-file
+        summary: "Bring a promptfooconfig.yaml from a Node or Python project."
+      - title: Test your application code
+        path: how-to/test-application-code
+        summary: "Connect a config file to a service, with or without a model behind it."
+      - title: Check prompts without a model
+        path: how-to/check-prompts-without-a-model
+        summary: "Assert on the rendered prompt with the echo provider."
+      - title: Load content from files
+        path: how-to/load-content-from-files
+        summary: "Keep prompts, variables and test cases in their own files."
+      - title: Share defaults and filter combinations
+        path: how-to/share-defaults-and-filter
+        summary: "Avoid repetition and run only the combinations you need."
+      - title: Weight assertions
+        path: how-to/weight-assertions
+        summary: "Let a test pass with a good enough score."
+      - title: Limit cost and latency
+        path: how-to/limit-cost-and-latency
+        summary: "Report the cost of a call and fail when it is too high."
+      - title: Add checks in Java
+        path: how-to/add-checks-in-java
+        summary: "Use the result of an evaluation in your own assertions."
+      - title: Run tests in parallel
+        path: how-to/run-tests-in-parallel
+        summary: "Use JUnit's parallel execution with slow providers."
+      - title: Name tests in Maven reports
+        path: how-to/name-tests-in-maven-reports
+        summary: "Show each combination by name instead of by index."
+      - title: Add a provider type
+        path: how-to/add-a-provider-type
+        summary: "Share a provider between projects with ServiceLoader."
+  - title: Reference
+    path: reference
+    summary: Look up a key, an assertion or a method.
+    pages:
+      - title: Configuration file
+        path: reference/configuration-file
+        summary: "Every supported key and how it is read."
+      - title: Assertions
+        path: reference/assertions
+        summary: "The 14 assertion types, their values and thresholds."
+      - title: Templates and files
+        path: reference/templates-and-files
+        summary: "Variable expansion, template syntax and file:// paths."
+      - title: JUnit annotations
+        path: reference/junit-annotations
+        summary: "@PromptfooTest, @PromptfooProvider and their lifecycle."
+      - title: Java API
+        path: reference/java-api
+        summary: "Types you use in tests and in custom providers."
+      - title: Compatibility with promptfoo
+        path: reference/compatibility
+        summary: "What is supported, what is not and what differs."
+  - title: Explanation
+    path: explanation
+    summary: Understand how promptfoo4j behaves and why.
+    pages:
+      - title: From one file to many tests
+        path: explanation/one-file-many-tests
+        summary: "How combinations are built and when providers are called."
+      - title: How scoring works
+        path: explanation/how-scoring-works
+        summary: "Scores, weights and what a threshold changes."
+      - title: Why unsupported features are errors
+        path: explanation/unsupported-features
+        summary: "A test that skips a check without telling you is worse than no test."
+      - title: A Java engine for a shared format
+        path: explanation/a-java-engine
+        summary: "What promptfoo4j shares with promptfoo and what it does not."

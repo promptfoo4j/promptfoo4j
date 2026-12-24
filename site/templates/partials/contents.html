@@ -1,0 +1,13 @@
+{@java.lang.String path}
+<nav class="contents" id="contents" aria-label="Contents">
+  {#for chapter in cdi:book.chapters}
+  <section>
+    <h2><a href="{=site.url(chapter.path)}"{#if path == chapter.path} aria-current="page"{/if}><span class="number">{=chapter_count}</span>{=chapter.title}</a></h2>
+    <ul>
+      {#for item in chapter.pages}
+      <li><a href="{=site.url(item.path)}"{#if path == item.path} aria-current="page"{/if}><span class="number">{=chapter_count}.{=item_count}</span>{=item.title}</a></li>
+      {/for}
+    </ul>
+  </section>
+  {/for}
+</nav>

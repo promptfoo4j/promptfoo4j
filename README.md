@@ -17,7 +17,7 @@ void evaluates(EvalResult result) {
 
 Each combination of prompt, model and test case runs as its own JUnit test.
 
-See the [examples](promptfoo4j-examples), which run without an API key.
+Read the [documentation](site), or see the [examples](promptfoo4j-examples), which run without an API key.
 
 ## Building
 
@@ -26,6 +26,8 @@ Requires Java 17 or later and Maven.
 ```shell
 mvn verify
 ```
+
+The documentation site is a [separate project](site).
 
 ## Disclaimer
 

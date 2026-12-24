@@ -1,0 +1,22 @@
+---
+layout: roq-base/default
+---
+{#head}
+<meta name="theme-color" content="#1d3f8f">
+{! The search plugin links its styles at the end of the body, which shows the closed search box while the page loads. !}
+<link rel="stylesheet" href="{=site.url.fromRoot('/static/bundle/search.css')}?id={=config:['quarkus.uuid']}">
+{/head}
+<a class="skip" href="{=page.url.path}#content">Skip to content</a>
+<header class="cover">
+  <a class="cover-name" href="{=site.url('/')}">promptfoo4j</a>
+  <button type="button" class="contents-toggle" aria-expanded="false" aria-controls="contents">Contents</button>
+  {#search-button-input placeholder="Search" /}
+</header>
+<div class="book">
+  {#include partials/contents.html path=cdi:book.pathOf(page.sourcePath) /}
+  <main id="content" tabindex="-1">
+    {#insert /}
+  </main>
+</div>
+{#search-overlay /}
+{#search-script /}

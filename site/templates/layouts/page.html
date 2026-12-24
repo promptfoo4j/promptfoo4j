@@ -1,0 +1,20 @@
+---
+layout: main
+---
+{#let path=cdi:book.pathOf(page.sourcePath)}
+<div class="leaf has-margin">
+  <article>
+    <h1><span class="number">{=cdi:book.entry(path).number}</span>{=page.title}</h1>
+    <div class="text">
+      {#insert /}
+    </div>
+    {#include partials/turn.html path=path /}
+  </article>
+  <aside class="margin">
+    <div>
+      <h2>On this page</h2>
+      {=page.tocHtml}
+    </div>
+  </aside>
+</div>
+{/let}
