@@ -7,7 +7,7 @@
 
   <groupId>io.github.promptfoo4j</groupId>
   <artifactId>promptfoo4j-parent</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>1.0.0-SNAPSHOT</version>
   <packaging>pom</packaging>
 
   <name>promptfoo4j parent</name>

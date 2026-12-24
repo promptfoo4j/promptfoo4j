@@ -11,7 +11,7 @@ If your application builds agents with [LangChain4j Agentic](https://docs.langch
 <dependency>
   <groupId>io.github.promptfoo4j</groupId>
   <artifactId>promptfoo4j-langchain4j-agentic</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>1.0.0-SNAPSHOT</version>
   <scope>test</scope>
 </dependency>
 ```

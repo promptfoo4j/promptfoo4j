@@ -13,7 +13,7 @@ You need `promptfoo4j-langchain4j`, and the LangChain4j module of each vendor th
 <dependency>
   <groupId>io.github.promptfoo4j</groupId>
   <artifactId>promptfoo4j-langchain4j</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>1.0.0-SNAPSHOT</version>
   <scope>test</scope>
 </dependency>
 <dependency>

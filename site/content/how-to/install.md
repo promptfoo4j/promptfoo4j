@@ -13,7 +13,7 @@ cd promptfoo4j
 mvn install -DskipTests
 ```
 
-Repeat this after you pull changes. The version stays `0.1.0-SNAPSHOT`.
+Repeat this after you pull changes. The version stays `1.0.0-SNAPSHOT`.
 
 ## Add it to Maven
 
@@ -21,7 +21,7 @@ Repeat this after you pull changes. The version stays `0.1.0-SNAPSHOT`.
 <dependency>
   <groupId>io.github.promptfoo4j</groupId>
   <artifactId>promptfoo4j</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>1.0.0-SNAPSHOT</version>
   <scope>test</scope>
 </dependency>
 ```
@@ -37,7 +37,7 @@ repositories {
 }
 
 dependencies {
-    testImplementation("io.github.promptfoo4j:promptfoo4j:0.1.0-SNAPSHOT")
+    testImplementation("io.github.promptfoo4j:promptfoo4j:1.0.0-SNAPSHOT")
 }
 ```
 
