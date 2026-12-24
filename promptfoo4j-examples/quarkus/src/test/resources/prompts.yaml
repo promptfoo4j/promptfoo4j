@@ -1,0 +1,18 @@
+prompts:
+  - file://prompts/short.txt
+  - file://prompts/chat.json
+providers:
+  - id: java:model
+    # Example prices, in US dollars per token. Replace them with the prices of your model.
+    config:
+      inputCost: 0.000001
+      outputCost: 0.000005
+tests:
+  - vars:
+      customer: Ana
+      problem: My order is ten days late.
+    assert:
+      - type: icontains
+        value: sorry
+      - type: cost
+        threshold: 0.002

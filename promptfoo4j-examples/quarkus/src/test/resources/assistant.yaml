@@ -1,0 +1,18 @@
+prompts:
+  - "{{ problem }}"
+providers:
+  - java:assistant
+defaultTest:
+  options:
+    provider: java:model
+  assert:
+    - type: icontains
+      value: "{{ customer }}"
+    - type: llm-rubric
+      value: Apologizes for the problem
+tests:
+  - vars:
+      customer: Ana
+      problem:
+        - My order is ten days late.
+        - The box arrived empty.

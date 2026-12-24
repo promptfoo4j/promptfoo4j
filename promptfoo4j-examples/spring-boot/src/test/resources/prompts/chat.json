@@ -1,0 +1,4 @@
+[
+  { "role": "system", "content": "You answer customers of an online store. Say that you are sorry." },
+  { "role": "user", "content": "Customer: {{ customer }}. Problem: {{ problem }}" }
+]
