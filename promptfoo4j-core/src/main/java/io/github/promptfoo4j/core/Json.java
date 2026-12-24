@@ -2,13 +2,9 @@ package io.github.promptfoo4j.core;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.core.util.DefaultIndenter;
-import com.fasterxml.jackson.core.util.DefaultPrettyPrinter;
-import com.fasterxml.jackson.core.util.Separators;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.math.BigDecimal;
 import java.util.Iterator;
@@ -20,23 +16,42 @@ final class Json {
     static final ObjectMapper MAPPER =
             new ObjectMapper().enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
 
-    // Same layout as JavaScript's JSON.stringify(value, null, 2).
-    private static final ObjectWriter PRETTY_WRITER = MAPPER.writer(new DefaultPrettyPrinter(
-                    Separators.createDefaultInstance()
-                            .withObjectFieldValueSpacing(Separators.Spacing.AFTER)
-                            .withObjectEmptySeparator("")
-                            .withArrayEmptySeparator(""))
-            .withObjectIndenter(new DefaultIndenter("  ", "\n"))
-            .withArrayIndenter(new DefaultIndenter("  ", "\n")));
-
     private Json() {}
 
     static String pretty(JsonNode node) {
-        try {
-            return PRETTY_WRITER.writeValueAsString(node);
-        } catch (JsonProcessingException e) {
-            throw new IllegalStateException(e);
+        return stringify(node, "  ");
+    }
+
+    // Same result as JavaScript's JSON.stringify(value, null, indent).
+    static String stringify(JsonNode node, String indent) {
+        StringBuilder text = new StringBuilder();
+        stringify(node, indent, indent.isEmpty() ? "" : "\n", text);
+        return text.toString();
+    }
+
+    private static void stringify(JsonNode node, String indent, String lineBreak, StringBuilder text) {
+        if (!node.isContainerNode()) {
+            text.append(node.isNumber() ? text(node) : write(node));
+            return;
         }
+        String itemBreak = lineBreak + indent;
+        String separator = "";
+        text.append(node.isArray() ? '[' : '{');
+        if (node.isArray()) {
+            for (JsonNode item : node) {
+                text.append(separator).append(itemBreak);
+                stringify(item, indent, itemBreak, text);
+                separator = ",";
+            }
+        } else {
+            for (Map.Entry<String, JsonNode> field : node.properties()) {
+                text.append(separator).append(itemBreak).append(write(field.getKey()));
+                text.append(indent.isEmpty() ? ":" : ": ");
+                stringify(field.getValue(), indent, itemBreak, text);
+                separator = ",";
+            }
+        }
+        text.append(node.isEmpty() ? "" : lineBreak).append(node.isArray() ? ']' : '}');
     }
 
     static Optional<JsonNode> parse(String text) {

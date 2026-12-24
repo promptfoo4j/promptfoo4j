@@ -73,7 +73,7 @@ Creates providers for the identifiers that it supports. It is found with `Servic
 | `supports(ProviderSpec spec)` | Whether this factory creates the provider. |
 | `create(ProviderSpec spec)` | Creates it, without calling an external service. |
 
-`ProviderSpec` has `id()`, `label()`, `config()` and `displayName()`. Its `toString()` shows the names of the options but not their values, which can contain credentials.
+`ProviderSpec` has `id()`, `label()`, `config()`, `displayName()`, `path()`, with the position in the file, and `env(name)`, which reads an environment variable or its replacement in the file. Its `toString()` shows the names of the options but not their values, which can contain credentials.
 
 If more than one factory supports an identifier, `java:` and `echo` have priority over factories found with `ServiceLoader`.
 
@@ -112,5 +112,5 @@ The project needs `promptfoo4j-core` in the compile scope. `java:` providers are
 
 | Type | When |
 |---|---|
-| `ConfigException` | The file is invalid or uses something that is not supported. |
+| `ConfigException` | The file is invalid or uses something that is not supported. In a factory, create it with `ConfigException.at(path, message)`. |
 | `EvalExecutionException` | A combination could not finish, for example because the provider failed. |

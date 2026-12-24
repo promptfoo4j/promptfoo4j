@@ -95,6 +95,19 @@ class PromptfooTestTest {
     }
 
     @Test
+    void aMethodCanBeTheJudge() {
+        assertThat(execute(JudgeCase.class).testEvents().succeeded().count()).isEqualTo(1);
+    }
+
+    @Test
+    void assumptionsInTheJudgeSkipTheTest() {
+        EngineExecutionResults results = execute(UnavailableJudgeCase.class);
+
+        assertThat(results.testEvents().aborted().count()).isEqualTo(1);
+        assertThat(results.testEvents().failed().count()).isZero();
+    }
+
+    @Test
     void supportsParallelExecution() {
         EngineExecutionResults results = EngineTestKit.engine("junit-jupiter")
                 .configurationParameter("junit.jupiter.execution.parallel.enabled", "true")
@@ -180,6 +193,32 @@ class PromptfooTestTest {
 
         @PromptfooTest(value = "failing.yaml", autoAssert = false)
         void evaluates(EvalResult result) {}
+    }
+
+    static class JudgeCase {
+
+        @PromptfooProvider("judge")
+        String judge(String prompt, Map<String, Object> vars) {
+            boolean greets = vars.get("output").equals("Hello, Ana") && prompt.contains("greets Ana");
+            return "{\"pass\": " + greets + ", \"score\": 0.9}";
+        }
+
+        @PromptfooTest("judged.yaml")
+        void evaluates(EvalResult result) {
+            assertThat(result.score()).isEqualTo(0.9);
+        }
+    }
+
+    static class UnavailableJudgeCase {
+
+        @PromptfooProvider("judge")
+        String judge() {
+            Assumptions.assumeTrue(false, "judge not configured");
+            return "";
+        }
+
+        @PromptfooTest("judged.yaml")
+        void evaluates() {}
     }
 
     static class AssumptionCase {

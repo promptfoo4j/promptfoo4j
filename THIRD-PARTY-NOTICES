@@ -2,6 +2,7 @@ promptfoo4j includes material from the following projects.
 
 promptfoo (https://github.com/promptfoo/promptfoo)
   - config-schema.json, copied from commit 48d7fa5a499cc085656485c9461fc1e28ec352ba
+  - llm-rubric-prompt.json, the default grading prompt copied from src/prompts/grading.ts in the same commit
 
 Copyright (c) Promptfoo 2025
 

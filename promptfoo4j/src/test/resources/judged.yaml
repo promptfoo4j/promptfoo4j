@@ -1,0 +1,13 @@
+prompts:
+  - "Hello, {{ name }}"
+providers:
+  - echo
+defaultTest:
+  options:
+    provider: java:judge
+tests:
+  - vars:
+      name: Ana
+    assert:
+      - type: llm-rubric
+        value: greets {{ name }}

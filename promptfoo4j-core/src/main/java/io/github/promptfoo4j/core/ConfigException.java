@@ -11,11 +11,21 @@ public final class ConfigException extends RuntimeException {
         super(message, cause);
     }
 
-    static ConfigException at(String path, String message) {
+    /**
+     * Reports a problem at a position in the configuration.
+     *
+     * @param path position, such as {@code providers[0].config.temperature}
+     */
+    public static ConfigException at(String path, String message) {
         return new ConfigException(path + ": " + message);
     }
 
-    static ConfigException unsupported(String path, String feature) {
+    /**
+     * Reports a feature that is not supported.
+     *
+     * @param path position, such as {@code providers[0].config.tools}
+     */
+    public static ConfigException unsupported(String path, String feature) {
         return at(path, "\"" + feature + "\" is not supported by the Java engine");
     }
 }

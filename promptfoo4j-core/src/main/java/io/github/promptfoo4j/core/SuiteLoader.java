@@ -30,16 +30,19 @@ final class SuiteLoader {
         checkRootKeys((ObjectNode) config);
 
         List<Prompt> prompts = new PromptParser(files).parse(config.get("prompts"));
-        List<ProviderSpec> providers = ProviderParser.parse(config.get("providers"));
-        TestSpec defaults = parseDefaults(config.get("defaultTest"));
-        defaults.filter().check(prompts, providers, "defaultTest");
         EvalContext context = new EvalContext(files, new Templates(parseEnv(config.get("env"))));
+        List<ProviderSpec> providers = ProviderParser.parse(config.get("providers")).stream()
+                .map(provider -> provider.resolve(context.templates()))
+                .toList();
+        TestSpec defaults = parseDefaults(config.get("defaultTest")).resolveGrading(providers, context);
+        defaults.filter().check(prompts, providers, "defaultTest");
 
         CaseExpander expander = new CaseExpander(prompts, providers, context);
         List<EvalCase> cases = new ArrayList<>();
         for (LocatedTest located : parseTests(config.get("tests"))) {
             located.test().filter().check(prompts, providers, located.path());
-            cases.addAll(expander.expand(located.test().withDefaults(defaults), located.path()));
+            TestSpec test = located.test().resolveGrading(providers, context).withDefaults(defaults);
+            cases.addAll(expander.expand(test, located.path()));
         }
         return new EvalSuite(cases);
     }

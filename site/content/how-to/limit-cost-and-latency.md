@@ -1,6 +1,6 @@
 ---
 title: Limit cost and latency
-description: Report the cost of a call from a provider, and fail tests that are too slow or too expensive.
+description: Set the price of a model or report the cost of a call, and fail tests that are too slow or too expensive.
 ---
 
 ## Limit the latency
@@ -9,7 +9,21 @@ Use promptfoo's [`latency`](https://www.promptfoo.dev/docs/configuration/expecte
 
 ## Limit the cost
 
-promptfoo's [`cost`](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#cost) assertion needs a provider that reports the cost, and promptfoo4j does not know the price of a call. Return a `ProviderResponse` with the cost in US dollars, calculated by your code:
+promptfoo's [`cost`](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/#cost) assertion needs a provider that reports the cost. promptfoo4j has no table of prices, because it would become outdated.
+
+For a [model]({=site.url('how-to/use-models')}), set the current prices of the vendor, in US dollars per token. The cost is calculated from the tokens that the model reports:
+
+```yaml
+providers:
+  - id: anthropic:messages:claude-haiku-5-5
+    config:
+      inputCost: 0.000001   # Replace with the price of your model: $1 per million tokens.
+      outputCost: 0.000005
+```
+
+The cost of the [judge]({=site.url('how-to/grade-with-a-rubric')}) is not included.
+
+For a `java:` provider, return a `ProviderResponse` with the cost in US dollars, calculated by your code:
 
 <p class="file">src/test/java/com/example/CostTest.java</p>
 

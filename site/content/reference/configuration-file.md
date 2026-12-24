@@ -17,7 +17,7 @@ promptfoo's reference: [Config](https://www.promptfoo.dev/docs/configuration/ref
 | `providers` | Required. `targets` is not supported. See [Providers](#providers). |
 | `tests` | A list of test cases, or `file://` paths to them. Without it, each combination runs with `defaultTest`. |
 | `defaultTest` | An object or a path. See [Default values](#default-values). |
-| `env` | Values for `env` in templates. |
+| `env` | Values for `env` in templates, and for the variables that providers read. |
 | `description` | Accepted. Not used in results. |
 | `tags`, `metadata` | Accepted, without effect. |
 
@@ -41,7 +41,10 @@ An item of `providers` is an identifier, or an object with `id`, `label` and `co
 |---|---|
 | [`echo`](https://www.promptfoo.dev/docs/providers/echo/) | Returns the prompt. |
 | `java:<name>` | Calls the `@PromptfooProvider("<name>")` method. Does not accept `config`. |
+| `openai:`, `anthropic:`, `ollama:` | Call a model. See [Model providers]({=site.url('reference/model-providers')}). |
 | Others | Any identifier supported by a [`ProviderFactory`]({=site.url('how-to/add-a-provider-type')}). |
+
+Identifiers, labels and `config` can use `{{ env.NAME }}`.
 
 Without a `label`, results show the last part of the identifier.
 
@@ -57,7 +60,7 @@ promptfoo's reference: [Test Case](https://www.promptfoo.dev/docs/configuration/
 | `threshold` | See [How scoring works]({=site.url('explanation/how-scoring-works')}). |
 | `prompts`, `providers` | See [Filters](#filters). |
 | `providerOutput` | Output to check, instead of calling the provider. |
-| `options` | Only `repeat`, `disableVarExpansion` and `disableDefaultAsserts`. |
+| `options` | Only `repeat`, `disableVarExpansion`, `disableDefaultAsserts`, and `provider` and `rubricPrompt` for [`llm-rubric`]({=site.url('reference/assertions')}#llm-rubric). |
 | `metadata` | Accepted, without effect. |
 
 With `repeat`, each repetition is a separate JUnit test, and all of them must pass.

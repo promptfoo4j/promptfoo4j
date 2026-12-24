@@ -23,8 +23,11 @@ final class SupportedKeys {
             "providerOutput",
             "options",
             "metadata");
-    static final Set<String> TEST_OPTIONS = Set.of("repeat", "disableVarExpansion", "disableDefaultAsserts");
+    static final Set<String> TEST_OPTIONS = 
+            Set.of("repeat", "disableVarExpansion", "disableDefaultAsserts", "provider", "rubricPrompt");
     static final Set<String> ASSERTION = Set.of("type", "value", "threshold", "weight", "metric");
+    static final Set<String> GRADED_ASSERTION =
+            Set.of("type", "value", "threshold", "weight", "metric", "provider", "rubricPrompt");
     static final Set<String> ASSERTION_SET = Set.of("type", "assert", "threshold", "weight", "metric");
 
     private SupportedKeys() {}

@@ -37,7 +37,13 @@ final class AssertionParser {
                 .orElseThrow(() -> ConfigException.unsupported(path + ".type", declared));
 
         boolean isSet = type == AssertionType.ASSERT_SET;
-        SupportedKeys.check(node, path, isSet ? SupportedKeys.ASSERTION_SET : SupportedKeys.ASSERTION);
+        boolean isGraded = type == AssertionType.LLM_RUBRIC;
+        SupportedKeys.check(
+                node,
+                path,
+                isSet
+                        ? SupportedKeys.ASSERTION_SET
+                        : isGraded ? SupportedKeys.GRADED_ASSERTION : SupportedKeys.ASSERTION);
 
         List<AssertionSpec> children = new ArrayList<>();
         if (isSet) {
@@ -53,6 +59,7 @@ final class AssertionParser {
                 Nodes.number(node, "threshold", path),
                 node.hasNonNull("weight") ? Nodes.number(node, "weight", path) : 1,
                 node.hasNonNull("metric") ? node.get("metric").asText() : null,
+                isGraded ? Grading.parse(node, path) : null,
                 List.copyOf(children));
         checkRequirements(spec, path);
         return spec;

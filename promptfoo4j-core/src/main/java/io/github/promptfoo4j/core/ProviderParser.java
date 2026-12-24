@@ -24,15 +24,15 @@ final class ProviderParser {
         return providers;
     }
 
-    private static ProviderSpec parseItem(JsonNode item, String path) {
+    static ProviderSpec parseItem(JsonNode item, String path) {
         if (item.isTextual()) {
-            return new ProviderSpec(item.textValue(), null, Map.of());
+            return new ProviderSpec(item.textValue(), null, Map.of(), path);
         }
         SupportedKeys.check(item, path, SupportedKeys.PROVIDER);
         if (!item.path("id").isTextual()) {
             throw ConfigException.at(path, "\"id\" is required");
         }
         Map<String, Object> config = item.hasNonNull("config") ? Json.toMap(item.get("config")) : Map.of();
-        return new ProviderSpec(item.get("id").textValue(), item.path("label").asText(null), config);
+        return new ProviderSpec(item.get("id").textValue(), item.path("label").asText(null), config, path);
     }
 }

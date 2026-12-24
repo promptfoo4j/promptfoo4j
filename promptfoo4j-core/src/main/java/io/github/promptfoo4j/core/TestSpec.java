@@ -32,6 +32,19 @@ record TestSpec(
                 TestOptions.parse(node.path("options"), path + ".options"));
     }
 
+    TestSpec resolveGrading(List<ProviderSpec> declared, EvalContext context) {
+        return new TestSpec(
+                description,
+                vars,
+                assertions.stream()
+                        .map(spec -> spec.mapGrading(grading -> grading.resolve(declared, context)))
+                        .toList(),
+                threshold,
+                filter,
+                providerOutput,
+                options.withGrading(options.grading().resolve(declared, context)));
+    }
+
     TestSpec withDefaults(TestSpec defaults) {
         Map<String, Object> allVars = new LinkedHashMap<>(defaults.vars);
         allVars.putAll(vars);
@@ -40,14 +53,17 @@ record TestSpec(
             allAssertions.addAll(defaults.assertions);
         }
         allAssertions.addAll(assertions);
+        TestOptions allOptions = options.withDefaults(defaults.options);
         return new TestSpec(
                 description,
                 allVars,
-                List.copyOf(allAssertions),
+                allAssertions.stream()
+                        .map(spec -> spec.withGradingDefaults(allOptions.grading()))
+                        .toList(),
                 threshold != null ? threshold : defaults.threshold,
                 filter.withDefaults(defaults.filter),
                 providerOutput,
-                options.withDefaults(defaults.options));
+                allOptions);
     }
 
     private static Map<String, Object> parseVars(JsonNode node, String path) {

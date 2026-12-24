@@ -31,8 +31,8 @@ Used from an IDE, `mvn test` and CI. The documentation is read next to an editor
 
 ## Capabilities and Constraints
 
-- Works today: `java:` and `echo` providers, 14 assertion types, weights, thresholds, `assert-set`, variable expansion, `repeat`, prompt and provider filters, parallel tests.
-- Not available yet: real model providers, `llm-rubric`, `is-json`, `contains-json`, CSV test cases, cache, HTML report. The documentation covers only what works today and lists these as unsupported.
+- Works today: `java:` and `echo` providers, OpenAI, Anthropic and Ollama models through LangChain4j, 15 assertion types with `llm-rubric`, cost, weights, thresholds, `assert-set`, variable expansion, `repeat`, prompt and provider filters, parallel tests.
+- Not available yet: `is-json`, `contains-json`, CSV test cases, cache, HTML report. The documentation covers only what works today and lists these as unsupported.
 - No release has been published. The library must be built from source.
 - Results have not yet been compared with the original promptfoo. The documentation must not claim identical results.
 - Requires Java 17+ and JUnit 5.10+ or 6.

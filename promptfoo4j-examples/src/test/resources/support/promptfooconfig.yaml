@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Check the tone of the replies to customers
+prompts:
+  - "{{ customer }}: {{ problem }}"
+providers:
+  - java:support
+defaultTest:
+  options:
+    # To grade with a model, use its identifier, such as openai:chat:<model>. See the documentation.
+    provider: java:judge
+tests:
+  - description: late order
+    vars:
+      customer: Ana
+      problem: My order is ten days late.
+    assert:
+      - type: contains
+        value: "{{ customer }}"
+      - type: llm-rubric
+        value: Apologizes for the problem
+        threshold: 0.8
+  - description: simple question
+    vars:
+      customer: Bia
+      problem: Where is my order?
+    assert:
+      - type: not-llm-rubric
+        value: Apologizes for a problem that the customer did not report

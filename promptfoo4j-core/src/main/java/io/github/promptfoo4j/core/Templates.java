@@ -5,13 +5,19 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.hubspot.jinjava.Jinjava;
 import com.hubspot.jinjava.JinjavaConfig;
+import com.hubspot.jinjava.el.ext.ExtendedParser;
+import com.hubspot.jinjava.interpret.Context;
 import com.hubspot.jinjava.interpret.RenderResult;
 import com.hubspot.jinjava.interpret.TemplateError;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 final class Templates {
 
@@ -21,6 +27,9 @@ final class Templates {
             Pattern.compile("\\{%[^%]*$|\\{\\{[^}]*$|\\{#[^#]*$", Pattern.MULTILINE);
     private static final Pattern RAW_BLOCK =
             Pattern.compile("\\{%\\s*raw\\s*%}.*\\{%\\s*endraw\\s*%}", Pattern.DOTALL);
+    private static final Pattern ENV_TEMPLATE =
+            Pattern.compile("\\{\\{\\s*env(?:\\.(\\w+)|\\[['\"]([^'\"]+)['\"]])(?:(?!}}).)*}}", Pattern.DOTALL);
+    private static final String FILTER_PREFIX = ExtendedParser.FILTER_PREFIX;
     private static final int MAX_REFERENCE_PASSES = 5;
 
     // Nested interpretation would execute template syntax found in LLM or user-provided values.
@@ -31,6 +40,7 @@ final class Templates {
     Templates(Map<String, String> envOverrides) {
         env = new HashMap<>(System.getenv());
         env.putAll(envOverrides);
+        engine.getGlobalContext().registerFilter(new DumpFilter());
     }
 
     String render(String template, Map<String, Object> vars) {
@@ -40,11 +50,58 @@ final class Templates {
         Map<String, Object> scope = new HashMap<>(vars);
         scope.put("env", env);
         RenderResult result = engine.renderForResult(template, scope);
+        checkFilters(result.getContext());
         if (!result.getErrors().isEmpty()) {
             TemplateError error = result.getErrors().get(0);
             throw new IllegalArgumentException("Cannot render template: " + error.getMessage(), error.getException());
         }
         return result.getOutput();
+    }
+
+    Map<String, String> env() {
+        return Collections.unmodifiableMap(env);
+    }
+
+    // As in promptfoo, a template whose variable is not set stays as it is.
+    String renderEnv(String text) {
+        return ENV_TEMPLATE.matcher(text).replaceAll(match -> {
+            String name = match.group(1) != null ? match.group(1) : match.group(2);
+            boolean canRender = env.containsKey(name) || match.group().contains("|");
+            return Matcher.quoteReplacement(canRender ? render(match.group(), Map.of()) : match.group());
+        });
+    }
+
+    Map<String, Object> renderEnv(Map<String, Object> values) {
+        Map<String, Object> rendered = new LinkedHashMap<>();
+        values.forEach((key, value) -> rendered.put(key, renderEnvIn(value)));
+        return rendered;
+    }
+
+    private Object renderEnvIn(Object value) {
+        if (value instanceof String text) {
+            return renderEnv(text);
+        }
+        if (value instanceof List<?> list) {
+            return list.stream().map(this::renderEnvIn).collect(Collectors.toCollection(ArrayList::new));
+        }
+        if (value instanceof Map<?, ?> map) {
+            Map<Object, Object> rendered = new LinkedHashMap<>();
+            map.forEach((key, item) -> rendered.put(key, renderEnvIn(item)));
+            return rendered;
+        }
+        return value;
+    }
+
+    // Jinjava renders the result of an unknown filter as an empty text, without an error.
+    private static void checkFilters(Context context) {
+        for (String value : context.getResolvedValues()) {
+            if (value.startsWith(FILTER_PREFIX)) {
+                String name = value.substring(FILTER_PREFIX.length());
+                if (context.getFilter(name) == null) {
+                    throw new IllegalArgumentException("Cannot render template: unknown filter \"" + name + "\"");
+                }
+            }
+        }
     }
 
     JsonNode render(JsonNode node, Map<String, Object> vars) {
@@ -71,6 +128,12 @@ final class Templates {
             return Json.pretty(render(json, vars));
         }
         return render(raw, renderVars(vars));
+    }
+
+    String renderRubricPrompt(String raw, Map<String, Object> vars) {
+        return Json.parse(raw)
+                .map(json -> Json.stringify(render(json, vars), ""))
+                .orElseGet(() -> render(raw, vars));
     }
 
     Map<String, Object> resolveReferences(Map<String, Object> vars) {

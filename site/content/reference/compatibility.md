@@ -13,9 +13,9 @@ promptfoo4j reads promptfoo's config format. It implements part of it, and it is
 | Feature | Limits |
 |---|---|
 | Prompts | Text and `txt`, `json` and `yaml` files. |
-| Providers | `echo`, `java:` and your own types. |
+| Providers | [`openai:`, `anthropic:` and `ollama:`]({=site.url('reference/model-providers')}) for text, `echo`, `java:` and your own types. |
 | Test cases | In the config file, or in YAML and JSON files. |
-| Assertions | [14 types]({=site.url('reference/assertions')}), with `not-`. |
+| Assertions | [15 types]({=site.url('reference/assertions')}), with `not-`. |
 | Scoring | `weight`, `threshold`, `metric` and `assert-set`. |
 | `defaultTest` | Variables, assertions, threshold, filters and options. |
 | Variables | Lists, files and references to other variables. |
@@ -27,8 +27,9 @@ Using any of these is an error:
 
 | Feature | Alternative today |
 |---|---|
-| Providers of real models, such as `openai:` and `anthropic:` | [A `java:` provider]({=site.url('how-to/test-application-code')}) that calls the model |
-| Assertions that use a model, such as `llm-rubric` | [A check in Java]({=site.url('how-to/add-checks-in-java')}) |
+| Providers of other models, such as `google:` and `bedrock:` | [A `java:` provider]({=site.url('how-to/test-application-code')}) that calls the model |
+| Images, tools, embeddings and audio in providers | A `java:` provider |
+| Other assertions that use a model, such as `similar` and `factuality` | `llm-rubric`, or [a check in Java]({=site.url('how-to/add-checks-in-java')}) |
 | `is-json`, `contains-json` | A check in Java |
 | `javascript`, `python` and other scripts | A check in Java |
 | `transform` | Change the output in the provider |
@@ -44,6 +45,13 @@ There is no cache, HTML report or command line.
 | Key that is not supported | Error, with its position in the file. |
 | Prompt file without `file://` | Error that suggests the prefix. |
 | Templates | Jinjava instead of Nunjucks. Common variables, conditions, loops and filters are similar, but some filters differ. |
+| List in a template | Becomes `[a, b]`, and not `a,b`. |
+| `llm-rubric` without a judge | Error. promptfoo chooses a model. |
+| Judge that does not answer with JSON | Error, also with `not-llm-rubric` and with a `threshold`. In promptfoo, the assertion fails. |
+| Price of a model | Only from `inputCost` and `outputCost`. promptfoo has a table of prices. |
+| `openai:<model>` | Always uses Chat Completions. promptfoo uses Responses for recent models. |
+| `ollama:<model>` | Uses Ollama's chat API, which accepts conversations. promptfoo uses the one for completions. |
+| Reasoning of a model | Never part of the output. promptfoo can add it. |
 | `regex` | Java syntax. In Java, `$` also matches before a line break at the end of the output. |
 | `java:` providers | Exist only in promptfoo4j. |
 

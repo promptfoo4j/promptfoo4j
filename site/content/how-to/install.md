@@ -43,6 +43,8 @@ dependencies {
 }
 ```
 
+To call models from the config file, [add their dependencies too]({=site.url('how-to/use-models')}).
+
 ## Get help from your editor
 
 Add this comment to the first line of a config file. Editors that support YAML schemas will then complete keys and show their descriptions:

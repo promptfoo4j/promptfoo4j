@@ -18,7 +18,7 @@ Paths that start with `file://` are relative to the config file. [Templates and 
 
 ## Connect the providers
 
-Real model providers, such as `openai:` and `anthropic:`, are not available yet. Change each one to a `java:` provider, and call the model from that method with the client that your application already uses:
+Providers of OpenAI, Anthropic and Ollama work after you [add their dependencies]({=site.url('how-to/use-models')}). Change any other provider to a `java:` one, and call the model from that method with the client that your application already uses:
 
 ```yaml
 providers:
@@ -54,7 +54,7 @@ tests: file://cases.yaml
 Run the test. If the file uses something that promptfoo4j does not support, no test runs, and the message names the key and where it is:
 
 ```text
-tests[0].assert[0].type: "llm-rubric" is not supported by the Java engine
+tests[0].assert[0].type: "javascript" is not supported by the Java engine
 ```
 
 Only the first problem is reported, so expect to repeat this step.
@@ -63,7 +63,8 @@ Only the first problem is reported, so expect to repeat this step.
 
 | In your file | What to do |
 |---|---|
-| `llm-rubric` and other checks that use a model | Move the check to Java. See [Add checks in Java]({=site.url('how-to/add-checks-in-java')}). |
+| `llm-rubric` without a judge | [Choose one]({=site.url('how-to/grade-with-a-rubric')}#choose-the-judge). |
+| Other checks that use a model, such as `similar` | Use `llm-rubric`, or move the check to Java. See [Add checks in Java]({=site.url('how-to/add-checks-in-java')}). |
 | `is-json`, `contains-json` | Parse the output in Java. |
 | `javascript`, `python`, `transform` | Move the code to the test method or to the provider. |
 | Test cases in CSV | Convert them to YAML or JSON. |

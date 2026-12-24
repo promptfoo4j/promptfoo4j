@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.ServiceLoader;
+import java.util.function.Function;
+import java.util.stream.Stream;
 
 /**
  * Runs the cases of an {@link EvalSuite}.
@@ -16,9 +18,11 @@ import java.util.ServiceLoader;
 public final class EvalRunner {
 
     private final Map<EvalCase, Provider> providers;
+    private final Map<ProviderSpec, Provider> judges;
 
-    private EvalRunner(Map<EvalCase, Provider> providers) {
+    private EvalRunner(Map<EvalCase, Provider> providers, Map<ProviderSpec, Provider> judges) {
         this.providers = providers;
+        this.judges = judges;
     }
 
     /**
@@ -34,20 +38,29 @@ public final class EvalRunner {
         ServiceLoader.load(ProviderFactory.class).forEach(available::add);
 
         Map<ProviderSpec, Provider> created = new IdentityHashMap<>();
+        Function<ProviderSpec, Provider> create =
+                declared -> created.computeIfAbsent(declared, spec -> createProvider(spec, available));
         Map<EvalCase, Provider> providers = new IdentityHashMap<>();
         for (EvalCase evalCase : suite.cases()) {
-            Provider provider =
-                    created.computeIfAbsent(evalCase.provider(), spec -> createProvider(spec, available));
-            providers.put(evalCase, provider);
+            providers.put(evalCase, create.apply(evalCase.provider()));
+            evalCase.test().assertions().stream()
+                    .flatMap(EvalRunner::judges)
+                    .forEach(create::apply);
         }
-        return new EvalRunner(providers);
+        return new EvalRunner(providers, created);
+    }
+
+    private static Stream<ProviderSpec> judges(AssertionSpec assertion) {
+        return assertion.grading() != null
+                ? Stream.of(assertion.grading().judge().spec())
+                : assertion.children().stream().flatMap(EvalRunner::judges);
     }
 
     private static Provider createProvider(ProviderSpec spec, List<ProviderFactory> factories) {
         Provider provider = factories.stream()
                 .filter(factory -> factory.supports(spec))
                 .findFirst()
-                .orElseThrow(() -> new ConfigException("No provider found for \"" + spec.id() + "\""))
+                .orElseThrow(() -> ConfigException.at(spec.path(), "no provider found for \"" + spec.id() + "\""))
                 .create(spec);
         return Objects.requireNonNull(provider, () -> "The factory returned null for " + spec.id());
     }
@@ -74,7 +87,8 @@ public final class EvalRunner {
 
     private static EvalResult failed(EvalCase evalCase, Exception cause) {
         String message = "Could not evaluate \"" + evalCase.displayName() + "\": " + cause.getMessage();
-        return EvalResult.failed(evalCase, new EvalExecutionException(message, cause));
+        Throwable origin = cause instanceof JudgeException && cause.getCause() != null ? cause.getCause() : cause;
+        return EvalResult.failed(evalCase, new EvalExecutionException(message, origin));
     }
 
     private EvalResult execute(EvalCase evalCase) throws Exception {
@@ -93,7 +107,12 @@ public final class EvalRunner {
         }
 
         AssertionEvaluator evaluator = new AssertionEvaluator(
-                context, vars, response.output(), latency.toNanos() / 1e6, response.cost());
+                context,
+                vars,
+                response.output(),
+                latency.toNanos() / 1e6,
+                response.cost(),
+                new RubricGrader(context.templates(), judges));
         List<AssertionResult> assertions = evaluator.evaluateAll(evalCase.test().assertions());
         Score score = assertions.isEmpty()
                 ? new Score(true, 1, "No assertions")

@@ -14,6 +14,7 @@ enum AssertionType {
     ICONTAINS_ANY("icontains-any"),
     LATENCY("latency"),
     LEVENSHTEIN("levenshtein"),
+    LLM_RUBRIC("llm-rubric"),
     REGEX("regex"),
     STARTS_WITH("starts-with"),
     WORD_COUNT("word-count");
@@ -29,7 +30,7 @@ enum AssertionType {
     }
 
     boolean needsValue() {
-        return this != ASSERT_SET && this != COST && this != LATENCY;
+        return this != ASSERT_SET && this != COST && this != LATENCY && this != LLM_RUBRIC;
     }
 
     static Optional<AssertionType> find(String id) {

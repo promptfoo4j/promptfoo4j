@@ -21,21 +21,32 @@ final class AssertionEvaluator {
     private final String output;
     private final double latencyMillis;
     private final OptionalDouble cost;
+    private final RubricGrader grader;
 
     AssertionEvaluator(
-            EvalContext context, Map<String, Object> vars, String output, double latencyMillis, OptionalDouble cost) {
+            EvalContext context,
+            Map<String, Object> vars,
+            String output,
+            double latencyMillis,
+            OptionalDouble cost,
+            RubricGrader grader) {
         this.context = context;
         this.vars = vars;
         this.output = output;
         this.latencyMillis = latencyMillis;
         this.cost = cost;
+        this.grader = grader;
     }
 
-    List<AssertionResult> evaluateAll(List<AssertionSpec> specs) {
-        return specs.stream().map(this::evaluate).toList();
+    List<AssertionResult> evaluateAll(List<AssertionSpec> specs) throws Exception {
+        List<AssertionResult> results = new ArrayList<>();
+        for (AssertionSpec spec : specs) {
+            results.add(evaluate(spec));
+        }
+        return results;
     }
 
-    private AssertionResult evaluate(AssertionSpec spec) {
+    private AssertionResult evaluate(AssertionSpec spec) throws Exception {
         String metric = spec.metric() == null ? null : context.templates().render(spec.metric(), vars);
         if (spec.type() == AssertionType.ASSERT_SET) {
             return AssertionResult.set(spec, metric, evaluateAll(spec.children()));
@@ -51,7 +62,7 @@ final class AssertionEvaluator {
         return spec.threshold() == null ? null : Json.number(spec.threshold());
     }
 
-    private Score check(AssertionSpec spec, JsonNode value) {
+    private Score check(AssertionSpec spec, JsonNode value) throws Exception {
         return switch (spec.type()) {
             case CONTAINS -> containsOne(spec, value, false);
             case ICONTAINS -> containsOne(spec, value, true);
@@ -66,6 +77,7 @@ final class AssertionEvaluator {
             case WORD_COUNT -> wordCount(spec, value);
             case LATENCY -> latency(spec);
             case COST -> cost(spec);
+            case LLM_RUBRIC -> grader.grade(spec, value, output, vars);
             case ASSERT_SET -> throw new IllegalStateException("assert-set has no value");
         };
     }
