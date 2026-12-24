@@ -5,21 +5,11 @@ description: Create a project, test a ticket router with a promptfoo config file
 
 In this tutorial you will test a small class that sends support tickets to the right team. You will write the test cases in a promptfoo config file, run them with JUnit, watch one fail and fix it.
 
-You need Java 17 or later, Maven and Git. You do not need Node, an API key or any experience with promptfoo.
-
-## Install the library
-
-promptfoo4j has no release yet, so first build it on your machine:
-
-```shell
-git clone https://github.com/promptfoo4j/promptfoo4j.git
-cd promptfoo4j
-mvn install -DskipTests
-```
+You need Java 17 or later and Maven. You do not need Node, an API key or any experience with promptfoo.
 
 ## Create the project
 
-Create an empty directory called `ticket-router`, outside the one you cloned, with this `pom.xml`:
+Create an empty directory called `ticket-router`, with this `pom.xml`. promptfoo4j has no release yet, so the file declares the repository of its snapshots:
 
 <p class="file">pom.xml</p>
 
@@ -34,6 +24,19 @@ Create an empty directory called `ticket-router`, outside the one you cloned, wi
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
+
+  <repositories>
+    <repository>
+      <id>central-snapshots</id>
+      <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+      <releases>
+        <enabled>false</enabled>
+      </releases>
+      <snapshots>
+        <enabled>true</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
 
   <dependencies>
     <dependency>

@@ -33,7 +33,7 @@ Used from an IDE, `mvn test` and CI. The documentation is read next to an editor
 
 - Works today: `java:` and `echo` providers, OpenAI, Anthropic and Ollama models through LangChain4j, LangChain4j agents, 15 assertion types with `llm-rubric`, cost, weights, thresholds, `assert-set`, variable expansion, `repeat`, prompt and provider filters, parallel tests, HTML and JSON reports.
 - Not available yet: `is-json`, `contains-json`, CSV test cases, cache. The documentation covers only what works today and lists these as unsupported.
-- No release has been published. The library must be built from source.
+- No release has been published. Each push to `main` publishes the snapshot `1.0.0-SNAPSHOT`.
 - Each build compares the engine with recorded results of promptfoo 0.128.0. The known differences are listed, so the documentation must not claim identical results.
 - Requires Java 17+ and JUnit 5.10+ or 6.
 - The documentation follows Diátaxis: tutorials, how-to guides, reference and explanation. It is written in English.
