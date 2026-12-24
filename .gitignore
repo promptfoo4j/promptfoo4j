@@ -1,0 +1,5 @@
+docs/adr/
+target/
+.idea/
+*.iml
+.DS_Store
