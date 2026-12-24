@@ -1,0 +1,7 @@
+prompts: [hello]
+providers: [java:counted]
+tests:
+  - description: failing
+    assert: [{type: contains, value: bye}]
+  - description: passing
+    assert: [{type: contains, value: hello}]

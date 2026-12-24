@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Check the rendered prompts before spending money on a model
+prompts:
+  - file://templates/concise.txt
+  - file://templates/chat.json
+providers:
+  - echo
+defaultTest:
+  vars:
+    language: English
+  assert:
+    - type: contains
+      value: "{{ language }}"
+    - type: not-contains
+      value: "{{ '{{' }}"
+tests:
+  - description: default language
+    vars:
+      ticket: My order never arrived.
+    assert:
+      - type: contains
+        value: My order never arrived.
+  - description: other languages
+    vars:
+      ticket: The package was damaged.
+      language: [Portuguese, Spanish]
+    assert:
+      - type: word-count
+        value: { max: 60 }

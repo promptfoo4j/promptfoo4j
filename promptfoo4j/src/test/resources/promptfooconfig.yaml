@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+prompts:
+  - file://prompts/v1.txt
+  - file://prompts/v2.txt
+providers:
+  - echo
+  - java:summarizer
+tests:
+  - description: refund request
+    vars:
+      text: I want a refund, the product arrived broken.
+    assert:
+      - type: icontains
+        value: refund

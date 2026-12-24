@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Route each ticket to the right team
+prompts:
+  - "{{ ticket }}"
+providers:
+  - java:router
+tests:
+  - description: billing
+    vars:
+      ticket:
+        - I want a refund.
+        - I was charged twice this month.
+    assert:
+      - type: equals
+        value: billing
+  - description: accounts
+    vars:
+      ticket: I cannot log in since yesterday.
+    assert:
+      - type: equals
+        value: accounts
+  - description: anything else
+    vars:
+      ticket: Do you ship to Brazil?
+    assert:
+      - type: equals
+        value: support

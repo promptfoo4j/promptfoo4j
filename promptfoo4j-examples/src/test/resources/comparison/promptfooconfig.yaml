@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Compare two summarizers on the same tickets
+prompts:
+  - "{{ ticket }}"
+providers:
+  - id: java:first-sentence
+    label: first sentence
+  - id: java:first-words
+    label: first 8 words
+defaultTest:
+  # Mentioning the topic matters more than ending the sentence properly.
+  threshold: 0.7
+  assert:
+    - type: icontains
+      value: "{{ topic }}"
+      weight: 3
+    - type: regex
+      value: '\.$'
+      weight: 1
+    - type: word-count
+      value: { max: 12 }
+tests:
+  - description: broken product
+    vars:
+      topic: refund
+      ticket: >-
+        I want a refund because the lamp arrived broken.
+        I bought it last week and I still have the receipt.
+  - description: late delivery
+    vars:
+      topic: order
+      ticket: >-
+        My order is ten days late and nobody answers my emails.
+        Please tell me where it is.

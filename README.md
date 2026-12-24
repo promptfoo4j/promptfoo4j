@@ -2,7 +2,7 @@
 
 Run [promptfoo](https://github.com/promptfoo/promptfoo) evaluations as JUnit tests, in pure Java.
 
-> **Status:** early design. There is no usable release yet, and the API below may change.
+> **Status:** early development. There is no release yet, and the API may change.
 
 ## Goal
 
@@ -16,6 +16,16 @@ void evaluates(EvalResult result) {
 ```
 
 Each combination of prompt, model and test case runs as its own JUnit test.
+
+See the [examples](promptfoo4j-examples), which run without an API key.
+
+## Building
+
+Requires Java 17 or later and Maven.
+
+```shell
+mvn verify
+```
 
 ## Disclaimer
 

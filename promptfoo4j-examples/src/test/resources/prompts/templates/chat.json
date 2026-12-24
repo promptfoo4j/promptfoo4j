@@ -1,0 +1,4 @@
+[
+  { "role": "system", "content": "You summarize support tickets in {{ language }}." },
+  { "role": "user", "content": "{{ ticket }}" }
+]
