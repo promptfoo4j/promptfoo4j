@@ -43,7 +43,7 @@ Used from an IDE, `mvn test` and CI. The documentation is read next to an editor
 
 - The name is `promptfoo4j`, in lowercase.
 - The project is independent and not affiliated with promptfoo. It must not use promptfoo's logo or look like an official promptfoo site.
-- No logo exists.
+- The logo is a red panda in a teal hat with a cup of coffee, in `docs/images/promptfoo4j-logo.svg`. It is inspired by the mascot of promptfoo, with its own drawing and colors.
 
 ## Evidence on Hand
 

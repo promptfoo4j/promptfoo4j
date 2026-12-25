@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/promptfoo4j-logo.svg" alt="promptfoo4j logo: a red panda in a teal hat with a cup of coffee" width="200">
+</p>
+
 # promptfoo4j
 
 Run [promptfoo](https://github.com/promptfoo/promptfoo) evaluations as JUnit tests, in pure Java.
