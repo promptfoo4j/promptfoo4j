@@ -35,7 +35,7 @@ final class ReportWriter implements CloseableResource {
 
     static ReportWriter register(EvalSuite suite, ExtensionContext context) {
         Class<?> testClass = context.getRequiredTestClass();
-        String name = testClass.getName().replace('$', '.') + "-"
+        String name = testClass.getName() + "#"
                 + context.getRequiredTestMethod().getName();
         ReportWriter writer = new ReportWriter(name, suite, buildDirectory(testClass).resolve("promptfoo4j"));
         context.getStore(Namespace.create(ReportWriter.class)).put(name, writer);

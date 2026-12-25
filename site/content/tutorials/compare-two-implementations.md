@@ -115,7 +115,7 @@ Output: I want a refund because the lamp arrived
 
 The summary names the topic and is short, but it stops in the middle of a sentence.
 
-To see both summarizers side by side, open `target/promptfoo4j/com.example.SummarizerTest-summarizes.html` in a browser. Select a cell that failed to see the same details.
+To see both summarizers side by side, open `target/promptfoo4j/com.example.SummarizerTest.summarizes.html` in a browser. Select a cell that failed to see the same details.
 
 ## Decide what matters
 

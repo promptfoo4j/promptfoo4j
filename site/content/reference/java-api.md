@@ -95,7 +95,7 @@ Compares the results of a suite in an HTML page and in JSON. With `@PromptfooTes
 | Method | Returns | Description |
 |---|---|---|
 | `EvalReport.of(String name, EvalSuite suite, Collection<EvalResult> results)` | `EvalReport` | Creates a report. The cases without a result appear as not run. |
-| `writeTo(Path directory)` | `Path` | Writes `<name>.html` and `<name>.json`, and returns the HTML file. |
+| `writeTo(Path directory)` | `Path` | Writes `<name>.html` and `<name>.json`, and returns the HTML file. `com.example.SummarizerTest#summarizes` becomes `com.example.SummarizerTest.summarizes`. |
 | `toHtml()`, `toJson()` | `String` | The content of each file. |
 
 ## TemplateEngine

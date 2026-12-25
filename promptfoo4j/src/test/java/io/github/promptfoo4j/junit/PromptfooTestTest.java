@@ -235,7 +235,7 @@ class PromptfooTestTest {
                 .findFirst()
                 .orElseThrow()
                 .getName();
-        return Path.of("target/promptfoo4j", testClass.getName().replace('$', '.') + "-" + method + ".json");
+        return Path.of("target/promptfoo4j", testClass.getName().replace('$', '.') + "." + method + ".json");
     }
 
     private static EngineExecutionResults execute(Class<?> testClass) {

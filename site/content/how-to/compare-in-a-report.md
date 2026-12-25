@@ -14,7 +14,7 @@ This is the report of the tutorial [Compare two implementations]({=site.url('tut
 Run the tests, and open the HTML file in a browser. Its address is also in the log of the tests:
 
 ```text
-target/promptfoo4j/com.example.SummarizerTest-summarizes.html
+target/promptfoo4j/com.example.SummarizerTest.summarizes.html
 ```
 
 With Gradle, the directory is `build/promptfoo4j`. The page is a single file that does not use the network, so you can send it to someone who does not have the project.

@@ -111,6 +111,15 @@ class EvalReportTest {
     }
 
     @Test
+    void namesTheFilesOfATestMethodWithDots() throws Exception {
+        EvalSuite suite = Suites.load(dir, "prompts: [a]\nproviders: [echo]");
+
+        assertThat(EvalReport.of("com.example.Outer$InnerTest#runs", suite, List.of()).writeTo(dir))
+                .hasFileName("com.example.Outer.InnerTest.runs.html");
+        assertThat(EvalReport.of("Suite #1", suite, List.of()).writeTo(dir)).hasFileName("Suite-1.html");
+    }
+
+    @Test
     void theStyleHasEveryClassOfThePage() throws IOException {
         Path resources = Path.of("src/main/resources/io/github/promptfoo4j/core/report");
         String css = Files.readString(resources.resolve("report.css")).replace("\\", "");

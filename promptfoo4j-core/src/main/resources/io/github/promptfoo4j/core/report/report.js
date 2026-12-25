@@ -2,6 +2,9 @@
   'use strict';
 
   const report = JSON.parse(document.getElementById('data').textContent);
+  // Only the full name of a test method, such as com.example.SummarizerTest#summarizes, has a package.
+  const [, packageName, title] = /^((?:[\p{L}_][\p{L}\p{N}_]*\.)*[\p{L}_][\p{L}\p{N}_]*)\.([\p{L}_$][\p{L}\p{N}_$]*#.+)$/u.exec(report.name)
+    || [null, null, report.name];
   const matrix = document.getElementById('matrix');
   const details = document.getElementById('details');
   const header = document.getElementById('header');
@@ -114,7 +117,8 @@
 
     header.replaceChildren(
       h('div', { class: 'min-w-0' },
-        h('h1', { class: 'text-xl font-semibold text-balance wrap-anywhere' }, report.name),
+        packageName ? h('p', { class: 'text-soft wrap-anywhere' }, packageName) : null,
+        h('h1', { class: 'text-xl font-semibold text-balance wrap-anywhere' }, title),
         h('p', { class: 'text-soft' },
           count('PASSED') + ' of ' + (runs.length - count('NOT_RUN')) + ' passed'
             + (count('NOT_RUN') ? ', ' + count('NOT_RUN') + ' not run' : '') + '. ',
@@ -368,7 +372,7 @@
     if (match) select(match[1] - 1, match[2] - 1, false);
   }
 
-  document.title = report.name + ' · promptfoo4j';
+  document.title = title + ' · promptfoo4j';
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
   isWide.addEventListener('change', blockCovered);
   window.addEventListener('hashchange', openFromAddress);

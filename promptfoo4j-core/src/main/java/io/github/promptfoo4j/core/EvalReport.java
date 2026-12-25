@@ -34,7 +34,8 @@ public final class EvalReport {
     /**
      * Creates a report. Cases of the suite without a result are shown as not run.
      *
-     * @param name title of the report, also used in the names of the files
+     * @param name title of the report, also used in the names of the files. The page shows the package of a name such as
+     *     {@code com.example.SummarizerTest#summarizes} apart from the title.
      */
     public static EvalReport of(String name, EvalSuite suite, Collection<EvalResult> results) {
         Objects.requireNonNull(name, "name");
@@ -60,12 +61,15 @@ public final class EvalReport {
     }
 
     /**
-     * Writes {@code <name>.html} and {@code <name>.json}, replacing the files of a previous run.
+     * Writes {@code <name>.html} and {@code <name>.json}, replacing the files of a previous run. The files of
+     * {@code com.example.SummarizerTest#summarizes} are named {@code com.example.SummarizerTest.summarizes}.
      *
      * @return the HTML file
      */
     public Path writeTo(Path directory) throws IOException {
-        String fileName = name.replaceAll("[^\\p{L}\\p{N}._-]+", "-");
+        // "#" starts a fragment in the address of a page.
+        String fileName = name.replaceAll("(?<=[\\p{L}\\p{N}_])[#$](?=[\\p{L}_])", ".")
+                .replaceAll("[^\\p{L}\\p{N}._-]+", "-");
         Files.createDirectories(directory);
         Files.writeString(directory.resolve(fileName + ".json"), toJson());
         return Files.writeString(directory.resolve(fileName + ".html"), toHtml());
