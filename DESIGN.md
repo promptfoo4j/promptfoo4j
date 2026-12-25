@@ -2,21 +2,21 @@
 name: promptfoo4j documentation
 description: A numbered Java reference book, open beside the page.
 colors:
-  cover: "#1d3f8f"
-  cover-deep: "#16316f"
+  cover: "#025f74"
+  cover-deep: "#004d61"
   cover-ink: "#ffffff"
-  cover-ink-soft: "#d5dff6"
-  place: "#d8432e"
-  place-ink: "#b3311f"
-  leaf: "#eef2fb"
-  leaf-strong: "#dde5f7"
+  cover-ink-soft: "#cfe8ed"
+  place: "#b84a1f"
+  place-ink: "#a03d17"
+  leaf: "#eaf5f7"
+  leaf-strong: "#d5e9ed"
   page: "#ffffff"
   ink: "#171a26"
   ink-soft: "#4a5168"
   ink-faint: "#5c647c"
-  rule: "#c4cfe9"
-  scroll-shade: "#c3cfeb"
-  string: "#17635a"
+  rule: "#bcdbe1"
+  scroll-shade: "#b9dae1"
+  string: "#4d6212"
   number: "#7a4a00"
   meta: "#6a2f87"
 typography:
@@ -139,49 +139,49 @@ components:
 
 **Creative North Star: "The Java Reference Book"**
 
-The site looks and works like a technical book on a Java developer's desk. A solid blue cover band runs across the top, a pale blue contents leaf stays open on the left, and the text sits on a plain white page. Chapters and sections are numbered, and the same number follows the reader through the contents, the page title and the page turn.
+The site looks and works like a technical book on a Java developer's desk. A solid teal cover band runs across the top, a pale teal contents leaf stays open on the left, and the text sits on a plain white page. Chapters and sections are numbered, and the same number follows the reader through the contents, the page title and the page turn.
 
 The mood is calm and dense in the way of a reference book. Serif type carries the reading, a sans serif carries everything used to find your way, and code and tables are set between rules on the page itself instead of inside boxes. There is one light theme.
 
 Motion is limited to state changes: the copy button and the search overlay fade in 150ms. Nothing animates on load or on scroll, and transitions stop when the reader asks for reduced motion.
 
 **Key Characteristics:**
-- Solid blue cover band, pale blue contents, white page
+- Solid teal cover band, pale teal contents, white page
 - Chapter and section numbers shared by every navigation element
 - Oversized serif numeral on chapter openers
 - Code and tables between a thick rule and a thin rule
-- Red only for the reader's place
+- Orange only for the reader's place
 
 ## Colors
 
-One strong blue on white, with pale tints of the same blue for apparatus and a rare red marker.
+One strong teal on white, with pale tints of the same teal for apparatus and a rare orange marker. Both come from the logo: teal from the hat and orange from the fur. Its yellow and purple stay in the logo.
 
 ### Primary
-- **Cover Blue** (`cover`): the header band, chapter openers, links, chapter and section numbers, table and listing rules, list markers, text selection and code keywords.
-- **Deep Cover Blue** (`cover-deep`): hover and open state of the Contents button on the band.
+- **Cover Teal** (`cover`): the header band, chapter openers, links, chapter and section numbers, table and listing rules, list markers, text selection and code keywords.
+- **Deep Cover Teal** (`cover-deep`): hover and open state of the Contents button on the band.
 
 ### Secondary
-- **Place Red** (`place`): the keyboard focus outline on light surfaces. Its contrast on white is 4.41:1, so it is not used for small text.
-- **Place Red Ink** (`place-ink`): the text version of the marker: the current number in the contents and the current section in the margin.
+- **Place Orange** (`place`): the keyboard focus outline on light surfaces. Its contrast on white is 5.2:1.
+- **Place Orange Ink** (`place-ink`): the text version of the marker: the current number in the contents and the current section in the margin.
 
 ### Neutral
 - **Page White** (`page`): the reading surface, the search field, and the current row in the contents.
-- **Leaf Blue** (`leaf`): the contents, inline code and notes.
-- **Strong Leaf Blue** (`leaf-strong`): hover on a contents row.
-- **Rule Blue** (`rule`): thin dividers between rows and list items, and the copy button border.
+- **Leaf Teal** (`leaf`): the contents, inline code and notes.
+- **Strong Leaf Teal** (`leaf-strong`): hover on a contents row.
+- **Rule Teal** (`rule`): thin dividers between rows and list items, and the copy button border.
 - **Scroll Shade** (`scroll-shade`): the edge shade that shows a scrolling area has more content.
 - **Book Ink** (`ink`): body text, headings and contents entries.
 - **Soft Ink** (`ink-soft`): section numbers in the contents, margin links, "Previous" and "Next", and the colophon.
 - **Faint Ink** (`ink-faint`): search placeholder and code comments.
-- **Cover Ink** (`cover-ink`) and **Soft Cover Ink** (`cover-ink-soft`): text on blue, for titles and for supporting text and borders.
+- **Cover Ink** (`cover-ink`) and **Soft Cover Ink** (`cover-ink-soft`): text on teal, for titles and for supporting text and borders.
 
 ### Code
-- Keys and keywords use Cover Blue, strings use **String Green** (`string`), numbers and literals use **Number Brown** (`number`), and annotations use **Annotation Purple** (`meta`). Class and method names are bold in Book Ink. These hues appear only inside listings.
+- Keys and keywords use Cover Teal, strings use **String Olive** (`string`), numbers and literals use **Number Brown** (`number`), and annotations use **Annotation Purple** (`meta`). Class and method names are bold in Book Ink. These hues appear only inside listings.
 
 ### Named Rules
-**The Reader's Place Rule.** Red answers only "where am I?": the current page, the current section and the keyboard focus. On blue the focus outline is white.
+**The Reader's Place Rule.** Orange answers only "where am I?": the current page, the current section and the keyboard focus. On teal the focus outline is white.
 
-**The Cover Rule.** Solid blue fields belong to the header band and the chapter openers. Inside a page, blue appears as text and rules.
+**The Cover Rule.** Solid teal fields belong to the header band and the chapter openers. Inside a page, teal appears as text and rules.
 
 ## Typography
 
@@ -221,7 +221,7 @@ Vertical rhythm: 1.125rem after paragraphs, 1.5rem before a listing or table and
 
 ## Elevation & Depth
 
-The page is flat. Depth comes from fields of color: blue cover, pale leaf, white page. The current contents row turns white, as if the page showed through.
+The page is flat. Depth comes from fields of color: teal cover, pale leaf, white page. The current contents row turns white, as if the page showed through.
 
 Two scrolling areas carry a 1.25rem shade in Scroll Shade: the lower edge of the contents and the right edge of a listing. The shade disappears at the end of the scroll. The search overlay is the only floating layer, over a translucent navy backdrop.
 
@@ -232,60 +232,60 @@ Two scrolling areas carry a 1.25rem shade in Scroll Shade: the lower edge of the
 
 Bands, leaves, notes and listings have square corners and meet edge to edge. Small things you can press, plus inline code and the current contents row, have a slight 3px corner.
 
-Rules do the work of boxes. A 3px Cover Blue rule opens a listing or a table and a 1px rule closes it. Thin Rule Blue lines divide rows. Only the copy button and the Contents button have a full outline.
+Rules do the work of boxes. A 3px Cover Teal rule opens a listing or a table and a 1px rule closes it. Thin Rule Teal lines divide rows. Only the copy button and the Contents button have a full outline.
 
 ### Named Rules
-**The Thick and Thin Rule.** Every listing and table opens with a 3px blue rule and closes with a 1px blue rule, with no side borders and no fill.
+**The Thick and Thin Rule.** Every listing and table opens with a 3px teal rule and closes with a 1px teal rule, with no side borders and no fill.
 
 ## Components
 
 ### Buttons
 Small and plain; the text says what they do.
-- **Contents button:** transparent on the band with a Soft Cover Ink outline and white label. Deep Cover Blue on hover and while open. It appears only at 62rem and below.
-- **Copy button:** white with a Rule Blue outline and blue label, at the upper right of a listing. It appears when the listing is hovered or the button has keyboard focus, and is always visible on touch screens. Leaf Blue on hover. The label changes to "Copied" or "Copy failed" for two seconds.
-- **Focus:** a 3px outline with a 2px offset, red on light surfaces and white on the band.
+- **Contents button:** transparent on the band with a Soft Cover Ink outline and white label. Deep Cover Teal on hover and while open. It appears only at 62rem and below.
+- **Copy button:** white with a Rule Teal outline and teal label, at the upper right of a listing. It appears when the listing is hovered or the button has keyboard focus, and is always visible on touch screens. Leaf Teal on hover. The label changes to "Copied" or "Copy failed" for two seconds.
+- **Focus:** a 3px outline with a 2px offset, orange on light surfaces and white on the band.
 
 ### Links
-Text links are Cover Blue with a 1px underline that becomes 2px on hover. Links in navigation and lists have no underline at rest; the page turn, margin and section lists gain one on hover, and the contents use a fill.
+Text links are Cover Teal with a 1px underline that becomes 2px on hover. Links in navigation and lists have no underline at rest; the page turn, margin and section lists gain one on hover, and the contents use a fill.
 
 ### Inputs / Fields
 - **Name:** the logo at 2.5rem, then `promptfoo4j` in white on the band. It is smaller on phones and hidden at 23rem and below. The logo is also the icon of the browser tab.
-- **Repository link:** the GitHub mark in white on the band, with a star and the count when it is known. Deep Cover Blue on hover. It sits before the search, so the count can appear without moving the other controls.
-- **Search trigger:** a white field on the band, 17.5rem wide and 2.75rem tall, with a search icon and the keyboard shortcut in a Leaf Blue key. The border shows on hover. It takes the full width on narrow screens, without the shortcut.
-- **Search overlay:** a white field and result list, at most 44rem wide, set 12vh from the top. Results use Leaf Blue on hover and underline the matched words in Cover Blue.
+- **Repository link:** the GitHub mark in white on the band, with a star and the count when it is known. Deep Cover Teal on hover. It sits before the search, so the count can appear without moving the other controls.
+- **Search trigger:** a white field on the band, 17.5rem wide and 2.75rem tall, with a search icon and the keyboard shortcut in a Leaf Teal key. The border shows on hover. It takes the full width on narrow screens, without the shortcut.
+- **Search overlay:** a white field and result list, at most 44rem wide, set 12vh from the top. Results use Leaf Teal on hover and underline the matched words in Cover Teal.
 
 ### Navigation
-- **Contents:** two aligned columns, number and title. Chapters are blue and semibold; sections are Book Ink with a Soft Ink number. Hover fills the row with Strong Leaf Blue. The current row is white and semibold, with its number in Place Red Ink.
-- **Margin:** "On this page" and the headings of the page in Soft Ink. The section being read turns Place Red Ink and semibold.
-- **Page turn:** a thin blue rule, then the previous page at the left and the next at the right, each with its number and title in blue under a small Soft Ink word.
+- **Contents:** two aligned columns, number and title. Chapters are teal and semibold; sections are Book Ink with a Soft Ink number. Hover fills the row with Strong Leaf Teal. The current row is white and semibold, with its number in Place Orange Ink.
+- **Margin:** "On this page" and the headings of the page in Soft Ink. The section being read turns Place Orange Ink and semibold.
+- **Page turn:** a thin teal rule, then the previous page at the left and the next at the right, each with its number and title in teal under a small Soft Ink word.
 
 ### Listings
 Highlighted code between the thick and the thin rule, on the white page. The file path sits above in a semibold sans label when the listing is a file. Long lines scroll sideways inside the listing.
 
 ### Tables
-Same rules as listings, set in sans. A thin blue rule closes the header and Rule Blue lines divide the rows. Cells align at the top left.
+Same rules as listings, set in sans. A thin teal rule closes the header and Rule Teal lines divide the rows. Cells align at the top left.
 
 ### Notes
-A square Leaf Blue block with a blue semibold sans title. No icon and no border.
+A square Leaf Teal block with a teal semibold sans title. No icon and no border.
 
 ### Chapter opener (signature)
 The cover band continues into the page and holds an oversized white numeral beside the chapter title and one supporting sentence. The numeral and the text share a last baseline. Below it, on white, comes the section list.
 
 ### Section list
-A numbered list with a blue sans number, a blue serif title and one line of description, divided by thin rules. Chapter openers and the home page use it in place of cards.
+A numbered list with a teal sans number, a teal serif title and one line of description, divided by thin rules. Chapter openers and the home page use it in place of cards.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** give every new page a chapter and section number, and let the contents, title and page turn show the same one.
 - **Do** keep reading text within 43rem.
-- **Do** open listings and tables with the 3px blue rule and close them with the 1px one.
-- **Do** use Place Red Ink, not Place Red, when the marker is text.
+- **Do** open listings and tables with the 3px teal rule and close them with the 1px one.
+- **Do** use Place Orange Ink, not Place Orange, when the marker is text.
 - **Do** keep the contents open beside the page above 62rem.
 - **Do** name the file above a listing when the reader must create or edit that file.
 
 ### Don't:
-- **Don't** use red for errors, warnings, links or emphasis.
+- **Don't** use orange for errors, warnings, links or emphasis.
 - **Don't** put choices in cards; use the numbered section list or plain links with a sentence.
 - **Don't** put listings in filled, dark or rounded boxes.
 - **Don't** add shadows to elements that sit on the page.
